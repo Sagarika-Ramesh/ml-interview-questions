@@ -118,6 +118,8 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
 
 ## Writing rules
 
+- **Cache busting.** Pages link `assets/style.css?v=…` and `assets/site.js?v=…`. Whenever you change either
+  file, bump the `?v=` value on EVERY page (home + each question), or visitors keep the old copy for a while.
 - **Parameter tooltips.** Hovering (or tapping, on a phone) a parameter name shows what it means plus an
   example, in a blue-outlined note. The text lives in `window.PARAM_TIPS` at the top of `assets/site.js`
   (`name: ["what it means", "example"]`). `site.js` tags inline `<code>` that is exactly a parameter name
