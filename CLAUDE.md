@@ -118,6 +118,12 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
 
 ## Writing rules
 
+- **Parameter tooltips.** Hovering (or tapping, on a phone) a parameter name shows what it means plus an
+  example, in a blue-outlined note. The text lives in `window.PARAM_TIPS` at the top of `assets/site.js`
+  (`name: ["what it means", "example"]`). `site.js` tags inline `<code>` that is exactly a parameter name
+  (`<code>alpha</code>`) or contains `name=value` pairs, and keyword arguments inside code blocks. When a
+  new question uses a parameter that isn't in `PARAM_TIPS`, add an entry; put parameter names in prose
+  inside `<code>` so they get the tooltip.
 - Spell out every acronym on first use with the short form in brackets:
   "Local Outlier Factor (LOF)", "mean squared error (MSE)".
 - Plain, clear sentences. Code examples in Python (scikit-learn, PyTorch, LightGBM).

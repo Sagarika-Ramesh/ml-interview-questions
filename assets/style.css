@@ -482,3 +482,12 @@ html[data-skin="beige"] .signature { color: #6e5b3e !important; text-shadow: non
 /* ---------- Small doodle figures ---------- */
 .diagram.doodle .diagram-inner { max-width: 32rem; }
 .diagram.doodle svg { min-width: 0; }
+
+/* ---------- Parameter tooltips (hover or tap a parameter name; text lives in assets/site.js) ---------- */
+.ptip { cursor: help; text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--box-blue) 80%, transparent); }
+pre .ptip { text-decoration-color: rgba(108, 182, 255, 0.85); }
+.ptip:focus-visible { outline: 2px solid var(--box-blue); outline-offset: 2px; border-radius: 3px; }
+.ptip-pop { position: fixed; z-index: 1000; max-width: min(340px, calc(100vw - 16px)); background: var(--card); color: var(--fg); border: 2px solid var(--box-blue); border-radius: 12px; padding: 0.65rem 0.85rem; font-family: var(--font-body); font-size: 0.92rem; line-height: 1.45; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22); pointer-events: none; }
+.ptip-pop .ptip-name { display: block; font-family: var(--font-mono); font-weight: 600; font-size: 0.88rem; color: var(--box-blue); margin-bottom: 0.2rem; }
+.ptip-pop .ptip-ex { display: block; margin-top: 0.45rem; padding-top: 0.45rem; border-top: 1px dashed var(--rule); color: var(--muted); }
+.ptip-pop .ptip-eg { display: block; font-family: var(--font-hand); font-size: 0.95rem; color: var(--accent); }
