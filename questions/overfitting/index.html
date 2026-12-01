@@ -13,6 +13,18 @@
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="context-stroke" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+</svg>
+
 <main>
   <div class="topbar">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">← All questions</a><span aria-hidden="true">/</span><span>Question 2</span></nav>
@@ -48,11 +60,11 @@
     <h3 id="big-picture">The big picture</h3>
     <figure class="diagram illus">
       <div class="diagram-inner">
-<svg class="il" viewBox="0 0 740 440" role="img" aria-label="Mind map. Centre: overfitting. Detect: the gap between training and test error, k-fold cross-validation, error curves. Data: more diverse data, data augmentation, proper data splitting. Features: pruning, also called feature selection, and dropping noisy columns. Model: limit depth or layers, regularisation, dropout and ensembles. Training: early stopping, tune on the validation set, use the test set once.">
-<line x1="310" y1="196" x2="170" y2="140" stroke="#22252e" stroke-width="8" stroke-linecap="round"/><line x1="310" y1="196" x2="170" y2="140" stroke="#c9a063" stroke-width="4.5" stroke-linecap="round"/><line x1="430" y1="196" x2="570" y2="140" stroke="#22252e" stroke-width="8" stroke-linecap="round"/><line x1="430" y1="196" x2="570" y2="140" stroke="#c9a063" stroke-width="4.5" stroke-linecap="round"/><line x1="310" y1="236" x2="170" y2="300" stroke="#22252e" stroke-width="8" stroke-linecap="round"/><line x1="310" y1="236" x2="170" y2="300" stroke="#c9a063" stroke-width="4.5" stroke-linecap="round"/><line x1="430" y1="236" x2="570" y2="300" stroke="#22252e" stroke-width="8" stroke-linecap="round"/><line x1="430" y1="236" x2="570" y2="300" stroke="#c9a063" stroke-width="4.5" stroke-linecap="round"/><line x1="370" y1="246" x2="370" y2="330" stroke="#22252e" stroke-width="8" stroke-linecap="round"/><line x1="370" y1="246" x2="370" y2="330" stroke="#c9a063" stroke-width="4.5" stroke-linecap="round"/><rect x="262" y="190" width="216" height="60" rx="14" fill="rgba(0,0,0,0.25)" transform="translate(0,4)"/><rect x="262" y="190" width="216" height="60" rx="14" fill="#22252e"/><text class="val" x="370" y="228" text-anchor="middle" style="fill:#fff;font-size:21px">overfitting</text><rect x="42.0" y="66" width="196" height="78" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="42.0" y="62" width="196" height="78" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="140" y="94" text-anchor="middle" font-size="12.5">train vs test gap</text><text x="140" y="113" text-anchor="middle" font-size="12.5">k-fold cross-validation</text><text x="140" y="132" text-anchor="middle" font-size="12.5">error curves</text><rect x="106.2" y="50" width="67.6" height="26" rx="6" fill="rgba(0,0,0,0.25)"/><rect x="106.2" y="47" width="67.6" height="26" rx="6" fill="#ff6b5e"/><text class="tag-t" x="140" y="64.5" text-anchor="middle" style="fill:#fff">DETECT</text><rect x="502.0" y="66" width="196" height="78" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="502.0" y="62" width="196" height="78" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="600" y="94" text-anchor="middle" font-size="12.5">more diverse data</text><text x="600" y="113" text-anchor="middle" font-size="12.5">data augmentation</text><text x="600" y="132" text-anchor="middle" font-size="12.5">proper data splitting</text><rect x="573.8" y="50" width="52.4" height="26" rx="6" fill="rgba(0,0,0,0.25)"/><rect x="573.8" y="47" width="52.4" height="26" rx="6" fill="#f0b43c"/><text class="tag-t" x="600" y="64.5" text-anchor="middle" style="fill:#22252e">DATA</text><rect x="42.0" y="304" width="196" height="78" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="42.0" y="300" width="196" height="78" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="140" y="332" text-anchor="middle" font-size="12.5">pruning</text><text x="140" y="351" text-anchor="middle" font-size="12.5">(feature selection)</text><text x="140" y="370" text-anchor="middle" font-size="12.5">drop noisy columns</text><rect x="98.6" y="288" width="82.8" height="26" rx="6" fill="rgba(0,0,0,0.25)"/><rect x="98.6" y="285" width="82.8" height="26" rx="6" fill="#4fb3a5"/><text class="tag-t" x="140" y="302.5" text-anchor="middle" style="fill:#0f2b25">FEATURES</text><rect x="502.0" y="304" width="196" height="78" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="502.0" y="300" width="196" height="78" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="600" y="332" text-anchor="middle" font-size="12.5">limit depth / layers</text><text x="600" y="351" text-anchor="middle" font-size="12.5">regularisation</text><text x="600" y="370" text-anchor="middle" font-size="12.5">dropout, ensembles</text><rect x="570.0" y="288" width="60.0" height="26" rx="6" fill="rgba(0,0,0,0.25)"/><rect x="570.0" y="285" width="60.0" height="26" rx="6" fill="#a78bfa"/><text class="tag-t" x="600" y="302.5" text-anchor="middle" style="fill:#22252e">MODEL</text><rect x="272.0" y="346" width="196" height="78" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="272.0" y="342" width="196" height="78" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="370" y="374" text-anchor="middle" font-size="12.5">early stopping</text><text x="370" y="393" text-anchor="middle" font-size="12.5">tune on validation</text><text x="370" y="412" text-anchor="middle" font-size="12.5">test set used once</text><rect x="328.6" y="330" width="82.8" height="26" rx="6" fill="rgba(0,0,0,0.25)"/><rect x="328.6" y="327" width="82.8" height="26" rx="6" fill="#6ea8e6"/><text class="tag-t" x="370" y="344.5" text-anchor="middle" style="fill:#22252e">TRAINING</text>
+<svg class="il" viewBox="0 0 740 424" role="img" aria-label="Flow chart. What it is: the model learns the training data plus its noise, so it is great on training data and bad on new data. Detect it: a big gap where training accuracy is much higher than test accuracy, confirmed with k-fold cross-validation. Prevent it in four places. Data: more diverse data, augmentation, proper splits. Features: pruning, which means feature selection. Model: regularisation, a simpler model, dropout and ensembles. Training: early stopping and cross-validation.">
+<line x1="370" y1="108" x2="370" y2="140" stroke="#22252e" stroke-width="8" stroke-linecap="round"/><line x1="370" y1="108" x2="370" y2="140" stroke="#c9a063" stroke-width="4.5" stroke-linecap="round"/><line x1="370" y1="216" x2="370" y2="252" stroke="#22252e" stroke-width="8" stroke-linecap="round"/><line x1="370" y1="216" x2="370" y2="252" stroke="#c9a063" stroke-width="4.5" stroke-linecap="round"/><rect x="170" y="34" width="400" height="78" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="170" y="30" width="400" height="78" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><rect x="321.0" y="20" width="98.0" height="26" rx="6" fill="rgba(0,0,0,0.25)"/><rect x="321.0" y="17" width="98.0" height="26" rx="6" fill="#ff6b5e"/><text class="tag-t" x="370" y="34.5" text-anchor="middle" style="fill:#fff">WHAT IT IS</text><text x="370" y="64" text-anchor="middle" font-size="15">learns the training data + its noise</text><text x="370" y="90" text-anchor="middle" font-size="15" font-weight="600">great on training data, bad on new data</text><rect x="170" y="144" width="400" height="76" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="170" y="140" width="400" height="76" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><rect x="324.8" y="130" width="90.39999999999999" height="26" rx="6" fill="rgba(0,0,0,0.25)"/><rect x="324.8" y="127" width="90.39999999999999" height="26" rx="6" fill="#f0b43c"/><text class="tag-t" x="370" y="144.5" text-anchor="middle" style="fill:#22252e">DETECT IT</text><text x="370" y="174" text-anchor="middle" font-size="15">big gap: train accuracy ≫ test accuracy</text><text x="370" y="200" text-anchor="middle" font-size="15">confirm with k-fold cross-validation</text><rect x="10" y="252" width="720" height="160" rx="18" fill="rgba(255,255,255,0.05)" stroke="rgba(241,243,248,0.6)" stroke-width="2.5" stroke-dasharray="10 8"/><rect x="30.0" y="242" width="98.0" height="26" rx="6" fill="rgba(0,0,0,0.25)"/><rect x="30.0" y="239" width="98.0" height="26" rx="6" fill="#4fb3a5"/><text class="tag-t" x="79.0" y="256.5" text-anchor="middle" style="fill:#0f2b25">PREVENT IT</text><rect x="26" y="278" width="158" height="120" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="26" y="274" width="158" height="120" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="105" y="302" text-anchor="middle" font-size="16" font-weight="700">DATA</text><text x="105" y="330" text-anchor="middle" font-size="13.5">more diverse data</text><text x="105" y="354" text-anchor="middle" font-size="13.5">augmentation</text><text x="105" y="378" text-anchor="middle" font-size="13.5">proper splits</text><rect x="200" y="278" width="158" height="120" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="200" y="274" width="158" height="120" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="279" y="302" text-anchor="middle" font-size="16" font-weight="700">FEATURES</text><text x="279" y="330" text-anchor="middle" font-size="13.5">pruning =</text><text x="279" y="354" text-anchor="middle" font-size="13.5">feature selection</text><rect x="374" y="278" width="158" height="120" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="374" y="274" width="158" height="120" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="453" y="302" text-anchor="middle" font-size="16" font-weight="700">MODEL</text><text x="453" y="330" text-anchor="middle" font-size="13.5">regularisation</text><text x="453" y="354" text-anchor="middle" font-size="13.5">simpler model</text><text x="453" y="378" text-anchor="middle" font-size="13.5">dropout, ensembles</text><rect x="548" y="278" width="158" height="120" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="548" y="274" width="158" height="120" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="627" y="302" text-anchor="middle" font-size="16" font-weight="700">TRAINING</text><text x="627" y="330" text-anchor="middle" font-size="13.5">early stopping</text><text x="627" y="354" text-anchor="middle" font-size="13.5">cross-validation</text>
 </svg>
       </div>
-      <figcaption>Spot it, then fix it in four places: <em>data, features, model, training.</em></figcaption>
+      <figcaption>What it is, how to spot it, <em>then fix it in four places.</em></figcaption>
     </figure>
 
     <h2>Memorising instead of learning</h2>
@@ -61,16 +73,18 @@
     <h3>Example: the wolf detector that learned snow</h3>
     <p>Train a wolf classifier on photos where every wolf happens to be standing in snow. Instead of learning features like ears, snout and fur, the model learns the background. Show it a wolf on grass and it fails to detect it. Show it a dog on snow and it calls it a wolf.</p>
 
-    <figure class="diagram illus">
+    <figure class="diagram illus doodle">
       <div class="diagram-inner">
-<svg class="il" viewBox="0 0 740 366" role="img" aria-label="Training photos: three wolves on snow labelled wolf and a dog on grass labelled dog. What the model learned: snow means wolf, not ears, snout or fur. New photos: a wolf on grass is predicted not a wolf, which is wrong; a dog on snow is predicted wolf, which is wrong. Fix: add wolves on grass, on rocks and in forests.">
-<rect x="20" y="40" width="230" height="250" rx="18" fill="rgba(255,255,255,0.05)" stroke="rgba(241,243,248,0.6)" stroke-width="2.5" stroke-dasharray="10 8"/><rect x="40.0" y="30" width="136.0" height="26" rx="6" fill="rgba(0,0,0,0.25)"/><rect x="40.0" y="27" width="136.0" height="26" rx="6" fill="#4fb3a5"/><text class="tag-t" x="108.0" y="44.5" text-anchor="middle" style="fill:#0f2b25">TRAINING PHOTOS</text><rect x="45" y="70" width="180" height="40" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="45" y="66" width="180" height="40" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="135" y="91" text-anchor="middle" font-size="13">wolf on snow → wolf</text><rect x="45" y="122" width="180" height="40" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="45" y="118" width="180" height="40" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="135" y="143" text-anchor="middle" font-size="13">wolf on snow → wolf</text><rect x="45" y="174" width="180" height="40" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="45" y="170" width="180" height="40" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="135" y="195" text-anchor="middle" font-size="13">wolf on snow → wolf</text><rect x="45" y="226" width="180" height="40" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="45" y="222" width="180" height="40" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="135" y="247" text-anchor="middle" font-size="13">dog on grass → dog</text><line x1="250" y1="165" x2="285" y2="165" stroke="#22252e" stroke-width="8" stroke-linecap="round"/><line x1="250" y1="165" x2="285" y2="165" stroke="#c9a063" stroke-width="4.5" stroke-linecap="round"/><rect x="285" y="109" width="170" height="120" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="285" y="105" width="170" height="120" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><rect x="302.0" y="95" width="136.0" height="26" rx="6" fill="rgba(0,0,0,0.25)"/><rect x="302.0" y="92" width="136.0" height="26" rx="6" fill="#ff6b5e"/><text class="tag-t" x="370" y="109.5" text-anchor="middle" style="fill:#fff">WHAT IT LEARNED</text><text class="val" x="370" y="165" text-anchor="middle">snow = wolf</text><text x="370" y="198" text-anchor="middle" font-size="12">not ears, snout, fur</text><line x1="455" y1="165" x2="490" y2="165" stroke="#22252e" stroke-width="8" stroke-linecap="round"/><line x1="455" y1="165" x2="490" y2="165" stroke="#c9a063" stroke-width="4.5" stroke-linecap="round"/><rect x="490" y="40" width="230" height="250" rx="18" fill="rgba(255,255,255,0.05)" stroke="rgba(241,243,248,0.6)" stroke-width="2.5" stroke-dasharray="10 8"/><rect x="510.0" y="30" width="98.0" height="26" rx="6" fill="rgba(0,0,0,0.25)"/><rect x="510.0" y="27" width="98.0" height="26" rx="6" fill="#ff6b5e"/><text class="tag-t" x="559.0" y="44.5" text-anchor="middle" style="fill:#fff">NEW PHOTOS</text><rect x="515" y="74" width="180" height="44" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="515" y="70" width="180" height="44" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="605" y="97" text-anchor="middle" font-size="13">wolf on grass</text><rect x="515" y="124" width="180" height="32" rx="8" fill="#22252e" stroke="#ff6b5e" stroke-width="2.5"/><text class="act-t" x="605.0" y="145" text-anchor="middle">→ not a wolf ✗</text><rect x="515" y="184" width="180" height="44" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="515" y="180" width="180" height="44" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="605" y="207" text-anchor="middle" font-size="13">dog on snow</text><rect x="515" y="234" width="180" height="32" rx="8" fill="#22252e" stroke="#ff6b5e" stroke-width="2.5"/><text class="act-t" x="605.0" y="255" text-anchor="middle">→ wolf ✗</text><rect x="140" y="318" width="460" height="32" rx="8" fill="#22252e" stroke="#4fb3a5" stroke-width="2.5"/><text class="act-t" x="370.0" y="339" text-anchor="middle">fix: wolves on grass, rocks, in forests</text>
+<svg class="il" viewBox="0 0 600 256" role="img" aria-label="Doodle. Training photo: a wolf standing in snow, labelled wolf, correct. The model learned that snow means wolf. New photo: a wolf standing on grass, which the model calls not a wolf, wrong.">
+<g filter="url(#rough)"><rect x="10" y="10" width="200" height="236" rx="18" fill="rgba(255,255,255,0.05)" stroke="rgba(241,243,248,0.6)" stroke-width="2.5" stroke-dasharray="10 8"/><rect x="390" y="10" width="200" height="236" rx="18" fill="rgba(255,255,255,0.05)" stroke="rgba(241,243,248,0.6)" stroke-width="2.5" stroke-dasharray="10 8"/><text x="110" y="42" text-anchor="middle" font-size="19" style="fill:#f3ecdc;font-family:Kalam, cursive">training photo</text><g transform="translate(110,116) scale(1.25)" fill="none" stroke="#f3ecdc" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M-30,-10 L-24,-42 L-9,-22 L9,-22 L24,-42 L30,-10 L37,0 L28,5 L22,16 L0,34 L-22,16 L-28,5 L-37,0 Z"/><path d="M-23,-33 L-15,-23 M23,-33 L15,-23"/><path d="M-8,12 Q0,8 8,12 M0,24 L0,30"/><circle cx="-11" cy="-4" r="2.6" fill="#f3ecdc" stroke="none"/><circle cx="11" cy="-4" r="2.6" fill="#f3ecdc" stroke="none"/><path d="M-6,19 L6,19 L0,26 Z" fill="#f3ecdc"/></g><path d="M24,186 Q60,166 100,182 T196,178" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M34,80 L46,80 M40,74 L40,86 M36,76 L44,84 M36,84 L44,76"/></g><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M174,76 L186,76 M180,70 L180,82 M176,72 L184,80 M176,80 L184,72"/></g><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M38,150 L50,150 M44,144 L44,156 M40,146 L48,154 M40,154 L48,146"/></g><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M170,150 L182,150 M176,144 L176,156 M172,146 L180,154 M172,154 L180,146"/></g><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M144,196 L156,196 M150,190 L150,202 M146,192 L154,200 M146,200 L154,192"/></g><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M64,200 L76,200 M70,194 L70,206 M66,196 L74,204 M66,204 L74,196"/></g><text x="110" y="232" text-anchor="middle" font-size="20" style="fill:#4fb3a5;font-family:Kalam, cursive">wolf ✓</text><text x="490" y="42" text-anchor="middle" font-size="19" style="fill:#f3ecdc;font-family:Kalam, cursive">new photo</text><g transform="translate(490,116) scale(1.25)" fill="none" stroke="#f3ecdc" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M-30,-10 L-24,-42 L-9,-22 L9,-22 L24,-42 L30,-10 L37,0 L28,5 L22,16 L0,34 L-22,16 L-28,5 L-37,0 Z"/><path d="M-23,-33 L-15,-23 M23,-33 L15,-23"/><path d="M-8,12 Q0,8 8,12 M0,24 L0,30"/><circle cx="-11" cy="-4" r="2.6" fill="#f3ecdc" stroke="none"/><circle cx="11" cy="-4" r="2.6" fill="#f3ecdc" stroke="none"/><path d="M-6,19 L6,19 L0,26 Z" fill="#f3ecdc"/></g><path d="M408,188 l4,-14 l4,14 l4,-10 l4,10" fill="none" stroke="#83C167" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M430,188 l4,-14 l4,14 l4,-10 l4,10" fill="none" stroke="#83C167" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M452,188 l4,-14 l4,14 l4,-10 l4,10" fill="none" stroke="#83C167" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M474,188 l4,-14 l4,14 l4,-10 l4,10" fill="none" stroke="#83C167" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M496,188 l4,-14 l4,14 l4,-10 l4,10" fill="none" stroke="#83C167" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M518,188 l4,-14 l4,14 l4,-10 l4,10" fill="none" stroke="#83C167" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M540,188 l4,-14 l4,14 l4,-10 l4,10" fill="none" stroke="#83C167" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M562,188 l4,-14 l4,14 l4,-10 l4,10" fill="none" stroke="#83C167" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><text x="490" y="232" text-anchor="middle" font-size="20" style="fill:#ff6b5e;font-family:Kalam, cursive">“not a wolf” ✗</text><path d="M222,128 Q300,108 378,128" fill="none" stroke="#c9a063" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)" style="color:#c9a063"/><text x="300" y="92" text-anchor="middle" font-size="18" style="fill:#f3ecdc;font-family:Kalam, cursive">it learned…</text><text x="300" y="164" text-anchor="middle" font-size="24" font-weight="700" style="fill:#ff6b5e;font-family:Kalam, cursive">snow = wolf</text></g>
 </svg>
       </div>
-      <figcaption>The snow is noise that happens to line up with the label. <em>The model learned the shortcut.</em></figcaption>
+      <figcaption>It didn't learn wolves. <em>It learned snow.</em></figcaption>
     </figure>
 
     <h3>Why it happens</h3>
+    <details class="fold fold-table">
+      <summary><span class="fold-kind">Table</span>Causes of overfitting</summary>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>Cause</th><th>What goes wrong</th><th>Example</th></tr></thead>
@@ -82,6 +96,7 @@
         </tbody>
       </table>
     </div>
+    </details>
 
     <div class="callout"><span class="hand" aria-hidden="true">👉</span><p>The opposite problem is <strong>underfitting</strong>: the model is too simple, so training <em>and</em> test error are both high. Overfitting is the case where training error is low and test error is high.</p></div>
   </section>
@@ -119,6 +134,8 @@
       <figcaption>Training error always goes down. Watch the validation curve turn back up.</figcaption>
     </figure>
 
+    <details class="fold fold-table">
+      <summary><span class="fold-kind">Table</span>Diagnosis from training vs test accuracy</summary>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>Training accuracy</th><th>Test accuracy</th><th>Diagnosis</th></tr></thead>
@@ -129,7 +146,10 @@
         </tbody>
       </table>
     </div>
+    </details>
 
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Pattern</span>training vs validation score across 5 folds</summary>
     <figure class="code"><div class="code-inner">
       <div class="code-head"><span class="tag good">Pattern</span><span class="label">training vs validation score across 5 folds</span><button class="copy" type="button">copy</button></div>
 <pre><code class="py">from sklearn.model_selection import StratifiedKFold, cross_validate
@@ -142,6 +162,7 @@ res = cross_validate(DecisionTreeClassifier(), X, y, cv=cv,
 print("train:", res["train_score"].mean())   # e.g. 1.00
 print("valid:", res["test_score"].mean())    # e.g. 0.72  -> big gap = overfitting</code></pre>
     </div></figure>
+    </details>
 
     <h3>Decision chart: is it overfitting?</h3>
     <figure class="diagram illus">
@@ -163,6 +184,8 @@ print("valid:", res["test_score"].mean())    # e.g. 0.72  -> big gap = overfitti
       <li><strong>Data augmentation.</strong> Create varied copies of existing examples: flip, crop, rotate, change colour, swap the background. The label stays the same, so the model has to rely on the animal.</li>
     </ul>
 
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Pattern</span>image augmentation in PyTorch (training set only)</summary>
     <figure class="code"><div class="code-inner">
       <div class="code-head"><span class="tag good">Pattern</span><span class="label">image augmentation in PyTorch (training set only)</span><button class="copy" type="button">copy</button></div>
 <pre><code class="py">from torchvision import transforms
@@ -175,6 +198,7 @@ train_tf = transforms.Compose([
     transforms.ToTensor(),
 ])</code></pre>
     </div></figure>
+    </details>
 
     <h3>Proper data splitting: what each set does</h3>
     <p>Split the data <strong>before</strong> any fitting, scaling or feature selection. Each set has one job.</p>
@@ -188,6 +212,8 @@ train_tf = transforms.Compose([
       <figcaption>Train learns, validation chooses, <em>test only reports.</em></figcaption>
     </figure>
 
+    <details class="fold fold-table">
+      <summary><span class="fold-kind">Table</span>What the train, validation and test sets each do</summary>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>Set</th><th>What it does</th><th>Example</th></tr></thead>
@@ -198,7 +224,10 @@ train_tf = transforms.Compose([
         </tbody>
       </table>
     </div>
+    </details>
 
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Pattern</span>60 / 20 / 20 split with its parameters</summary>
     <figure class="code"><div class="code-inner">
       <div class="code-head"><span class="tag good">Pattern</span><span class="label">60 / 20 / 20 split with its parameters</span><button class="copy" type="button">copy</button></div>
 <pre><code class="py">from sklearn.model_selection import train_test_split
@@ -214,12 +243,15 @@ X_tmp, X_test, y_tmp, y_test = train_test_split(
 X_train, X_val, y_train, y_val = train_test_split(
     X_tmp, y_tmp, test_size=0.25, stratify=y_tmp, random_state=42)</code></pre>
     </div></figure>
+    </details>
 
     <div class="callout"><span class="hand" aria-hidden="true">⚠️</span><p>For time-ordered data, don't shuffle: train on the past, validate and test on the future. For several rows per user or patient, keep each group in one set (<code>GroupKFold</code>). Otherwise the model sees near-copies of the test rows and the score looks better than it is.</p></div>
 
     <h3>Cross-validation: use all the data for tuning</h3>
     <p>With k-fold cross-validation the training data is split into <em>k</em> folds. The model trains on <em>k</em> − 1 folds and is scored on the fold left out, rotating until every fold has been the validation set once. Tune hyperparameters on the average score, and keep the test set aside.</p>
 
+    <details class="fold fold-table">
+      <summary><span class="fold-kind">Table</span>Cross-validation splitters and their parameters</summary>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>Splitter</th><th>Key parameters</th><th>Use when</th></tr></thead>
@@ -231,14 +263,20 @@ X_train, X_val, y_train, y_val = train_test_split(
         </tbody>
       </table>
     </div>
+    </details>
 
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Trap</span>tuning on the test set</summary>
     <figure class="code"><div class="code-inner">
       <div class="code-head"><span class="tag bad">Trap</span><span class="label">tuning on the test set</span><button class="copy" type="button">copy</button></div>
 <pre><code class="py">for depth in [3, 5, 10, None]:
     m = DecisionTreeClassifier(max_depth=depth).fit(X_train, y_train)
     print(depth, m.score(X_test, y_test))   # picking the best here leaks the test set</code></pre>
     </div></figure>
+    </details>
 
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Fix</span>tune with cross-validation, score the test set once</summary>
     <figure class="code"><div class="code-inner">
       <div class="code-head"><span class="tag good">Fix</span><span class="label">tune with cross-validation, score the test set once</span><button class="copy" type="button">copy</button></div>
 <pre><code class="py">from sklearn.model_selection import GridSearchCV
@@ -253,6 +291,7 @@ search.fit(X_train, y_train)            # each fold takes a turn as validation
 print(search.best_params_)
 print(search.score(X_test, y_test))     # once, at the very end</code></pre>
     </div></figure>
+    </details>
 
     <h3>Decision chart: which data fix?</h3>
     <figure class="diagram illus">
@@ -272,6 +311,8 @@ print(search.score(X_test, y_test))     # once, at the very end</code></pre>
 
     <h3>Pruning (feature selection)</h3>
     <p>Pruning, also called <strong>feature selection</strong>, keeps the features that matter most and removes irrelevant ones. Fewer noisy inputs means fewer accidental patterns to memorise. Example: when predicting house prices, keep square footage and location, drop the colour of the front door.</p>
+    <details class="fold fold-table">
+      <summary><span class="fold-kind">Table</span>Pruning (feature selection) methods and parameters</summary>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>Method</th><th>Key parameters</th><th>How it picks</th></tr></thead>
@@ -283,12 +324,15 @@ print(search.score(X_test, y_test))     # once, at the very end</code></pre>
         </tbody>
       </table>
     </div>
+    </details>
     <div class="callout"><span class="hand" aria-hidden="true">👉</span><p>"Pruning" also names a tree technique: cutting branches that only fit noise. In scikit-learn that's cost-complexity pruning with <code>ccp_alpha</code> (below). Say which one you mean in an interview.</p></div>
 
     <h3>Regularisation</h3>
     <p>Regularisation adds a penalty on large weights to the loss, so the model prefers simpler fits. <strong>L1</strong> (Lasso) adds the sum of absolute weights and can zero some out. <strong>L2</strong> (Ridge, weight decay) adds the sum of squared weights and shrinks all of them.</p>
 
     <h3>Reduce complexity: the parameters to turn</h3>
+    <details class="fold fold-table">
+      <summary><span class="fold-kind">Table</span>Complexity parameters for each model</summary>
     <div class="tbl-wrap tbl-wide">
       <table>
         <thead><tr><th>Model</th><th>Parameter</th><th>Direction</th><th>What it does</th><th>Example</th></tr></thead>
@@ -302,14 +346,20 @@ print(search.score(X_test, y_test))     # once, at the very end</code></pre>
         </tbody>
       </table>
     </div>
+    </details>
 
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Trap</span>a tree with no limits memorises the training set</summary>
     <figure class="code"><div class="code-inner">
       <div class="code-head"><span class="tag bad">Trap</span><span class="label">a tree with no limits memorises the training set</span><button class="copy" type="button">copy</button></div>
 <pre><code class="py">tree = DecisionTreeClassifier().fit(X_train, y_train)   # max_depth=None by default
 tree.score(X_train, y_train)   # 1.00
 tree.score(X_val, y_val)       # 0.71</code></pre>
     </div></figure>
+    </details>
 
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Fix</span>limit depth and leaf size, prune weak branches</summary>
     <figure class="code"><div class="code-inner">
       <div class="code-head"><span class="tag good">Fix</span><span class="label">limit depth and leaf size, prune weak branches</span><button class="copy" type="button">copy</button></div>
 <pre><code class="py">tree = DecisionTreeClassifier(
@@ -319,6 +369,7 @@ tree.score(X_val, y_val)       # 0.71</code></pre>
     random_state=42,
 ).fit(X_train, y_train)</code></pre>
     </div></figure>
+    </details>
 
     <h3>Dropout and ensembling</h3>
     <ul class="plain">
@@ -343,6 +394,8 @@ tree.score(X_val, y_val)       # 0.71</code></pre>
     <h2>Stop before it memorises</h2>
     <p><strong>Early stopping</strong> watches the validation loss during training and stops when it hasn't improved for a set number of epochs (the <em>patience</em>), then keeps the weights from the best epoch. Models learn the general pattern first and the noise later, so stopping early leaves the noise out.</p>
 
+    <details class="fold fold-table">
+      <summary><span class="fold-kind">Table</span>Early-stopping parameters by library</summary>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>Library</th><th>Parameters</th></tr></thead>
@@ -353,7 +406,10 @@ tree.score(X_val, y_val)       # 0.71</code></pre>
         </tbody>
       </table>
     </div>
+    </details>
 
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Pattern</span>early stopping in a PyTorch loop</summary>
     <figure class="code"><div class="code-inner">
       <div class="code-head"><span class="tag good">Pattern</span><span class="label">early stopping in a PyTorch loop</span><button class="copy" type="button">copy</button></div>
 <pre><code class="py">import copy
@@ -371,6 +427,7 @@ for epoch in range(200):
             break
 model.load_state_dict(best_state)                 # restore the best epoch</code></pre>
     </div></figure>
+    </details>
 
     <h3>Decision chart: when do you stop training?</h3>
     <figure class="diagram illus">

@@ -449,3 +449,22 @@ html[data-skin="beige"] .signature { color: #6e5b3e !important; text-shadow: non
 .skin-switch button { all: unset; cursor: pointer; font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); padding: 0.22rem 0.7rem; border-radius: 999px; }
 .skin-switch button[aria-pressed="true"] { background: var(--accent); color: var(--bg); font-weight: 600; }
 .skin-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Collapsible tables and code (Question 2 onward) ---------- */
+.fold { margin: 1rem 0; }
+.fold > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap;
+  font-family: var(--font-display); font-weight: 600; font-size: 1rem; line-height: 1.3;
+  padding: 0.6rem 0.9rem; border-radius: 12px; border: 2px dashed var(--fold-c); background: color-mix(in srgb, var(--fold-c) 6%, transparent); }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: "show ▾"; margin-left: auto; font-family: var(--font-hand); font-weight: 700; font-size: 0.95rem; color: var(--fold-c); }
+.fold[open] > summary::after { content: "hide ▴"; }
+.fold[open] > summary { margin-bottom: 0.7rem; border-style: solid; }
+.fold > summary:hover { background: color-mix(in srgb, var(--fold-c) 12%, transparent); }
+.fold-kind { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.15rem 0.55rem; border-radius: 999px;
+  background: color-mix(in srgb, var(--fold-c) 18%, transparent); color: var(--fold-c); }
+.fold-table { --fold-c: var(--box-yellow); }
+.fold-code { --fold-c: var(--box-pink); }
+
+/* ---------- Small doodle figures ---------- */
+.diagram.doodle .diagram-inner { max-width: 32rem; }
+.diagram.doodle svg { min-width: 0; }
