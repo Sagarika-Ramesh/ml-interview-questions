@@ -153,7 +153,7 @@ prep = make_pipeline(
 
     <div class="callout"><span class="hand" aria-hidden="true">⚠️</span><p>Compute percentiles and scalers on the <strong>training set only</strong>. Fitting them on all the data leaks test-set information into training.</p></div>
 
-    <h3>Decision chart: what to do with the value?</h3>
+    <h3>What to do with the value?</h3>
     <figure class="diagram illus">
       <div class="diagram-inner">
 <svg class="il" viewBox="0 0 740 392" role="img" aria-label="Decision chart for handling an outlier value. If it is an error you can correct, fix it; if you can't, set it to missing or drop the row. If it is real and sits in a feature, log or Box-Cox transform skewed features and winsorize the rest at the 1st and 99th percentiles. If it is real and sits in the target, don't clip it; use a robust loss instead. Then scale features with RobustScaler.">
@@ -262,7 +262,7 @@ model = lgb.LGBMRegressor(objective="huber", alpha=1.0)   # alpha is δ here</co
     <h3>Classification: outliers are usually wrong labels</h3>
     <p>In classification, the outliers that hurt are usually <strong>mislabeled examples</strong>. Cross-entropy pushes hard to fit them. Options: label smoothing, generalized or symmetric cross-entropy, and small-loss selection methods such as co-teaching. Focal loss up-weights hard examples, so it can make label noise <em>worse</em>.</p>
 
-    <h3>Decision chart: which loss? (regression)</h3>
+    <h3>Which loss? (regression)</h3>
     <figure class="diagram illus">
       <div class="diagram-inner">
 <svg class="il" viewBox="0 0 760 356" role="img" aria-label="Decision chart for picking a regression loss. If the target has no outliers and the features have none, mean squared error with ordinary least squares is fine. If the features have outliers, cap or transform them and then mean squared error is fine, or use trees, which ignore how extreme a feature value is, or leverage-robust regression such as RANSAC or Theil-Sen. If the target has outliers: to predict a robust mean use Huber loss, for the median use mean absolute error, and for a percentile use quantile, or pinball, loss. Huber guards against outliers in y, not high-leverage points in X.">
@@ -296,7 +296,7 @@ model = lgb.LGBMRegressor(objective="huber", alpha=1.0)   # alpha is δ here</co
     </div>
     </details>
 
-    <h3>Decision chart: which model?</h3>
+    <h3>Which model?</h3>
     <figure class="diagram illus">
       <div class="diagram-inner">
 <svg class="il" viewBox="0 0 740 300" role="img" aria-label="Decision chart for choosing a model. If the outliers are in the features: tree-based models are fine as they are; any other model, such as linear, neural or distance-based, needs the features winsorized or log-transformed and scaled with RobustScaler. If the outliers are in the target: use Huber or RANSAC when you need a linear, explainable model, otherwise gradient boosting with a Huber objective. If both, do both.">
@@ -329,7 +329,7 @@ optimizer.step()</code></pre>
     </div></figure>
     </details>
 
-    <h3>Decision chart: what goes wrong in training?</h3>
+    <h3>What goes wrong in training?</h3>
     <figure class="diagram illus">
       <div class="diagram-inner">
 <svg class="il" viewBox="0 0 740 318" role="img" aria-label="Decision chart for training, by symptom. The first three fixes work for regression and classification; Huber loss is for regression. If the loss spikes on some batches, clip gradients. If training score is far better than validation (overfitting), add L1 or L2 penalties and dropout. If some labels might be wrong, use early stopping. If a few big target errors dominate the loss, switch to Huber loss.">
@@ -366,7 +366,7 @@ for name, m in {"OLS": ols, "Huber": huber}.items():
     </div></figure>
     </details>
 
-    <h3>Decision chart: how to evaluate?</h3>
+    <h3>How to evaluate?</h3>
     <figure class="diagram illus">
       <div class="diagram-inner">
 <svg class="il" viewBox="0 0 760 330" role="img" aria-label="Decision chart for evaluation. Always keep a robust main metric, mean absolute error. If the extremes do not matter to the business, report MAE and median absolute error. If they do and you can identify the extreme rows, add an error metric computed on that slice. If you cannot identify them, add a tail metric such as the 90th-percentile absolute error. Either way, read the worst residuals. RMSE alone is dominated by a few big errors.">

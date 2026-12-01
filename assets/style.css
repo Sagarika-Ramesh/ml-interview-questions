@@ -451,34 +451,33 @@ html[data-skin="beige"] .signature { color: #6e5b3e !important; text-shadow: non
 .skin-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ---------- Collapsible tables and code (every question page) ---------- */
-/* Each bar is a solid, button-like box with a filled "click to show" pill, so readers know to tap it. */
-.fold { margin: 1.1rem 0; }
+/* Soft pastel bar; a handwritten "click to show" and a hand-drawn arrow doodle mark it as clickable. */
+.fold { margin: 1rem 0; }
 .fold > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap;
-  font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; line-height: 1.3;
-  padding: 0.7rem 0.8rem 0.7rem 0.9rem; border-radius: 12px; border: 2.5px solid var(--fold-c);
-  background: color-mix(in srgb, var(--fold-c) 14%, var(--card));
-  box-shadow: 0 4px 0 color-mix(in srgb, var(--fold-c) 55%, transparent);
-  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease; }
+  font-family: var(--font-display); font-weight: 600; font-size: 1rem; line-height: 1.3; color: var(--fg);
+  padding: 0.65rem 0.9rem; border-radius: 14px;
+  border: 1.5px solid color-mix(in srgb, var(--fold-c) 38%, var(--card));
+  background: color-mix(in srgb, var(--fold-c) 9%, var(--card));
+  transition: background 0.15s ease, border-color 0.15s ease; }
 .fold > summary::-webkit-details-marker { display: none; }
-.fold > summary::after { content: "👆 click to show ▾"; margin-left: auto; white-space: nowrap;
-  font-family: var(--font-display); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.02em;
-  padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--fold-c); color: var(--fold-ink);
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--fold-c) 60%, transparent); animation: foldpulse 2.4s ease-in-out infinite; }
-.fold[open] > summary::after { content: "hide ▴"; animation: none; }
-.fold > summary:hover { transform: translateY(-2px); box-shadow: 0 6px 0 color-mix(in srgb, var(--fold-c) 55%, transparent);
-  background: color-mix(in srgb, var(--fold-c) 22%, var(--card)); }
-.fold > summary:active { transform: translateY(2px); box-shadow: 0 1px 0 color-mix(in srgb, var(--fold-c) 55%, transparent); }
-.fold > summary:focus-visible { outline: 3px solid var(--fold-c); outline-offset: 3px; }
+.fold > summary::after { content: "click to show"; order: 2; margin-left: auto; white-space: nowrap;
+  font-family: var(--font-hand); font-weight: 700; font-size: 1rem; color: color-mix(in srgb, var(--fold-c) 70%, var(--fg)); }
+.fold > summary::before { content: ""; order: 3; width: 22px; height: 26px; flex: none;
+  background: color-mix(in srgb, var(--fold-c) 70%, var(--fg));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2026%2030%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%203c7%200%2011%204%209%209-1.6%203.6-6%202.6-5-.8%201.2-3.6%207-3%208.4%201.6%201%203.4-.4%207.4-2.6%2011%22/%3E%3Cpath%20d%3D%22M10.2%2021.4l3.6%203.4%203-4.4%22/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2026%2030%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%203c7%200%2011%204%209%209-1.6%203.6-6%202.6-5-.8%201.2-3.6%207-3%208.4%201.6%201%203.4-.4%207.4-2.6%2011%22/%3E%3Cpath%20d%3D%22M10.2%2021.4l3.6%203.4%203-4.4%22/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.2s ease; }
+.fold[open] > summary::after { content: "hide"; }
+.fold[open] > summary::before { transform: rotate(180deg); }
+.fold > summary:hover { background: color-mix(in srgb, var(--fold-c) 15%, var(--card)); border-color: color-mix(in srgb, var(--fold-c) 60%, var(--card)); }
+.fold > summary:hover::before { transform: translateY(2px); }
+.fold[open] > summary:hover::before { transform: rotate(180deg) translateY(2px); }
+.fold > summary:focus-visible { outline: 2px solid color-mix(in srgb, var(--fold-c) 70%, var(--card)); outline-offset: 3px; }
 .fold[open] > summary { margin-bottom: 0.7rem; }
-.fold-kind { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.18rem 0.55rem; border-radius: 999px;
-  border: 1.5px solid var(--fold-c); color: var(--fold-c); background: var(--card); }
-.fold-table { --fold-c: var(--box-yellow); --fold-ink: #fff; }
-.fold-code { --fold-c: var(--box-pink); --fold-ink: #fff; }
-html[data-theme="dark"] .fold-table { --fold-ink: #2a2200; }
-html[data-theme="dark"] .fold-code { --fold-ink: #3a0d22; }
-@keyframes foldpulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--fold-c) 55%, transparent); }
-  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--fold-c) 0%, transparent); } }
-@media (prefers-reduced-motion: reduce) { .fold > summary::after { animation: none; } .fold > summary { transition: none; } }
+.fold-kind { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.18rem 0.6rem; border-radius: 999px;
+  background: color-mix(in srgb, var(--fold-c) 18%, var(--card)); color: color-mix(in srgb, var(--fold-c) 65%, var(--fg)); }
+.fold-table { --fold-c: var(--box-yellow); }
+.fold-code { --fold-c: var(--box-pink); }
+@media (prefers-reduced-motion: reduce) { .fold > summary, .fold > summary::before { transition: none; } }
 
 /* ---------- Small doodle figures ---------- */
 .diagram.doodle .diagram-inner { max-width: 32rem; }

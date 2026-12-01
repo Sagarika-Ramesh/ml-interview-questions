@@ -51,7 +51,7 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
   and every `figure.code` in
   `<details class="fold fold-code"><summary><span class="fold-kind">Code · Pattern</span>the code-head label</summary> … </details>`
   (use the block's own tag: Pattern, Trap, Fix or Note). The summary must say what the table or code is.
-  End each content section with its own **decision chart** (`h3` "Decision chart: …" plus a
+- End each content section with its own **decision chart** (an `h3` that is just the question, e.g. "Which data to fix?", with NO "Decision chart:" prefix, plus a
   `figure.diagram.illus` built with `tools/figure_helpers.py`), placed inside the section it belongs to
   (e.g. "which loss?" in the loss section), never collected at the bottom.
 - **Follow-ups interviewers ask** (`#followups`): hint "Try answering out loud, then tap a card

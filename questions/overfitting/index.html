@@ -164,7 +164,7 @@ print("valid:", res["test_score"].mean())    # e.g. 0.72  -> big gap = overfitti
     </div></figure>
     </details>
 
-    <h3>Decision chart: is it overfitting?</h3>
+    <h3>Is it overfitting?</h3>
     <figure class="diagram illus">
       <div class="diagram-inner">
 <svg class="il" viewBox="0 0 740 318" role="img" aria-label="Decision chart. If training error is not low, the model is underfitting: add features or capacity. If training error is low and test error is much higher, it is overfitting: regularise or simplify. If test error is close to training error, it is a good fit. Confirm with k-fold cross-validation.">
@@ -293,7 +293,7 @@ print(search.score(X_test, y_test))     # once, at the very end</code></pre>
     </div></figure>
     </details>
 
-    <h3>Decision chart: which data fix?</h3>
+    <h3>Which data to fix?</h3>
     <figure class="diagram illus">
       <div class="diagram-inner">
 <svg class="il" viewBox="0 0 740 318" role="img" aria-label="Decision chart. If you can collect more labelled data, collect diverse data, for example wolves on grass, rocks and in forests. If not and the data is images, audio or text, use augmentation such as flips, crops and background swaps. Otherwise simplify with pruning and regularisation. Always split into train, validation and test first and fit preprocessing on the training set only.">
@@ -377,7 +377,7 @@ tree.score(X_val, y_val)       # 0.71</code></pre>
       <li><strong>Ensembling</strong> combines many models. Bagging and random forests average many deep trees trained on different samples, which cancels out their individual quirks and lowers variance.</li>
     </ul>
 
-    <h3>Decision chart: which complexity knob?</h3>
+    <h3>Which complexity knob?</h3>
     <figure class="diagram illus">
       <div class="diagram-inner">
 <svg class="il" viewBox="0 0 740 266" role="img" aria-label="Decision chart by model. Decision tree: max_depth 5, ccp_alpha 0.01. Linear or logistic regression: Ridge alpha 1.0, or C 0.1 for logistic regression. Gradient boosting: num_leaves 31, min_child_samples 50. Neural network: dropout p 0.3, weight decay 1e-4. If there are too many features, prune them first with SelectKBest, recursive feature elimination or Lasso.">
@@ -429,7 +429,7 @@ model.load_state_dict(best_state)                 # restore the best epoch</code
     </div></figure>
     </details>
 
-    <h3>Decision chart: when do you stop training?</h3>
+    <h3>When do you stop training?</h3>
     <figure class="diagram illus">
       <div class="diagram-inner">
 <svg class="il" viewBox="0 0 740 318" role="img" aria-label="Decision chart. If validation loss is still improving, keep training. If it isn't, check whether it has been flat for the patience number of epochs: if yes, stop early and restore the best weights; if not, wait, as it may still drop. Typical settings: patience 5 in a PyTorch loop, stopping_rounds 50 in LightGBM, n_iter_no_change 10 in scikit-learn.">
