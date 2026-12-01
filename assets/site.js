@@ -1,7 +1,7 @@
 // Parameter glossary: hover (or tap) a parameter name to see what it means, with an example.
 window.PARAM_TIPS = {
-  alpha: ["Strength of the regularisation penalty in Ridge, Lasso and ElasticNet. Higher alpha pushes the weights harder towards zero, so the model gets simpler.", "Ridge(alpha=1000) barely bends (validation MSE 24.5 on the underfitting example); alpha=1 follows the curve (2.3). Lower it to fix underfitting."],
-  C: ["Inverse of the regularisation strength in LogisticRegression and SVMs (roughly 1 / alpha). Higher C means a weaker penalty, so the model fits the training data more closely.", "Breast cancer data: C=0.001 gives 0.891 validation accuracy, C=1 gives 0.981. Raise it to fix underfitting, lower it to fix overfitting."],
+  alpha: ["Strength of the regularisation penalty in Ridge, Lasso and ElasticNet. Higher alpha pushes the weights harder towards zero, so the model gets simpler.", "Ridge(alpha=1000) barely bends: validation mean squared error (MSE) 24.5. Ridge(alpha=1) follows the curve: validation MSE 2.3. Lower is better, so lower alpha to fix underfitting."],
+  C: ["Inverse of the regularisation strength in LogisticRegression and SVMs (roughly 1 / alpha). Higher C means a weaker penalty, so the model fits the training data more closely.", "Breast cancer data: C=0.001 gives a validation accuracy of 0.891, C=1 gives a validation accuracy of 0.981 (higher is better). Raise it to fix underfitting, lower it to fix overfitting."],
   ccp_alpha: ["Cost-complexity pruning for decision trees: a branch is cut unless it lowers the error by at least this much.", "ccp_alpha=0.01 prunes away branches that only fit noise; the default 0 means no pruning."],
   max_depth: ["The most splits allowed from the root of a tree down to a leaf.", "max_depth=1 is a single split and underfits; max_depth=None keeps splitting until leaves are pure and can overfit."],
   min_samples_leaf: ["The fewest training rows a leaf of a tree may hold.", "min_samples_leaf=20 stops leaves built for one or two rows; lower it to let the tree capture finer patterns."],
@@ -46,7 +46,7 @@ window.PARAM_TIPS = {
   voting: ["How VotingClassifier combines its models.", "voting=\"soft\" averages predicted probabilities; \"hard\" takes a majority vote."],
   estimators: ["The list of base models in a stacking or voting ensemble.", "estimators=[(\"rf\", rf), (\"lr\", lr)]."],
   epsilon: ["HuberRegressor: where the loss switches from squared to linear, in units of the residual scale.", "epsilon=1.35 is the standard choice: robust to outliers, nearly as efficient as least squares on clean data."],
-  delta: ["Huber loss threshold: errors smaller than delta are squared, larger ones grow only linearly.", "nn.HuberLoss(delta=1.0) treats a 10-unit error as 9.5, not 50."],
+  delta: ["Huber loss threshold: errors smaller than delta are squared, larger ones grow only linearly.", "nn.HuberLoss(delta=1.0): an error of 10 adds a loss of 9.5, where half squared error would add 50, so one outlier pulls the fit far less."],
   residual_threshold: ["RANSAC: the largest error a point may have and still count as an inlier.", "residual_threshold=2.0: points more than 2 units off the fitted line are treated as outliers."],
   objective: ["The loss function LightGBM optimises.", "objective=\"huber\" for outlier-robust regression; \"regression\" is squared error."],
   nu: ["Degrees of freedom of a Student-t distribution: lower means heavier tails.", "nu=3 tolerates outliers; as nu grows it approaches a normal distribution."]
