@@ -31,8 +31,8 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
 
 ## Page structure (question page)
 
-- Top bar: breadcrumb `← All questions / Question N` on the left; colour legend on the right
-  (`ul.legend`: pink = Code, yellow = Key content, blue = Note).
+- Top bar: breadcrumb `← All questions / Question N` on the left; on the right a `div.topbar-right`
+  holding the colour legend (`ul.legend`: pink = Code, yellow = Key content, blue = Note) and the Beige | Dark switch.
 - `header.qcard` (yellow outline): "Question N" plus topic chips, `h1.qtitle` with one key word
   wrapped in `span.squiggle`, then **"The 30-second answer"** (`.short`), an interview-ready summary.
 - `ul.toc toc-q`: pill links to each section.
@@ -55,9 +55,14 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
 
 ## Visual rules
 
-- Base: **beige-yellow paper theme everywhere** (page `#f3e7c9`, cream cards `#fbf5e3`, dark-brown ink
-  `#2f2616`, muted `#6b5c43`, plum accent `#7a3f8f`), regardless of the device's dark/light setting.
-  All tokens live in the "BEIGE THEME" block at the end of `assets/style.css`; reuse them, don't hard-code.
+- **Two themes with a Beige | Dark switch** (beige is the default; the choice is saved in localStorage
+  under `mlprep-skin` by `assets/theme.js`):
+  - **Beige** (`<html data-skin="beige">`): page `#f3e7c9`, cream cards `#fbf5e3`, dark-brown ink `#2f2616`,
+    muted `#6b5c43`, plum accent `#7a3f8f`. Tokens are in the "BEIGE THEME" block at the end of `assets/style.css`.
+  - **Dark** (`<html data-theme="dark">`): the original charcoal `#14151b` look with purple accent.
+  - EVERY page must load `assets/theme.js` in `<head>` (so the right theme paints first) and put
+    `<div class="topbar-right">` + `ul.legend` + `div.skin-switch` (Beige/Dark buttons) in its top bar,
+    exactly as on the home page and the reference question page. Check new pages in BOTH themes.
   Fonts: Source Serif 4 body, Bricolage Grotesque headings, Kalam handwriting accents, JetBrains Mono code.
   Code panels stay dark (`#1f1c17`); illustration panels stay slate; graph panels stay near-black.
   Box outlines on beige: pink `#c2185b` (code), deep gold `#b07d0a` (key content), blue `#2a6db0` (notes).
@@ -87,7 +92,7 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
   space after. "tap to flip ↻" is a glowing, shimmering amber gradient.
 - Use flip cards only for genuinely tricky ideas, never simple recall facts.
 - Signature: "Sagarika" in Great Vibes, right-aligned below the footer, ink-brown
-  `#6e5b3e` so it reads on the beige page.
+  `#6e5b3e` in beige, greyish white `#e9e9ec` in dark.
 
 ## Writing rules
 
