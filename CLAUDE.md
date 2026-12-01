@@ -41,9 +41,13 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
   mind map hard to read: prefer a simple top-down flow with large text (15–16px), few words per box and
   a clear order (see Question 2: what it is → detect it → prevent it, split into four boxes).
   Since it comes first, avoid acronyms in it that haven't been spelled out yet.
-- For a concrete everyday example (like the wolf that learned snow), a **small doodle** works well:
-  `figure.diagram.illus.doodle`, hand-drawn line art in cream with the `#rough` filter and Kalam labels
-  (see Question 2). The `doodle` class keeps it narrow.
+- **Add illustrations generously; Sagarika loves them.** Wherever a concept, workflow or comparison is
+  easier to see than to read (fits, k-fold rotation, a tuning workflow flowchart, keep/drop features,
+  shrinking weights, deep vs shallow trees, dropout, bagging vs boosting, early stopping), add a **small
+  doodle**: `figure.diagram.illus.doodle`, hand-drawn cream line art on the slate panel with the `#rough`
+  filter, Kalam handwriting labels, coral/teal/amber accents and a short caption (see Question 2;
+  the page needs the hidden `<svg>` defs block with `#rough`). Draw your own version of any reference
+  chart in this style; never paste someone else's image.
 - Content `section`s, each with a `.kicker` (handwritten label), an `h2`, then prose, tables,
   code, figures and callouts as needed.
 - **Tables and code start collapsed.** Wrap every `div.tbl-wrap` (plus its `p.tbl-note`, if any) in
@@ -51,11 +55,11 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
   and every `figure.code` in
   `<details class="fold fold-code"><summary><span class="fold-kind">Code · Pattern</span>the code-head label</summary> … </details>`
   (use the block's own tag: Pattern, Trap, Fix or Note). The summary must say what the table or code is.
-- **Every table gets a brief lead-in right before it.** Tables start collapsed, so never put a heading
-  directly above a table. Write one or two plain sentences: the main takeaway, then say the table has the
-  details (e.g. "Methods fall into three families: filter, wrapper and embedded. The table lists each with
-  its parameters."). Do NOT explain the table's contents row by row in the prose. Headings must be plain
-  and descriptive (e.g. "Reduce model complexity", not "Reduce complexity: the parameters to turn").
+- **Every table gets a brief lead-in right before it, with no duplicate information.** Tables start
+  collapsed, so never put a heading directly above a table. The lead-in explains the idea in a sentence or
+  two (the why, not the rows), then says "Look at the table for …". If the table already describes the items,
+  do NOT repeat them in prose or in a bullet list next to it: pick one place for each fact. Headings must be
+  plain and descriptive (e.g. "Reduce model complexity", not "Reduce complexity: the parameters to turn").
 - End each content section with its own **decision chart** (an `h3` that is just the question, e.g. "Which data to fix?", with NO "Decision chart:" prefix, plus a
   `figure.diagram.illus` built with `tools/figure_helpers.py`), placed inside the section it belongs to
   (e.g. "which loss?" in the loss section), never collected at the bottom.

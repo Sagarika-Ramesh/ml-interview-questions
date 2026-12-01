@@ -105,8 +105,7 @@
   <section id="data">
     <div class="kicker">Layer 1 · the data</div>
     <h2>Find them, then decide what to do</h2>
-    <p>For a single feature, simple rules work. When a point is only odd as a <em>combination</em> of features (a 1.9 m tall person weighing 40 kg), you need a multivariate method.</p>
-    <p>Some methods look at one feature, others at combinations of features. The table compares five common ones.</p>
+    <p>For a single feature, simple rules work. When a point is only odd as a <em>combination</em> of features (a 1.9 m tall person weighing 40 kg), you need a multivariate method. Look at the table for five common methods and the catch with each.</p>
 
     <details class="fold fold-table">
       <summary><span class="fold-kind">Table</span>Outlier detection methods</summary>
@@ -215,7 +214,7 @@ prep = make_pipeline(
       <figcaption>Huber is quadratic inside ±δ and linear outside it, so big residuals stop dominating. (Huber is drawn at 2× the table formula so it lines up with MSE inside ±δ; scaling a loss doesn't change the fitted model.)</figcaption>
     </figure>
 
-    <p>Of the common losses, only mean squared error isn't robust, and Huber is the usual default. The table compares six losses and their formulas.</p>
+    <p>A robust loss grows more slowly than squared error for large residuals, so one far-off point can't dominate the fit. Look at the table to compare the common losses and their formulas.</p>
 
     <details class="fold fold-table">
       <summary><span class="fold-kind">Table</span>Loss functions compared</summary>
@@ -280,8 +279,7 @@ model = lgb.LGBMRegressor(objective="huber", alpha=1.0)   # alpha is δ here</co
   <section id="models">
     <div class="kicker">Layer 3 · the model</div>
     <h2>Some models barely notice outliers</h2>
-    <p>An important distinction: an outlier in the <strong>features (X)</strong> isn't the same as an outlier in the <strong>target (y)</strong>. Trees are robust to the first kind, but not automatically to the second.</p>
-    <p>Each model family copes differently. The table shows which are robust to odd features or odd targets, and how to fix the rest.</p>
+    <p>An important distinction: an outlier in the <strong>features (X)</strong> isn't the same as an outlier in the <strong>target (y)</strong>. Trees are robust to the first kind, but not automatically to the second. Look at the table for how each model family copes and how to fix it.</p>
 
     <details class="fold fold-table">
       <summary><span class="fold-kind">Table</span>How each model handles outliers</summary>
