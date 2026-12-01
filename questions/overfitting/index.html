@@ -83,6 +83,7 @@
     </figure>
 
     <h3>Why it happens</h3>
+    <p>Four things usually cause it. The data is <strong>too small or too narrow</strong>, so it doesn't cover the conditions the model will meet (every wolf on snow). The data is <strong>noisy</strong>, so the model fits errors as if they were signal. The model is <strong>too complex</strong>, with enough capacity to memorise each row. Or it is <strong>trained too long</strong>, so after learning the pattern it starts fitting the noise.</p>
     <details class="fold fold-table">
       <summary><span class="fold-kind">Table</span>Causes of overfitting</summary>
     <div class="tbl-wrap">
@@ -133,6 +134,8 @@
       </div>
       <figcaption>Training error always goes down. Watch the validation curve turn back up.</figcaption>
     </figure>
+
+    <p>Read the two numbers together. If training and test accuracy are both low, the model is <strong>underfitting</strong>. If both are high and close, it's a <strong>good fit</strong>. If training accuracy is high and test accuracy is much lower, say 99% vs 72%, it's <strong>overfitting</strong>.</p>
 
     <details class="fold fold-table">
       <summary><span class="fold-kind">Table</span>Diagnosis from training vs test accuracy</summary>
@@ -212,6 +215,8 @@ train_tf = transforms.Compose([
       <figcaption>Train learns, validation chooses, <em>test only reports.</em></figcaption>
     </figure>
 
+    <p>The <strong>training set</strong> fits the data: the model learns its weights and tree splits there, and scalers and encoders are fitted on it too. The <strong>validation set</strong> is for hyperparameter tuning and model selection, such as comparing <code>max_depth</code> 3 vs 10 or deciding when to stop training. The <strong>test set</strong> gives the final, unbiased score on unseen data and is used once, after every decision is made. A common split is 60 / 20 / 20.</p>
+
     <details class="fold fold-table">
       <summary><span class="fold-kind">Table</span>What the train, validation and test sets each do</summary>
     <div class="tbl-wrap">
@@ -249,6 +254,7 @@ X_train, X_val, y_train, y_val = train_test_split(
 
     <h3>Cross-validation: use all the data for tuning</h3>
     <p>With k-fold cross-validation the training data is split into <em>k</em> folds. The model trains on <em>k</em> − 1 folds and is scored on the fold left out, rotating until every fold has been the validation set once. Tune hyperparameters on the average score, and keep the test set aside.</p>
+    <p>Pick the splitter that matches the data. <code>KFold</code> suits independent rows, <code>StratifiedKFold</code> keeps the class ratios equal in every fold for classification, <code>GroupKFold</code> keeps all rows of one user or patient in the same fold, and <code>TimeSeriesSplit</code> always trains on the past and validates on the future. Five folds (<code>n_splits=5</code>) is the usual default.</p>
 
     <details class="fold fold-table">
       <summary><span class="fold-kind">Table</span>Cross-validation splitters and their parameters</summary>
@@ -311,6 +317,7 @@ print(search.score(X_test, y_test))     # once, at the very end</code></pre>
 
     <h3>Pruning (feature selection)</h3>
     <p>Pruning, also called <strong>feature selection</strong>, keeps the features that matter most and removes irrelevant ones. Fewer noisy inputs means fewer accidental patterns to memorise. Example: when predicting house prices, keep square footage and location, drop the colour of the front door.</p>
+    <p>There are three families of methods. <strong>Filter</strong> methods score each feature on its own and keep the best ones (<code>SelectKBest(k=20)</code>). <strong>Wrapper</strong> methods fit the model, drop the weakest feature and repeat (recursive feature elimination). <strong>Embedded</strong> methods select while training: an L1 (Lasso) penalty pushes useless weights to exactly zero, and tree importances can be thresholded with <code>SelectFromModel</code>.</p>
     <details class="fold fold-table">
       <summary><span class="fold-kind">Table</span>Pruning (feature selection) methods and parameters</summary>
     <div class="tbl-wrap">
@@ -330,7 +337,8 @@ print(search.score(X_test, y_test))     # once, at the very end</code></pre>
     <h3>Regularisation</h3>
     <p>Regularisation adds a penalty on large weights to the loss, so the model prefers simpler fits. <strong>L1</strong> (Lasso) adds the sum of absolute weights and can zero some out. <strong>L2</strong> (Ridge, weight decay) adds the sum of squared weights and shrinks all of them.</p>
 
-    <h3>Reduce complexity: the parameters to turn</h3>
+    <h3>Reduce model complexity</h3>
+    <p>Every model has settings that control how much it can memorise: how deep a tree grows, how many leaves it has, how strong the penalty is, how many layers a network has. Turning capacity down (or the penalty up) forces the model to learn the general pattern instead of individual rows. For example, a tree with no depth limit can give every house its own leaf, while <code>max_depth=5</code> allows at most five questions per prediction. The table lists the main parameter for each model, which way to turn it and a starting value; tune the exact value with cross-validation.</p>
     <details class="fold fold-table">
       <summary><span class="fold-kind">Table</span>Complexity parameters for each model</summary>
     <div class="tbl-wrap tbl-wide">
@@ -371,11 +379,58 @@ tree.score(X_val, y_val)       # 0.71</code></pre>
     </div></figure>
     </details>
 
-    <h3>Dropout and ensembling</h3>
+    <h3>Dropout</h3>
+    <p><strong>Dropout</strong> randomly switches off a fraction <code>p</code> of neurons at each training step (<code>nn.Dropout(p=0.3)</code>), so the network can't rely on a few of them to memorise particular examples. It's turned off at prediction time (<code>model.eval()</code>).</p>
+
+    <h3>Ensembling: bagging, boosting and stacking</h3>
+    <p><strong>Ensembling</strong> combines many models so that no single model's quirks decide the prediction. The main methods differ in how the models are built and in which error they reduce: bagging lowers <strong>variance</strong> (the overfitting problem), boosting lowers <strong>bias</strong> (the underfitting problem) and needs its own guard against overfitting.</p>
     <ul class="plain">
-      <li><strong>Dropout</strong> randomly switches off a fraction <code>p</code> of neurons at each training step, so the network can't rely on a few of them. It's turned off at prediction time (<code>model.eval()</code>).</li>
-      <li><strong>Ensembling</strong> combines many models. Bagging and random forests average many deep trees trained on different samples, which cancels out their individual quirks and lowers variance.</li>
+      <li><strong>Bagging (bootstrap aggregating)</strong> trains many deep, high-variance models <em>in parallel</em>, each on a bootstrap sample (rows drawn with replacement), then averages their predictions or takes a majority vote. Each tree overfits in a different way, so averaging cancels out their individual quirks and lowers variance. Example: <code>BaggingClassifier(n_estimators=200, max_samples=0.8)</code>.</li>
+      <li><strong>Random forest</strong> is bagging of decision trees plus a random subset of features at every split (<code>max_features="sqrt"</code>). The trees end up less alike, so their average is steadier still. Adding more trees doesn't cause overfitting; past a point it just stops helping.</li>
+      <li><strong>Boosting</strong> trains small, weak models <em>one after another</em>, each fixing the errors of the ones before. Gradient boosting fits the remaining residuals; AdaBoost up-weights misclassified rows. This mainly lowers bias, but because it keeps chasing the last errors (including noise), too many rounds <strong>will</strong> overfit. Rein it in with a small <code>learning_rate</code> (0.05), early stopping on the number of rounds, row and column sampling (<code>subsample=0.8</code>, <code>colsample_bytree=0.8</code>) and small trees (<code>num_leaves</code>, <code>max_depth</code>). Examples: XGBoost, LightGBM, CatBoost.</li>
+      <li><strong>Stacking</strong> trains different model types (say a random forest, a boosted model and logistic regression), then a simple meta-model that learns how to combine their predictions. The meta-model must learn from <em>out-of-fold</em> predictions; if it sees predictions made on rows the base models trained on, it trusts them too much and overfits. <code>StackingClassifier(cv=5)</code> handles this.</li>
+      <li><strong>Voting / averaging</strong> is the simplest version: average the predicted probabilities of a few different models (<code>VotingClassifier(voting="soft")</code>).</li>
     </ul>
+    <p>In short: use bagging or a random forest when a single deep model overfits, and boosting when a simple model underfits, but always with early stopping. The table puts the four side by side.</p>
+    <details class="fold fold-table">
+      <summary><span class="fold-kind">Table</span>Bagging vs boosting vs stacking</summary>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Method</th><th>How the models are built</th><th>Mainly reduces</th><th>Can it overfit?</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td class="name">Bagging</td><td>In parallel, deep models on bootstrap samples, averaged</td><td><span class="pill yes">variance</span></td><td>Rarely; more models just stop helping</td><td><code>BaggingClassifier</code></td></tr>
+          <tr><td class="name">Random forest</td><td>Bagging of trees + random features per split</td><td><span class="pill yes">variance</span></td><td>Rarely; limit <code>max_depth</code> on noisy data</td><td><code>RandomForestClassifier</code></td></tr>
+          <tr><td class="name">Boosting</td><td>One after another, small models fixing earlier errors</td><td><span class="pill unk">bias</span></td><td><span class="pill no">yes</span> with too many rounds; use early stopping</td><td><code>LGBMClassifier</code>, XGBoost</td></tr>
+          <tr><td class="name">Stacking</td><td>Different models + a meta-model on out-of-fold predictions</td><td><span class="pill unk">both</span></td><td>Yes, if the meta-model sees in-fold predictions</td><td><code>StackingClassifier(cv=5)</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    </details>
+
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Pattern</span>bagging vs boosting with their anti-overfitting parameters</summary>
+    <figure class="code"><div class="code-inner">
+      <div class="code-head"><span class="tag good">Pattern</span><span class="label">bagging vs boosting with their anti-overfitting parameters</span><button class="copy" type="button">copy</button></div>
+<pre><code class="py">from sklearn.ensemble import RandomForestClassifier
+import lightgbm as lgb
+
+# Bagging: many deep trees, averaged -> lower variance
+rf = RandomForestClassifier(
+    n_estimators=300,       # more trees = steadier average
+    max_features="sqrt",    # random features per split = less alike trees
+    min_samples_leaf=5,
+    n_jobs=-1, random_state=42,
+).fit(X_train, y_train)
+
+# Boosting: small trees in sequence -> lower bias, needs early stopping
+gbm = lgb.LGBMClassifier(
+    n_estimators=2000, learning_rate=0.05,
+    num_leaves=31, subsample=0.8, subsample_freq=1, colsample_bytree=0.8,
+)
+gbm.fit(X_train, y_train, eval_set=[(X_val, y_val)],
+        callbacks=[lgb.early_stopping(stopping_rounds=50)])</code></pre>
+    </div></figure>
+    </details>
 
     <h3>Which complexity knob?</h3>
     <figure class="diagram illus">
@@ -393,6 +448,7 @@ tree.score(X_val, y_val)       # 0.71</code></pre>
     <div class="kicker">Step 4 · the training loop</div>
     <h2>Stop before it memorises</h2>
     <p><strong>Early stopping</strong> watches the validation loss during training and stops when it hasn't improved for a set number of epochs (the <em>patience</em>), then keeps the weights from the best epoch. Models learn the general pattern first and the noise later, so stopping early leaves the noise out.</p>
+    <p>You set it up by giving the model a validation set to watch and a patience. In LightGBM that's <code>lgb.early_stopping(stopping_rounds=50)</code> with an <code>eval_set</code>; scikit-learn's neural network and gradient boosting take <code>early_stopping=True</code> or <code>n_iter_no_change=10</code> with a <code>validation_fraction</code>; in PyTorch you write the check yourself, as in the loop below.</p>
 
     <details class="fold fold-table">
       <summary><span class="fold-kind">Table</span>Early-stopping parameters by library</summary>
@@ -470,7 +526,7 @@ model.load_state_dict(best_state)                 # restore the best epoch</code
       <li><span class="sn">5</span><b>Cross-validate</b><span>Tune on the average of k folds (<code>StratifiedKFold(n_splits=5, shuffle=True)</code>, <code>GridSearchCV(cv=5)</code>), with preprocessing inside a pipeline.</span></li>
       <li><span class="sn">6</span><b>Prune features</b><span>Pruning = feature selection: <code>SelectKBest(k=20)</code>, recursive feature elimination, Lasso.</span></li>
       <li><span class="sn">7</span><b>Simplify the model</b><span>L1 / L2 regularisation (<code>alpha</code> ↑, <code>C</code> ↓), <code>max_depth</code> ↓, <code>min_samples_leaf</code> ↑, <code>ccp_alpha</code>, <code>num_leaves</code> ↓, fewer layers.</span></li>
-      <li><span class="sn">8</span><b>Train carefully</b><span>Early stopping on validation loss with patience, dropout (<code>p=0.3</code>), and ensembles such as random forests.</span></li>
+      <li><span class="sn">8</span><b>Train carefully</b><span>Early stopping on validation loss with patience and dropout (<code>p=0.3</code>). Ensembles: bagging / random forests lower variance; boosting lowers bias but needs a small <code>learning_rate</code> and early stopping.</span></li>
     </ol>
   </section>
 

@@ -453,7 +453,7 @@ html[data-skin="beige"] .signature { color: #6e5b3e !important; text-shadow: non
 /* ---------- Collapsible tables and code (every question page) ---------- */
 /* Soft pastel bar; a handwritten "click to show" and a hand-drawn arrow doodle mark it as clickable. */
 .fold { margin: 1rem 0; }
-.fold > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap;
+.fold > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 0.7rem; flex-wrap: nowrap;
   font-family: var(--font-display); font-weight: 600; font-size: 1rem; line-height: 1.3; color: var(--fg);
   padding: 0.65rem 0.9rem; border-radius: 14px;
   border: 1.5px solid color-mix(in srgb, var(--fold-c) 38%, var(--card));
@@ -473,7 +473,7 @@ html[data-skin="beige"] .signature { color: #6e5b3e !important; text-shadow: non
 .fold[open] > summary:hover::before { transform: rotate(180deg) translateY(2px); }
 .fold > summary:focus-visible { outline: 2px solid color-mix(in srgb, var(--fold-c) 70%, var(--card)); outline-offset: 3px; }
 .fold[open] > summary { margin-bottom: 0.7rem; }
-.fold-kind { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.18rem 0.6rem; border-radius: 999px;
+.fold-kind { flex: none; white-space: nowrap; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.18rem 0.6rem; border-radius: 999px;
   background: color-mix(in srgb, var(--fold-c) 18%, var(--card)); color: color-mix(in srgb, var(--fold-c) 65%, var(--fg)); }
 .fold-table { --fold-c: var(--box-yellow); }
 .fold-code { --fold-c: var(--box-pink); }

@@ -106,6 +106,7 @@
     <div class="kicker">Layer 1 · the data</div>
     <h2>Find them, then decide what to do</h2>
     <p>For a single feature, simple rules work. When a point is only odd as a <em>combination</em> of features (a 1.9 m tall person weighing 40 kg), you need a multivariate method.</p>
+    <p>For one feature, <strong>interquartile range (IQR) fences</strong> flag values far outside the middle 50% of the data, and the <strong>z-score</strong> flags values more than about 3 standard deviations from the mean (the modified z-score uses the median instead, so the outliers don't distort it). For combinations of features, <strong>Mahalanobis distance</strong> measures distance while allowing for correlation, <strong>Isolation Forest</strong> finds points that random splits isolate quickly, and <strong>Local Outlier Factor (LOF)</strong> finds points sitting in a sparser area than their neighbours.</p>
 
     <details class="fold fold-table">
       <summary><span class="fold-kind">Table</span>Outlier detection methods</summary>
@@ -214,6 +215,8 @@ prep = make_pipeline(
       <figcaption>Huber is quadratic inside ±δ and linear outside it, so big residuals stop dominating. (Huber is drawn at 2× the table formula so it lines up with MSE inside ±δ; scaling a loss doesn't change the fitted model.)</figcaption>
     </figure>
 
+    <p>Of the common losses, only mean squared error is <strong>not</strong> robust. Mean absolute error (MAE) is robust and predicts the median. <strong>Huber</strong> is the usual default: squared for small errors, linear for big ones, with δ setting where it switches. Log-cosh behaves like a smooth Huber with nothing to tune. Quantile loss predicts a chosen percentile, and Cauchy loss almost ignores very large errors but is harder to optimise.</p>
+
     <details class="fold fold-table">
       <summary><span class="fold-kind">Table</span>Loss functions compared</summary>
     <div class="tbl-wrap">
@@ -278,6 +281,7 @@ model = lgb.LGBMRegressor(objective="huber", alpha=1.0)   # alpha is δ here</co
     <div class="kicker">Layer 3 · the model</div>
     <h2>Some models barely notice outliers</h2>
     <p>An important distinction: an outlier in the <strong>features (X)</strong> isn't the same as an outlier in the <strong>target (y)</strong>. Trees are robust to the first kind, but not automatically to the second.</p>
+    <p>Tree models (decision trees, random forests, gradient boosting) ignore how extreme a feature value is, but their leaves still average the target unless you give them a robust objective. Plain linear regression is pulled by both kinds. Robust regressors (Huber, RANSAC, Theil-Sen) handle odd targets. Distance-based models such as k-nearest neighbours need robust scaling first, neural networks need normalised inputs and a robust loss, and a Bayesian model with a Student-t likelihood expects the occasional far-off point.</p>
 
     <details class="fold fold-table">
       <summary><span class="fold-kind">Table</span>How each model handles outliers</summary>
