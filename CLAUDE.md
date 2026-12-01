@@ -51,10 +51,11 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
   and every `figure.code` in
   `<details class="fold fold-code"><summary><span class="fold-kind">Code · Pattern</span>the code-head label</summary> … </details>`
   (use the block's own tag: Pattern, Trap, Fix or Note). The summary must say what the table or code is.
-- **Every table needs a prose explanation right before it.** Because tables start collapsed, a reader who
-  never opens one must still get the point: write a short paragraph that explains the takeaway in words
-  (what the rows are and what to conclude), never a heading followed directly by a table. Headings must be
-  plain and descriptive (e.g. "Reduce model complexity", not "Reduce complexity: the parameters to turn").
+- **Every table gets a brief lead-in right before it.** Tables start collapsed, so never put a heading
+  directly above a table. Write one or two plain sentences: the main takeaway, then say the table has the
+  details (e.g. "Methods fall into three families: filter, wrapper and embedded. The table lists each with
+  its parameters."). Do NOT explain the table's contents row by row in the prose. Headings must be plain
+  and descriptive (e.g. "Reduce model complexity", not "Reduce complexity: the parameters to turn").
 - End each content section with its own **decision chart** (an `h3` that is just the question, e.g. "Which data to fix?", with NO "Decision chart:" prefix, plus a
   `figure.diagram.illus` built with `tools/figure_helpers.py`), placed inside the section it belongs to
   (e.g. "which loss?" in the loss section), never collected at the bottom.
