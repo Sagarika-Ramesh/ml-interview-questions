@@ -107,6 +107,8 @@
     <h2>Find them, then decide what to do</h2>
     <p>For a single feature, simple rules work. When a point is only odd as a <em>combination</em> of features (a 1.9 m tall person weighing 40 kg), you need a multivariate method.</p>
 
+    <details class="fold fold-table">
+      <summary><span class="fold-kind">Table</span>Outlier detection methods</summary>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>Method</th><th>Looks at</th><th>Good to know</th></tr></thead>
@@ -119,6 +121,7 @@
         </tbody>
       </table>
     </div>
+    </details>
 
     <h3>Then handle them</h3>
     <ul class="plain">
@@ -129,6 +132,8 @@
       <li><strong>Rank or bin</strong> with <code>QuantileTransformer</code>, so only the order of values matters.</li>
     </ul>
 
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Pattern</span>clip, log, robust-scale inside a pipeline</summary>
     <figure class="code"><div class="code-inner">
       <div class="code-head"><span class="tag good">Pattern</span><span class="label">clip, log, robust-scale inside a pipeline</span><button class="copy" type="button">copy</button></div>
 <pre><code class="py">import numpy as np
@@ -144,6 +149,7 @@ prep = make_pipeline(
     RobustScaler(),                  # centres on the median, scales by the IQR
 )</code></pre>
     </div></figure>
+    </details>
 
     <div class="callout"><span class="hand" aria-hidden="true">⚠️</span><p>Compute percentiles and scalers on the <strong>training set only</strong>. Fitting them on all the data leaks test-set information into training.</p></div>
 
@@ -208,6 +214,8 @@ prep = make_pipeline(
       <figcaption>Huber is quadratic inside ±δ and linear outside it, so big residuals stop dominating. (Huber is drawn at 2× the table formula so it lines up with MSE inside ±δ; scaling a loss doesn't change the fitted model.)</figcaption>
     </figure>
 
+    <details class="fold fold-table">
+      <summary><span class="fold-kind">Table</span>Loss functions compared</summary>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>Loss</th><th><i>L</i>(<i>r</i>)</th><th>Robust?</th><th>Trade-off</th></tr></thead>
@@ -222,13 +230,19 @@ prep = make_pipeline(
       </table>
     </div>
     <p class="tbl-note"><i>r</i> = <i>y</i> − <i>ŷ</i> (actual − predicted) · <i>δ</i>: Huber's switch point from squared to linear · <i>τ</i>: quantile to predict (0.5 = median) · <i>c</i>: Cauchy's scale, beyond which big errors add little loss · <i>e</i> ≈ 2.718 · log = natural log</p>
+    </details>
 
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Trap</span>default regressors minimise squared error</summary>
     <figure class="code"><div class="code-inner">
       <div class="code-head"><span class="tag bad">Trap</span><span class="label">default regressors minimise squared error</span><button class="copy" type="button">copy</button></div>
 <pre><code class="py">from sklearn.linear_model import LinearRegression
 model = LinearRegression().fit(X, y)   # one bad y value can tilt the whole line</code></pre>
     </div></figure>
+    </details>
 
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Fix</span>same model family, robust loss</summary>
     <figure class="code"><div class="code-inner">
       <div class="code-head"><span class="tag good">Fix</span><span class="label">same model family, robust loss</span><button class="copy" type="button">copy</button></div>
 <pre><code class="py"># scikit-learn
@@ -243,6 +257,7 @@ loss_fn = nn.HuberLoss(delta=1.0)                # instead of nn.MSELoss()
 import lightgbm as lgb
 model = lgb.LGBMRegressor(objective="huber", alpha=1.0)   # alpha is δ here</code></pre>
     </div></figure>
+    </details>
 
     <h3>Classification: outliers are usually wrong labels</h3>
     <p>In classification, the outliers that hurt are usually <strong>mislabeled examples</strong>. Cross-entropy pushes hard to fit them. Options: label smoothing, generalized or symmetric cross-entropy, and small-loss selection methods such as co-teaching. Focal loss up-weights hard examples, so it can make label noise <em>worse</em>.</p>
@@ -264,6 +279,8 @@ model = lgb.LGBMRegressor(objective="huber", alpha=1.0)   # alpha is δ here</co
     <h2>Some models barely notice outliers</h2>
     <p>An important distinction: an outlier in the <strong>features (X)</strong> isn't the same as an outlier in the <strong>target (y)</strong>. Trees are robust to the first kind, but not automatically to the second.</p>
 
+    <details class="fold fold-table">
+      <summary><span class="fold-kind">Table</span>How each model handles outliers</summary>
     <div class="tbl-wrap tbl-wide">
       <table>
         <thead><tr><th>Model</th><th>Outliers in X</th><th>Outliers in y</th><th>Why</th><th>How to fix</th><th>Example</th></tr></thead>
@@ -277,6 +294,7 @@ model = lgb.LGBMRegressor(objective="huber", alpha=1.0)   # alpha is δ here</co
         </tbody>
       </table>
     </div>
+    </details>
 
     <h3>Decision chart: which model?</h3>
     <figure class="diagram illus">
@@ -301,12 +319,15 @@ model = lgb.LGBMRegressor(objective="huber", alpha=1.0)   # alpha is δ here</co
       <li><strong>Early stopping:</strong> networks fit clean patterns first and memorise noisy points late in training, so stopping early leaves the noise out.</li>
     </ul>
 
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Note</span>gradient clipping in PyTorch</summary>
     <figure class="code"><div class="code-inner">
       <div class="code-head"><span class="tag note">Note</span><span class="label">gradient clipping in PyTorch</span><button class="copy" type="button">copy</button></div>
 <pre><code class="py">loss.backward()
 torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
 optimizer.step()</code></pre>
     </div></figure>
+    </details>
 
     <h3>Decision chart: what goes wrong in training?</h3>
     <figure class="diagram illus">
@@ -331,6 +352,8 @@ optimizer.step()</code></pre>
       <li>If the extremes matter to the business, evaluate them as <strong>a separate slice</strong> (e.g. an overall MAE of 10 can hide MAE = 4 for North America and MAE = 35 for Asia).</li>
     </ul>
 
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Pattern</span>compare a baseline with a robust model</summary>
     <figure class="code"><div class="code-inner">
       <div class="code-head"><span class="tag good">Pattern</span><span class="label">compare a baseline with a robust model</span><button class="copy" type="button">copy</button></div>
 <pre><code class="py">from sklearn.metrics import mean_absolute_error, median_absolute_error, root_mean_squared_error
@@ -341,6 +364,7 @@ for name, m in {"OLS": ols, "Huber": huber}.items():
           f"MAE={mean_absolute_error(y_test, p):.2f}  "
           f"MedAE={median_absolute_error(y_test, p):.2f}")</code></pre>
     </div></figure>
+    </details>
 
     <h3>Decision chart: how to evaluate?</h3>
     <figure class="diagram illus">

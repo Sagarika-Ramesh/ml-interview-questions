@@ -37,10 +37,20 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
   wrapped in `span.squiggle`, then **"The 30-second answer"** (`.short`), an interview-ready summary.
 - `ul.toc toc-q`: pill links to each section.
 - The first content section starts with the "Start here" kicker, then `h3#big-picture` "The big picture"
-  and the overview **mind map** (`figure.diagram.illus`, centre node plus one branch per area), before
-  anything else. Since it comes first, avoid acronyms in it that haven't been spelled out yet.
+  and the overview diagram (`figure.diagram.illus`), before anything else. Sagarika found a busy
+  mind map hard to read: prefer a simple top-down flow with large text (15–16px), few words per box and
+  a clear order (see Question 2: what it is → detect it → prevent it, split into four boxes).
+  Since it comes first, avoid acronyms in it that haven't been spelled out yet.
+- For a concrete everyday example (like the wolf that learned snow), a **small doodle** works well:
+  `figure.diagram.illus.doodle`, hand-drawn line art in cream with the `#rough` filter and Kalam labels
+  (see Question 2). The `doodle` class keeps it narrow.
 - Content `section`s, each with a `.kicker` (handwritten label), an `h2`, then prose, tables,
   code, figures and callouts as needed.
+- **Tables and code start collapsed.** Wrap every `div.tbl-wrap` (plus its `p.tbl-note`, if any) in
+  `<details class="fold fold-table"><summary><span class="fold-kind">Table</span>What the table is</summary> … </details>`
+  and every `figure.code` in
+  `<details class="fold fold-code"><summary><span class="fold-kind">Code · Pattern</span>the code-head label</summary> … </details>`
+  (use the block's own tag: Pattern, Trap, Fix or Note). The summary must say what the table or code is.
   End each content section with its own **decision chart** (`h3` "Decision chart: …" plus a
   `figure.diagram.illus` built with `tools/figure_helpers.py`), placed inside the section it belongs to
   (e.g. "which loss?" in the loss section), never collected at the bottom.
