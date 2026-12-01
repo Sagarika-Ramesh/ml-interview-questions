@@ -55,9 +55,12 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
 
 ## Visual rules
 
-- Base: dark, refined look (charcoal `#14151b` in dark mode, Source Serif 4 body, Bricolage
-  Grotesque headings, Kalam handwriting accents, JetBrains Mono code, purple accent). Light mode
-  must work too.
+- Base: **beige-yellow paper theme everywhere** (page `#f3e7c9`, cream cards `#fbf5e3`, dark-brown ink
+  `#2f2616`, muted `#6b5c43`, plum accent `#7a3f8f`), regardless of the device's dark/light setting.
+  All tokens live in the "BEIGE THEME" block at the end of `assets/style.css`; reuse them, don't hard-code.
+  Fonts: Source Serif 4 body, Bricolage Grotesque headings, Kalam handwriting accents, JetBrains Mono code.
+  Code panels stay dark (`#1f1c17`); illustration panels stay slate; graph panels stay near-black.
+  Box outlines on beige: pink `#c2185b` (code), deep gold `#b07d0a` (key content), blue `#2a6db0` (notes).
 - **Outline boxes, transparent fill:**
   - **Pink** (`.code`): every code block. Code-head tags: `Trap` (red), `Fix`/`Pattern` (green),
     `Note` (purple).
@@ -79,12 +82,12 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
   descriptive axis titles in `#cfcfcf` ("feature x", a rotated "target y", "residual r = y − ŷ",
   "loss L(r)"), as well as the short math labels at the arrow tips and a legend where needed.
 - **Follow-up flip cards**: rectangles (6px radius) stacked one below the other, a see-through
-  pastel yellow tint (about 13–20% alpha) with the normal theme text colour. NOT a near-solid
-  yellow with dark text; she called that "eww". Numbering is plain bold "1." in yellow with a
-  space after. "tap to flip ↻" is a glowing, shimmering yellow gradient.
+  pastel yellow tint (on beige: about 18% front / 28% back, gold border) with the normal ink text colour.
+  NOT a near-solid yellow; she called that "eww". Numbering is plain bold "1." in dark gold with a
+  space after. "tap to flip ↻" is a glowing, shimmering amber gradient.
 - Use flip cards only for genuinely tricky ideas, never simple recall facts.
-- Signature: "Sagarika" in Great Vibes, right-aligned below the footer, greyish white
-  `#e9e9ec` (soft grey `#8a8f99` in light mode).
+- Signature: "Sagarika" in Great Vibes, right-aligned below the footer, ink-brown
+  `#6e5b3e` so it reads on the beige page.
 
 ## Writing rules
 

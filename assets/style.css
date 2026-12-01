@@ -401,3 +401,62 @@ td.ex { min-width: 11rem; }
 .steps.steps-v b { font-size: 1.08rem; }
 .steps.steps-v span:last-child { font-size: 0.98rem; }
 .steps.steps-v span:last-child b { color: var(--fg); }
+
+/* =====================================================================
+   BEIGE THEME (site-wide, both light and dark preference)
+   Warm beige-yellow paper, dark brown ink. Overrides every earlier token.
+   ===================================================================== */
+:root, :root:not([data-theme="light"]), :root[data-theme="dark"], :root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3e7c9;            /* beige-yellow page */
+  --fg: #2f2616;            /* dark brown ink */
+  --muted: #6b5c43;
+  --rule: #d9c9a3;
+  --card: #fbf5e3;          /* lighter cream for cards, tables, question card */
+  --chip-bg: #eadcb8;
+  --chip-fg: #3a2f1c;
+  --callout-bg: #e4ecf3;
+  --callout-line: #b9cde0;
+  --accent: #7a3f8f;        /* plum: readable on beige */
+  --accent-soft: #eddcef;
+  --bad: #a8361a; --bad-soft: #f4d9cc;
+  --good: #1d6b3e; --good-soft: #d8e9cf;
+  --d-amber: #f1cf6b;       /* title highlighter */
+  --code-bg: #1f1c17;       /* code panels stay dark */
+  --box-pink: #c2185b;      /* code */
+  --box-yellow: #b07d0a;    /* key content (deep gold so it shows on beige) */
+  --box-blue: #2a6db0;      /* notes */
+}
+body { background: var(--bg); color: var(--fg); }
+a { color: var(--accent); }
+.eyebrow, section > .kicker, .count { color: var(--accent); }
+h1 .squiggle, .qcard .qtitle .squiggle { background: linear-gradient(transparent 60%, #f1cf6b 60%); }
+.qcard-inner { background: var(--card); }
+.toc a, .pager a, .legend { background: var(--card); color: var(--fg); border-color: var(--rule); }
+.toc a:hover, .pager a:hover { border-color: var(--accent); color: var(--accent); }
+.callout { color: var(--fg); }
+.tbl-wrap { background: color-mix(in srgb, var(--box-yellow) 5%, var(--card)); }
+th { color: var(--muted); }
+.steps .sn { background: var(--accent); color: #fff7e6; }
+.qitem { background: var(--card); }
+.qitem .meta span { background: var(--accent-soft); color: var(--accent); }
+.qitem .meta span.plain { background: var(--chip-bg); color: var(--muted); }
+.qsoon { color: var(--muted); }
+.diagram.graph figcaption, .tbl-note { color: var(--muted); }
+
+/* follow-up cards: pastel yellow on beige needs a touch more colour to stay visible */
+.flash-wide, :root:not([data-theme="dark"]) .flash-wide, :root:not([data-theme="light"]) .flash-wide { --note: 236, 182, 32; }
+.flash-wide .front { background: rgba(236, 182, 32, 0.18) !important; border-color: rgba(176, 125, 10, 0.55) !important; color: var(--fg) !important; }
+.flash-wide .back { background: rgba(236, 182, 32, 0.28) !important; border-color: rgba(176, 125, 10, 0.75) !important; color: var(--fg) !important; }
+.flash-wide .front .fn { color: #9a6a00 !important; filter: none !important; }
+.flash-wide .back .bq { color: var(--muted) !important; }
+.flash-wide .back code { background: rgba(47, 38, 22, 0.08); color: var(--fg); border-color: rgba(47, 38, 22, 0.18); }
+.flash-wide .front::after {
+  background-image: linear-gradient(90deg, #a35a00, #e09a00, #c77d00, #f0b400, #a35a00) !important;
+  filter: drop-shadow(0 0 4px rgba(240, 170, 0, 0.55)) !important;
+}
+
+/* signature: ink-brown so it reads on beige */
+.signature, html[data-theme="light"] .signature, :root:not([data-theme="dark"]) .signature, :root:not([data-theme="light"]) .signature {
+  color: #6e5b3e !important; text-shadow: none !important;
+}
