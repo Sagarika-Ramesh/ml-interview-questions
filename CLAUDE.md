@@ -31,7 +31,8 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
 
 ## Page structure (question page)
 
-- Top bar: breadcrumb `← All questions / Question N` on the left; on the right a `div.topbar-right`
+- Top bar: just `Question N` on the left (`nav.crumbs`, NO link back to the home page: each question page is
+  shared on its own with people who comment "ML", so it must not lead to the other questions); on the right a `div.topbar-right`
   holding the colour legend (`ul.legend`: pink = Code, yellow = Key content, blue = Note) and the Beige | Dark switch.
 - `header.qcard` (yellow outline): "Question N" plus topic chips, `h1.qtitle` with one key word
   wrapped in `span.squiggle`, then **"Under 60-second answer"** (`.short`), an interview-ready summary.
