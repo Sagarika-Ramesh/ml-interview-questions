@@ -1,6 +1,6 @@
 # ML Interview Prep — how to add a question
 
-Live site: https://sagarika-ramesh.github.io/ml-interview-questions/
+Live site: questions only, at https://sagarika-ramesh.github.io/ml-interview-questions/q/<code>/ (the root 404s on purpose)
 Repo: https://github.com/Sagarika-Ramesh/ml-interview-questions (GitHub Pages, `main` branch, root folder)
 
 When Sagarika gives a new ML interview question, **append** it to this site in exactly the
@@ -13,7 +13,8 @@ private; single question pages are public to anyone with their link.
 - Every question lives at an **unguessable code URL**: `q/<code>/index.html`, where `<code>` is 10 random
   lowercase letters/digits (`python3 -c "import secrets,string;print(''.join(secrets.choice(string.ascii_lowercase+string.digits) for _ in range(10)))"`).
   Never use a readable slug like `questions/underfitting/` for a new question.
-- The **public home page** `index.html` is a landing page with NO list and NO links to questions.
+- There is **no home page**: the repo root has NO `index.html`, so the site root returns 404. Never add one
+  (and no custom `404.html` that lists or links questions).
 - The **full list** is `l/<code>/index.html` (the only folder under `l/`): Sagarika's private link. It is
   the only page that links to the questions. Never link to it from anywhere, and never write its URL in
   this file, a commit message or a page.
@@ -27,7 +28,7 @@ private; single question pages are public to anyone with their link.
 ## File layout
 
 ```
-index.html                         public landing page (no list, no links)
+(no index.html at the root on purpose: the site root must 404)
 l/<code>/index.html                PRIVATE full list of question cards (Sagarika's link only)
 q/<code>/index.html                one page per question, at an unguessable code URL
 q/fzab5f0rb5/                      robust to outliers: THE REFERENCE PAGE; copy its structure
@@ -44,7 +45,7 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
    replace the content, keeping every structural piece listed under "Page structure".
 3. On the private list `l/<code>/index.html`, add an `<li>` with an `a.qitem` card (href `../../q/<code>/`)
    to the `ol.qlist` (number `0N`, title, one-line teaser, meta tags such as topic, "N illustrations",
-   "N follow-ups"), and update the "N so far, more coming" count. Do NOT touch the public `index.html` list.
+   "N follow-ups"), and update the "N so far, more coming" count. There is no public home page to update.
 4. Check it locally (`python3 -m http.server`) in light and dark mode, and at phone width
    (375px, no page-level horizontal scroll).
 5. Commit and push to `main`; Pages rebuilds in about a minute. Check the live URL, then give Sagarika
@@ -107,14 +108,14 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
   - **Dark** (`<html data-theme="dark">`): the original charcoal `#14151b` look with purple accent.
   - EVERY page must load `assets/theme.js` in `<head>` (so the right theme paints first) and put
     `<div class="topbar-right">` + `ul.legend` + `div.skin-switch` (Beige/Dark buttons) in its top bar,
-    exactly as on the home page and the reference question page. Check new pages in BOTH themes.
+    exactly as on the private list page and the reference question page. Check new pages in BOTH themes.
   Fonts: Source Serif 4 body, Bricolage Grotesque headings, Kalam handwriting accents, JetBrains Mono code.
   Code panels stay dark (`#1f1c17`); illustration panels stay slate; graph panels stay near-black.
   Box outlines on beige: pink `#c2185b` (code), deep gold `#b07d0a` (key content), blue `#2a6db0` (notes).
 - **Outline boxes, transparent fill:**
   - **Pink** (`.code`): every code block. Code-head tags: `Trap` (red), `Fix`/`Pattern` (green),
     `Note` (purple).
-  - **Yellow**: key content, meaning the question card, tables (`.tbl-wrap`) and home list cards.
+  - **Yellow**: key content, meaning the question card, tables (`.tbl-wrap`) and the list cards on the private list page.
   - **Blue** (`.callout`): notes, tips, warnings and other asides.
   - Follow-ups and the cheat sheet are NOT boxed in yellow.
 - **Concept illustrations** (`figure.diagram.illus` + `svg.il`): explainer style on a slate
@@ -142,7 +143,7 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
 ## Writing rules
 
 - **Cache busting.** Pages link `assets/style.css?v=…` and `assets/site.js?v=…`. Whenever you change either
-  file, bump the `?v=` value on EVERY page (home + each question), or visitors keep the old copy for a while.
+  file, bump the `?v=` value on EVERY page (the private list + each question), or visitors keep the old copy for a while.
 - **Parameter tooltips.** Hovering (or tapping, on a phone) a parameter name shows what it means plus an
   example, in a blue-outlined note. The text lives in `window.PARAM_TIPS` at the top of `assets/site.js`
   (`name: ["what it means", "example"]`). `site.js` tags inline `<code>` that is exactly a parameter name
