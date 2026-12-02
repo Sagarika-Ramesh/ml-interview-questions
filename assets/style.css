@@ -491,3 +491,35 @@ pre .ptip { text-decoration-color: rgba(108, 182, 255, 0.85); }
 .ptip-pop .ptip-name { display: block; font-family: var(--font-mono); font-weight: 600; font-size: 0.88rem; color: var(--box-blue); margin-bottom: 0.2rem; }
 .ptip-pop .ptip-ex { display: block; margin-top: 0.45rem; padding-top: 0.45rem; border-top: 1px dashed var(--rule); color: var(--muted); }
 .ptip-pop .ptip-eg { display: block; font-family: var(--font-hand); font-size: 0.95rem; color: var(--accent); }
+
+/* ---------- Formula blocks (key content: yellow outline). See CLAUDE.md "Formulas". ---------- */
+figure.formula { margin: 1.3rem 0; border: 2px solid var(--box-yellow); border-radius: 14px; padding: 0.85rem 1.1rem 1rem; background: transparent; }
+.formula-head { display: flex; align-items: center; gap: 0.55rem; font-family: var(--font-display); font-weight: 600; font-size: 0.98rem; color: var(--fg); margin-bottom: 0.4rem; }
+.formula-head code { font-size: 0.8em; }
+.formula-tag { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.12rem 0.5rem; border-radius: 6px; background: color-mix(in srgb, var(--box-yellow) 24%, transparent); color: var(--fg); }
+.eq { font-family: "STIX Two Text", "Times New Roman", serif; font-size: 1.32rem; line-height: 1.9; text-align: center; color: var(--fg); overflow-x: auto; padding: 0.35rem 0 0.55rem; }
+.eq i { font-style: italic; }
+.eq sub, .eq sup { font-size: 0.68em; }
+.eq .eq-line { display: block; white-space: nowrap; }
+.eq .big { font-size: 1.25em; }
+.eq .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 0.12em; line-height: 1.15; }
+.eq .frac > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 0.2em; }
+.eq .term { padding-bottom: 2px; border-bottom: 3px solid; white-space: nowrap; }
+.eq .t-bias { border-color: #2a7fc4; color: inherit; } .eq-key .t-bias { color: #2a7fc4; }
+.eq .t-var { border-color: #c99a06; } .eq-key .t-var { color: #b07d0a; }
+.eq .t-noise { border-color: #9a9a9a; } .eq-key .t-noise { color: var(--muted); }
+.eq .eq-key { display: block; font-family: var(--font-display); font-size: 0.85rem; font-weight: 600; margin-top: 0.3rem; }
+figure.formula .symbols { margin: 0.2rem 0 0; }
+figure.formula .symbols div { grid-template-columns: 5.2rem 1fr; }
+.formula-note { margin: 0.6rem 0 0; font-size: 0.92rem; color: var(--muted); }
+.formula-note i { font-family: "STIX Two Text", serif; }
+.eq .eq-lbl { font-family: var(--font-display); font-size: 0.72em; font-weight: 600; color: var(--muted); margin-right: 0.3em; }
+@media (max-width: 560px) {
+  .eq { font-size: 1.05rem; line-height: 1.75; }
+  .eq .eq-line { white-space: normal; margin-bottom: 0.45rem; }
+  .eq .eq-lbl { display: block; margin: 0; }
+  .eq .term { white-space: normal; }
+  figure.formula { padding: 0.75rem 0.8rem 0.9rem; }
+  figure.formula .symbols div { grid-template-columns: 3.2rem 1fr; gap: 0.45rem; }
+  .formula-head { flex-wrap: wrap; }
+}

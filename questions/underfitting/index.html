@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&family=Kalam:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Great+Vibes&display=swap">
-<link rel="stylesheet" href="../../assets/style.css?v=20261201b">
+<link rel="stylesheet" href="../../assets/style.css?v=20261202b">
 <script src="../../assets/theme.js"></script>
 </head>
 <body>
@@ -82,6 +82,14 @@
     <h3>High bias, low variance</h3>
     <p>The expected error of a model on new data splits into three parts: <strong>bias²</strong> (how far the average prediction is from the truth, because the model's assumptions are too rigid), <strong>variance</strong> (how much the predictions move when you train on a different sample) and the <strong>irreducible noise</strong> σ² that no model can remove. An underfitting model sits on the left of the curve below: its bias term dominates, its variance is small, so retraining it on fresh data gives almost the same wrong answer.</p>
 
+    <figure class="formula">
+      <figcaption class="formula-head"><span class="formula-tag">Formula</span>Bias–variance decomposition (squared-error loss)</figcaption>
+      <div class="eq">E[(<i>y</i> − <i>f̂</i>(<i>x</i>))²] = <span class="term t-bias">(E[<i>f̂</i>(<i>x</i>)] − <i>f</i>(<i>x</i>))²</span> + <span class="term t-var">E[(<i>f̂</i>(<i>x</i>) − E[<i>f̂</i>(<i>x</i>)])²]</span> + <span class="term t-noise"><i>σ</i>²</span><span class="eq-key"><span class="t-bias">bias²</span> · <span class="t-var">variance</span> · <span class="t-noise">irreducible noise</span></span></div>
+      <dl class="symbols"><div><dt><i>f</i>(<i>x</i>)</dt><dd>the true relationship</dd></div><div><dt><i>f̂</i>(<i>x</i>)</dt><dd>the model, trained on one random sample of data</dd></div><div><dt>E[·]</dt><dd>the average over many possible training samples</dd></div><div><dt><i>σ</i>²</dt><dd>the variance of the noise in <i>y</i>; no model can remove it</dd></div></dl>
+      <p class="formula-note">This split is exact for squared-error loss. Underfitting means the first term, bias², dominates.</p>
+    </figure>
+
+
     <figure class="diagram graph">
       <div class="diagram-inner">
 <svg class="g3" viewBox="0 -46 740 400" role="img" aria-label="Expected error plotted against model complexity. Bias squared, in blue, starts high and falls as the model gets more complex. Variance, in yellow, starts near zero and rises. Irreducible noise is a flat dashed line. Total error, in red, is their sum: a U shape with its minimum at the sweet spot. The shaded region to the left of the sweet spot is the underfitting zone, where bias dominates.">
@@ -119,6 +127,14 @@
     <div class="kicker">Step 1 · detect it</div>
     <h2>High error everywhere, and a small gap</h2>
     <p>The signature of underfitting is that <strong>both training and validation error are high</strong>. "High" only means something against a benchmark, so always put the number next to three references: a trivial baseline (predict the mean or the majority class), human-level or best-known error for the task, and the noise floor if you can estimate it. A model that barely beats the baseline is underfitting.</p>
+
+    <figure class="formula">
+      <figcaption class="formula-head"><span class="formula-tag">Formula</span>Mean squared error (MSE)</figcaption>
+      <div class="eq">MSE = <span class="frac"><span>1</span><span><i>n</i></span></span> <span class="big">Σ</span><sub><i>i</i>=1</sub><sup><i>n</i></sup> (<i>y<sub>i</sub></i> − <i>ŷ<sub>i</sub></i>)²</div>
+      <dl class="symbols"><div><dt><i>n</i></dt><dd>number of rows</dd></div><div><dt><i>y<sub>i</sub></i></dt><dd>actual value of row <i>i</i></dd></div><div><dt><i>ŷ<sub>i</sub></i></dt><dd>the model's prediction for row <i>i</i></dd></div></dl>
+      <p class="formula-note">Lower is better. Even a perfect model can't go below the noise floor <i>σ</i>² (2.25 in the example below).</p>
+    </figure>
+
 
     <p>Real numbers make the point. On a toy problem where the target is a square of the feature plus noise with variance 2.25, a straight line and a two-degree polynomial give very different results. Look at the table for the scores, from 5-fold cross-validation.</p>
 
@@ -244,6 +260,20 @@ print(-val_scores.mean(axis=1))     # [30.8 30.1 30.2 30.1]  -> flat and high</c
     </div>
     </details>
 
+    <figure class="formula">
+      <figcaption class="formula-head"><span class="formula-tag">Formula</span>Standardising a feature (step 2)</figcaption>
+      <div class="eq"><i>z</i> = <span class="frac"><span><i>x</i> − <i>μ</i></span><span><i>s</i></span></span></div>
+      <dl class="symbols"><div><dt><i>x</i></dt><dd>the raw value, e.g. income</dd></div><div><dt><i>μ</i>, <i>s</i></dt><dd>that column's mean and standard deviation on the <em>training</em> set</dd></div></dl>
+      <p class="formula-note">Every feature ends up with mean 0 and standard deviation 1, so income (0–200,000) and age (0–90) count on the same scale.</p>
+    </figure>
+
+    <figure class="formula">
+      <figcaption class="formula-head"><span class="formula-tag">Formula</span>Degree-2 feature expansion (step 3)</figcaption>
+      <div class="eq">[<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>] → [1, <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>1</sub>², <i>x</i><sub>1</sub><i>x</i><sub>2</sub>, <i>x</i><sub>2</sub>²]</div>
+      <dl class="symbols"><div><dt><i>x</i><sub>1</sub><i>x</i><sub>2</sub></dt><dd>an interaction: the effect of one feature depends on the other</dd></div><div><dt><i>x</i><sub>1</sub>²</dt><dd>a curve term, so a linear model can bend</dd></div></dl>
+      <p class="formula-note">This is what <code>PolynomialFeatures(degree=2)</code> builds. The ring example above uses <i>r</i>² = <i>x</i><sub>1</sub>² + <i>x</i><sub>2</sub>².</p>
+    </figure>
+
     <details class="fold fold-code">
       <summary><span class="fold-kind">Code · Trap</span>logistic regression starved of features</summary>
     <figure class="code"><div class="code-inner">
@@ -297,6 +327,14 @@ clf = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
 
     <h3>Add polynomial terms</h3>
     <p>A linear model can fit curves if you give it curved inputs. <code>PolynomialFeatures</code> adds squares and products of the features, so the model stays linear in its weights but can bend with the data.</p>
+
+    <figure class="formula">
+      <figcaption class="formula-head"><span class="formula-tag">Formula</span>Polynomial regression, degree 2</figcaption>
+      <div class="eq"><i>ŷ</i> = <i>w</i><sub>0</sub> + <i>w</i><sub>1</sub><i>x</i> + <i>w</i><sub>2</sub><i>x</i>²</div>
+      <dl class="symbols"><div><dt><i>w</i><sub>0</sub>, <i>w</i><sub>1</sub>, <i>w</i><sub>2</sub></dt><dd>weights the model learns</dd></div><div><dt><i>x</i>²</dt><dd>the extra input that lets the line bend</dd></div></dl>
+      <p class="formula-note">Still linear in the weights, so plain <code>LinearRegression</code> fits it.</p>
+    </figure>
+
 
     <details class="fold fold-code">
       <summary><span class="fold-kind">Code · Trap</span>a straight line on curved data</summary>
@@ -361,6 +399,14 @@ for depth in [1, 2, 4]:
     <h3>Boosting</h3>
     <p>Ensembles help in different ways. <strong>Bagging</strong> (random forests) averages many deep trees and mainly lowers variance, so it is a fix for overfitting. <strong>Boosting</strong> adds small trees one after another, each fitted to the errors the previous trees left behind, so the ensemble keeps chipping away at bias. That makes boosting the natural ensemble to reach for when a model underfits.</p>
 
+    <figure class="formula">
+      <figcaption class="formula-head"><span class="formula-tag">Formula</span>Gradient boosting, one round at a time</figcaption>
+      <div class="eq"><i>F<sub>m</sub></i>(<i>x</i>) = <i>F</i><sub><i>m</i>−1</sub>(<i>x</i>) + <i>η</i> · <i>h<sub>m</sub></i>(<i>x</i>)</div>
+      <dl class="symbols"><div><dt><i>F<sub>m</sub></i></dt><dd>the ensemble after <i>m</i> trees</dd></div><div><dt><i>h<sub>m</sub></i></dt><dd>a small new tree fitted to the residuals <i>r<sub>i</sub></i> = <i>y<sub>i</sub></i> − <i>F</i><sub><i>m</i>−1</sub>(<i>x<sub>i</sub></i>)</dd></div><div><dt><i>η</i></dt><dd>the learning rate (<code>learning_rate</code>), e.g. 0.05</dd></div></dl>
+      <p class="formula-note">Each round fits what is still wrong, which is why boosting lowers bias.</p>
+    </figure>
+
+
     <figure class="diagram illus doodle">
       <div class="diagram-inner">
 <svg class="il" viewBox="0 0 620 230" role="img" aria-label="Doodle bar chart of the error left over after each boosting round. After tree 1 the bar is tall; after tree 2 it is shorter; after tree 3 shorter again, and it keeps shrinking. Each new tree fits the leftover errors of the trees before it, which lowers bias.">
@@ -389,6 +435,14 @@ for depth in [1, 2, 4]:
     <h3>Reduce regularisation</h3>
     <p>Regularisation adds a penalty for large weights. A little of it stops overfitting; too much pins the weights near zero, and the model drifts towards predicting the average. On the toy problem, ridge regression on degree-2 features has a validation MSE of 24.5 with <code>alpha=1000</code> and 2.3 with <code>alpha=1</code>.</p>
 
+    <figure class="formula">
+      <figcaption class="formula-head"><span class="formula-tag">Formula</span>Regularised loss: where <code>alpha</code> and <code>C</code> sit</figcaption>
+      <div class="eq"><span class="eq-line"><span class="eq-lbl">Ridge:</span> <i>L</i>(<i>w</i>) = <span class="frac"><span>1</span><span><i>n</i></span></span> <span class="big">Σ</span><sub><i>i</i></sub> (<i>y<sub>i</sub></i> − <i>ŷ<sub>i</sub></i>)² + <i>α</i> <span class="big">Σ</span><sub><i>j</i></sub> <i>w<sub>j</sub></i>²</span><span class="eq-line"><span class="eq-lbl">Lasso:</span> <i>L</i>(<i>w</i>) = <span class="frac"><span>1</span><span>2<i>n</i></span></span> <span class="big">Σ</span><sub><i>i</i></sub> (<i>y<sub>i</sub></i> − <i>ŷ<sub>i</sub></i>)² + <i>α</i> <span class="big">Σ</span><sub><i>j</i></sub> |<i>w<sub>j</sub></i>|</span><span class="eq-line"><span class="eq-lbl">Logistic regression / SVM:</span> <i>L</i>(<i>w</i>) = <i>C</i> <span class="big">Σ</span><sub><i>i</i></sub> loss(<i>y<sub>i</sub></i>, <i>ŷ<sub>i</sub></i>) + ½ ‖<i>w</i>‖²</span></div>
+      <dl class="symbols"><div><dt><i>w<sub>j</sub></i></dt><dd>the model's weights</dd></div><div><dt><i>α</i></dt><dd><code>alpha</code>: multiplies the penalty, so higher = stronger. Lower it to fix underfitting.</dd></div><div><dt><i>C</i></dt><dd><code>C</code>: multiplies the data term instead, so higher = <em>weaker</em> penalty (roughly <i>C</i> ≈ 1/<i>α</i>). Raise it to fix underfitting.</dd></div></dl>
+      <p class="formula-note">With <i>α</i> = 1000 the penalty swamps the error term and the weights shrink towards zero: validation MSE 24.5 in the example. With <i>α</i> = 1 it is 2.3.</p>
+    </figure>
+
+
     <figure class="diagram illus doodle">
       <div class="diagram-inner">
 <svg class="il" viewBox="0 0 600 232" role="img" aria-label="Two doodles of the same U-shaped dots fitted by ridge regression on polynomial features. With alpha equal to 1000 the penalty flattens the curve so it barely bends: validation mean squared error 24.5. With alpha equal to 1 the curve follows the dots: validation mean squared error 2.3.">
@@ -415,6 +469,13 @@ for depth in [1, 2, 4]:
     </div>
     </details>
 
+    <figure class="formula">
+      <figcaption class="formula-head"><span class="formula-tag">Formula</span>Dropout and weight decay in neural networks</figcaption>
+      <div class="eq"><span class="eq-line"><i>h̃</i> = <span class="frac"><span><i>m</i> ⊙ <i>h</i></span><span>1 − <i>p</i></span></span>, &nbsp; <i>m<sub>j</sub></i> ~ Bernoulli(1 − <i>p</i>)</span><span class="eq-line"><i>w</i> ← <i>w</i> − <i>η</i> (∇<i>L</i>(<i>w</i>) + <i>λ w</i>)</span></div>
+      <dl class="symbols"><div><dt><i>p</i></dt><dd>dropout probability (<code>p</code>): share of units switched off each step</dd></div><div><dt><i>m</i></dt><dd>random mask of 0s and 1s</dd></div><div><dt><i>λ</i></dt><dd>weight decay (<code>weight_decay</code>)</dd></div><div><dt><i>η</i></dt><dd>learning rate</dd></div></dl>
+      <p class="formula-note">Lower <i>p</i> and <i>λ</i> to loosen the brakes on an underfitting network.</p>
+    </figure>
+
     <details class="fold fold-code">
       <summary><span class="fold-kind">Code · Pattern</span>sweep the penalty with a validation curve</summary>
     <figure class="code"><div class="code-inner">
@@ -434,6 +495,14 @@ print(-val.mean(axis=1))   # [24.49  4.64  2.30  2.26  2.26]
 
     <h3>Train long enough</h3>
     <p>Iterative models (neural networks, boosting) need enough steps to learn. Training stopped too soon leaves the training loss still falling. The usual culprits are too few epochs or boosting rounds, a learning rate that is too small (slow progress) or too large (the loss bounces and never settles), and early stopping with so little patience that one noisy epoch ends the run.</p>
+
+    <figure class="formula">
+      <figcaption class="formula-head"><span class="formula-tag">Formula</span>Gradient descent: one training step</figcaption>
+      <div class="eq"><i>w</i><sub><i>t</i>+1</sub> = <i>w<sub>t</sub></i> − <i>η</i> ∇<i>L</i>(<i>w<sub>t</sub></i>)</div>
+      <dl class="symbols"><div><dt><i>w<sub>t</sub></i></dt><dd>weights after step <i>t</i></dd></div><div><dt><i>η</i></dt><dd>learning rate: too small and progress is slow, too large and the loss bounces</dd></div><div><dt>∇<i>L</i></dt><dd>the gradient: which way the loss goes up fastest</dd></div></dl>
+      <p class="formula-note">Training longer means more steps <i>t</i>; stopping while ∇<i>L</i> is still large leaves the model underfit.</p>
+    </figure>
+
 
     <figure class="diagram illus doodle">
       <div class="diagram-inner">
@@ -514,7 +583,7 @@ print(model.best_iteration_)   # let validation loss decide when to stop</code><
       <li><span class="sn">2</span><b>Check preprocessing</b><span>Scaling (<code>StandardScaler</code> for linear models, SVM, KNN, neural networks), encoding (one-hot, not integer codes), missing values.</span></li>
       <li><span class="sn">3</span><b>Engineer features</b><span>Domain features, interactions, <code>PolynomialFeatures</code>, log transforms.</span></li>
       <li><span class="sn">4</span><b>More complex model</b><span>Deeper trees (<code>max_depth</code> ↑), gradient boosting (<code>num_leaves</code> ↑), <code>kernel="rbf"</code>, wider or deeper networks; tune hyperparameters. Boosting lowers bias; bagging lowers variance.</span></li>
-      <li><span class="sn">5</span><b>Reduce regularisation</b><span><code>alpha</code> ↓, <code>C</code> ↑ (it's the inverse), <code>weight_decay</code> ↓, dropout ↓.</span></li>
+      <li><span class="sn">5</span><b>Reduce regularisation</b><span>Ridge loss = MSE + <i>α</i> Σ <i>w</i>². <code>alpha</code> ↓, <code>C</code> ↑ (it's the inverse), <code>weight_decay</code> ↓, dropout ↓.</span></li>
       <li><span class="sn">6</span><b>Train longer</b><span>More epochs or rounds, a sensible learning rate, early stopping with real patience. Loss flat from epoch 1 means a bug, not a small model.</span></li>
       <li><span class="sn">7</span><b>Re-check every step</b><span>Change one thing at a time and re-check validation error with cross-validation, so you don't tip over into overfitting.</span></li>
     </ol>
@@ -532,7 +601,7 @@ print(model.best_iteration_)   # let validation loss decide when to stop</code><
   <p class="signature">Sagarika</p>
 </main>
 
-<script src="../../assets/site.js?v=20261201b"></script>
+<script src="../../assets/site.js?v=20261202b"></script>
 
 </body>
 </html>

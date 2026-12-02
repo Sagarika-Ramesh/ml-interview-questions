@@ -138,6 +138,16 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
   diagram and cheat sheet follow the same order.
 - **Say "benchmark", not "target", for the error level to beat** (baseline, human-level, noise floor);
   "target" means the y column.
+- **Formulas.** Wherever a major formula gives important context, show it: the loss or metric the page relies
+  on (MSE, cross-entropy…), the decomposition behind the concept (bias–variance), every regularisation knob
+  in its loss (where `alpha`, `C`, `λ`, dropout `p` actually sit), model update rules (boosting, gradient
+  descent) and feature transforms (standardising, polynomial terms). Never mention a parameter like `alpha`
+  without showing the formula it lives in. Use a `figure.formula` block (yellow outline = key content):
+  `figcaption.formula-head` with a `span.formula-tag` "Formula" + a plain title, the maths in `div.eq`
+  (HTML with `<i>`, `<sub>`, `<sup>`, `span.frac` for fractions, `span.eq-line` per line; STIX Two Text),
+  a `dl.symbols` key that explains every symbol in plain words, and an optional `p.formula-note` tying it to
+  the page (e.g. "lower alpha to fix underfitting", with the example's numbers). Formulas stay visible
+  (never folded), and never sit between a table's lead-in and its table. Question 3 is the reference.
 - **Every number names its metric** ("validation MSE 2.3", "validation accuracy 0.981"), in prose,
   figures and tooltips. Never a bare "(2.3)".
 - Each question page: an under 60-second answer, sections that go deeper, about 3 figures, tables
