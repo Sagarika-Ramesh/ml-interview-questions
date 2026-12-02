@@ -37,7 +37,7 @@
       <div class="qnum">Question 1 <span class="chip">Robustness</span><span class="chip">Very common</span></div>
       <h1 class="qtitle">How do you make a model more robust to <span class="squiggle">outliers</span>?</h1>
       <div class="short">
-        <span class="label">The 30-second answer</span>
+        <span class="label">The 40-second answer</span>
         <p>First I'd find out whether the outliers are <strong>errors</strong> or <strong>real rare events</strong>. I'd fix or drop errors and keep real extremes. Then I'd limit how much any single point can pull the model: transform or clip skewed features, scale with the median and interquartile range (IQR), and swap mean squared error (MSE) for <strong>Huber</strong> or mean absolute error (MAE) loss. Tree-based models help with odd feature values. Finally I'd evaluate with MAE as well as root mean squared error (RMSE) and look at the worst residuals.</p>
       </div>
     </div>
