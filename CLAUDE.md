@@ -38,6 +38,12 @@ assets/site.js                     code highlighting, copy buttons, flip cards, 
 tools/figure_helpers.py            SVG helper functions for both figure styles (illustrations + 3b1b graphs)
 ```
 
+**Where the content lives:** each question is ONE self-contained `q/<code>/index.html`: the answer, every
+section, tables, code, formulas, follow-ups, cheat sheet AND all illustrations/graphs (inline SVG). There are
+no image files, data files or database. Shared look and behaviour come from `assets/`. To find a question's
+code, open `saga_verse/index.html` (each `href="../q/…/"` is one question) or read the `<title>` in each
+`q/<code>/index.html`. A question's public link is `https://sagarika-ramesh.github.io/ml-interview-questions/q/<code>/`.
+
 ## Steps to add a question
 
 1. `git clone https://github.com/Sagarika-Ramesh/ml-interview-questions.git` (or `git pull`).
@@ -48,8 +54,10 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
    "N follow-ups"), and update the "N so far, more coming" count. There is no public home page to update.
 4. Check it locally (`python3 -m http.server`) in light and dark mode, and at phone width
    (375px, no page-level horizontal scroll).
-5. Commit and push to `main`; Pages rebuilds in about a minute. Check the live URL, then give Sagarika
-   the new question's full link (that is the link she shares).
+5. If you changed `assets/style.css` or `assets/site.js`, bump the `?v=` on every page (see "Cache busting").
+   Add any new parameter names to `PARAM_TIPS` in `assets/site.js`.
+6. Commit and push to `main`; Pages rebuilds in about a minute. Check the live URL (and that the root still
+   404s), then give Sagarika the new question's full link (that is the link she shares).
 
 ## Page structure (question page)
 
@@ -64,7 +72,8 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
   and the overview diagram (`figure.diagram.illus`), before anything else. Sagarika found a busy
   mind map hard to read: prefer a simple top-down flow with large text (15–16px), few words per box and
   a clear order (see the overfitting page: what it is → detect it → prevent it, split into four boxes).
-  Since it comes first, avoid acronyms in it that haven't been spelled out yet.
+  Since it comes first, avoid acronyms in it that haven't been spelled out yet. When the fixes have an order,
+  number them in the diagram (the underfitting page: 1 enrich the data … 6 train longer).
 - **Add illustrations generously; Sagarika loves them.** Wherever a concept, workflow or comparison is
   easier to see than to read (fits, k-fold rotation, a tuning workflow flowchart, keep/drop features,
   shrinking weights, deep vs shallow trees, dropout, bagging vs boosting, early stopping), add a **small
@@ -153,6 +162,11 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
 - Spell out every acronym on first use with the short form in brackets:
   "Local Outlier Factor (LOF)", "mean squared error (MSE)".
 - Plain, clear sentences. Code examples in Python (scikit-learn, PyTorch, LightGBM).
+- **Numbers come from running the code.** Every score, error or count in code comments, tables, figures,
+  tooltips and notes must come from actually running the example (scikit-learn toy data or a bundled
+  dataset such as breast cancer), never invented. Use fixed `random_state`s so they reproduce.
+- **When Sagarika pastes a script or answer with no instruction, she wants it optimised and handed back**
+  (tighter, ordered, no "I"), not published to the site word for word. Ask before putting it on the page.
 - **The "Under 60-second answer" gives advice, not a story.** Under a minute spoken; it doubles as
   Sagarika's reel voiceover. The underfitting page's answer is the model to follow. No "I": say "To fix it, enrich the data…", "Check that…", "Move to…", as direct
   recommendations. Definition → how to detect → fixes as "First, … Second, … Finally, …" imperatives, each with a concrete example → "re-check with
@@ -176,5 +190,7 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
   between a table's lead-in and its table. The underfitting page `q/z52pk5lnif/` is the reference.
 - **Every number names its metric** ("validation MSE 2.3", "validation accuracy 0.981"), in prose,
   figures and tooltips. Never a bare "(2.3)".
-- Each question page: an under 60-second answer, sections that go deeper, about 3 figures, tables
-  where comparisons help, pink code blocks with Trap/Fix, about 5 follow-ups, and a cheat sheet.
+- Each question page: an under 60-second answer, sections that go deeper, plenty of figures (the underfitting
+  page has 14: big picture, doodles, graphs, a decision chart per section), folded formulas, tables where
+  comparisons help, pink code blocks with Trap/Fix, about 5–6 follow-ups, and a cheat sheet. When the fixes
+  are an ordered process, the cheat sheet uses a numbered "Fix it, in this order" list (`ol.steps.steps-v`).
