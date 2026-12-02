@@ -129,9 +129,9 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
 - Spell out every acronym on first use with the short form in brackets:
   "Local Outlier Factor (LOF)", "mean squared error (MSE)".
 - Plain, clear sentences. Code examples in Python (scikit-learn, PyTorch, LightGBM).
-- **The 30-second answer is short and gives advice, not a story.** About 90–100 words (it doubles as Sagarika's
-  60-second reel voiceover). No "I": say "To fix it, enrich the data…", "Check that…", "Move to…", as direct
-  recommendations. Definition → how to detect → fixes as a short ordered list of imperatives → "re-check with
+- **The 30-second answer is short and gives advice, not a story.** About 60 seconds spoken, up to ~140 words (it doubles as
+  Sagarika's reel voiceover; Question 3's answer is the model to follow). No "I": say "To fix it, enrich the data…", "Check that…", "Move to…", as direct
+  recommendations. Definition → how to detect → fixes as "First, … Second, … Finally, …" imperatives, each with a concrete example → "re-check with
   cross-validation". Cut filler such as "In bias–variance terms" or "Picture…" (the illustrations do the picturing).
 - **Fixes go in a sensible order** (for underfitting: enrich the data → check scaling/encoding → engineer
   features → more complex model → less regularisation → train longer), and the page sections, big-picture
