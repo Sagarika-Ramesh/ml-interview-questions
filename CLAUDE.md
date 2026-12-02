@@ -31,10 +31,11 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
 
 ## Page structure (question page)
 
-- Top bar: just `Question N` on the left (`nav.crumbs`, NO link back to the home page: each question page is
-  shared on its own with people who comment "ML", so it must not lead to the other questions); on the right a `div.topbar-right`
+- Top bar: just "ML Prep Series" on the left (`nav.crumbs`). NO link back to the home page and NO question
+  number anywhere on a question page (not in the top bar, the card, ids or HTML comments): each page is shared
+  on its own with people who comment "ML", so it must not lead to, or hint at, the other questions; on the right a `div.topbar-right`
   holding the colour legend (`ul.legend`: pink = Code, yellow = Key content, blue = Note) and the Beige | Dark switch.
-- `header.qcard` (yellow outline): "Question N" plus topic chips, `h1.qtitle` with one key word
+- `header.qcard` (yellow outline): "ML interview question" (`.qnum`, no number) plus topic chips, `h1.qtitle` with one key word
   wrapped in `span.squiggle`, then **"Under 60-second answer"** (`.short`), an interview-ready summary.
 - `ul.toc toc-q`: pill links to each section.
 - The first content section starts with the "Start here" kicker, then `h3#big-picture` "The big picture"
