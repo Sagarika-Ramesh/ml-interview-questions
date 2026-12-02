@@ -523,3 +523,6 @@ figure.formula .symbols div { grid-template-columns: 5.2rem 1fr; }
   figure.formula .symbols div { grid-template-columns: 3.2rem 1fr; gap: 0.45rem; }
   .formula-head { flex-wrap: wrap; }
 }
+.fold-formula { --fold-c: var(--box-yellow); }
+.fold-formula > summary code { font-size: 0.78em; }
+.fold-formula figure.formula { margin-top: 0; }
