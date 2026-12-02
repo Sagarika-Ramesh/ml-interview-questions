@@ -15,9 +15,9 @@ private; single question pages are public to anyone with their link.
   Never use a readable slug like `questions/underfitting/` for a new question.
 - There is **no home page**: the repo root has NO `index.html`, so the site root returns 404. Never add one
   (and no custom `404.html` that lists or links questions).
-- The **full list** is `l/<code>/index.html` (the only folder under `l/`): Sagarika's private link. It is
-  the only page that links to the questions. Never link to it from anywhere, and never write its URL in
-  this file, a commit message or a page.
+- The **full list** is `saga_verse/index.html` (site path `/ml-interview-questions/saga_verse/`, Sagarika's
+  chosen name): her private link and the only page that links to the questions. Never link to it from
+  any other page.
 - No question page links anywhere else (no top breadcrumb, no bottom "back" link) or shows a question number.
 - Every page has `<meta name="robots" content="noindex, nofollow">`.
 - `questions/<old-slug>/` folders are redirect stubs for the first three questions, whose old links were
@@ -29,7 +29,7 @@ private; single question pages are public to anyone with their link.
 
 ```
 (no index.html at the root on purpose: the site root must 404)
-l/<code>/index.html                PRIVATE full list of question cards (Sagarika's link only)
+saga_verse/index.html              PRIVATE full list of question cards (Sagarika's link only)
 q/<code>/index.html                one page per question, at an unguessable code URL
 q/fzab5f0rb5/                      robust to outliers: THE REFERENCE PAGE; copy its structure
 questions/<old-slug>/index.html    redirect stubs for already-shared links (first three questions only)
@@ -43,7 +43,7 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
 1. `git clone https://github.com/Sagarika-Ramesh/ml-interview-questions.git` (or `git pull`).
 2. Generate a new 10-character code and copy `q/fzab5f0rb5/index.html` to `q/<code>/index.html`;
    replace the content, keeping every structural piece listed under "Page structure".
-3. On the private list `l/<code>/index.html`, add an `<li>` with an `a.qitem` card (href `../../q/<code>/`)
+3. On the private list `saga_verse/index.html`, add an `<li>` with an `a.qitem` card (href `../q/<code>/`)
    to the `ol.qlist` (number `0N`, title, one-line teaser, meta tags such as topic, "N illustrations",
    "N follow-ups"), and update the "N so far, more coming" count. There is no public home page to update.
 4. Check it locally (`python3 -m http.server`) in light and dark mode, and at phone width
