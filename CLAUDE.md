@@ -34,7 +34,7 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
 - Top bar: breadcrumb `← All questions / Question N` on the left; on the right a `div.topbar-right`
   holding the colour legend (`ul.legend`: pink = Code, yellow = Key content, blue = Note) and the Beige | Dark switch.
 - `header.qcard` (yellow outline): "Question N" plus topic chips, `h1.qtitle` with one key word
-  wrapped in `span.squiggle`, then **"The 40-second answer"** (`.short`), an interview-ready summary.
+  wrapped in `span.squiggle`, then **"Under 60-second answer"** (`.short`), an interview-ready summary.
 - `ul.toc toc-q`: pill links to each section.
 - The first content section starts with the "Start here" kicker, then `h3#big-picture` "The big picture"
   and the overview diagram (`figure.diagram.illus`), before anything else. Sagarika found a busy
@@ -129,7 +129,7 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
 - Spell out every acronym on first use with the short form in brackets:
   "Local Outlier Factor (LOF)", "mean squared error (MSE)".
 - Plain, clear sentences. Code examples in Python (scikit-learn, PyTorch, LightGBM).
-- **The 40-second answer is short and gives advice, not a story.** About 40 seconds spoken; it doubles as
+- **The "Under 60-second answer" gives advice, not a story.** Under a minute spoken; it doubles as
   Sagarika's reel voiceover. Question 3's answer is the model to follow. No "I": say "To fix it, enrich the data…", "Check that…", "Move to…", as direct
   recommendations. Definition → how to detect → fixes as "First, … Second, … Finally, …" imperatives, each with a concrete example → "re-check with
   cross-validation". Cut filler such as "In bias–variance terms" or "Picture…" (the illustrations do the picturing).
@@ -140,5 +140,5 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
   "target" means the y column.
 - **Every number names its metric** ("validation MSE 2.3", "validation accuracy 0.981"), in prose,
   figures and tooltips. Never a bare "(2.3)".
-- Each question page: a 40-second answer, sections that go deeper, about 3 figures, tables
+- Each question page: an under 60-second answer, sections that go deeper, about 3 figures, tables
   where comparisons help, pink code blocks with Trap/Fix, about 5 follow-ups, and a cheat sheet.
