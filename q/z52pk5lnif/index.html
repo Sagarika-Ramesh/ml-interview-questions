@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="What is underfitting, and how do you detect and prevent it? An illustrated interview answer with diagrams, code and follow-ups.">
+<title>Underfitting · ML Interview Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&family=Kalam:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Great+Vibes&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=20261202c">
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="context-stroke" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+</svg>
+
+<main>
+  <div class="topbar">
+  <nav class="crumbs" aria-label="Series"><span>ML Prep Series</span></nav>
+    <div class="topbar-right"><ul class="legend" aria-label="Box colours"><li><i class="sw sw-pink"></i>Code</li><li><i class="sw sw-yellow"></i>Key content</li><li><i class="sw sw-blue"></i>Note</li></ul><div class="skin-switch" role="group" aria-label="Colour theme"><button type="button" data-skin="beige" aria-pressed="true">Beige</button><button type="button" data-skin="dark" aria-pressed="false">Dark</button></div></div>
+  </div>
+
+  <!-- ============ QUESTION ============ -->
+  <header class="qcard" id="question">
+    <div class="qcard-inner">
+      <div class="qnum">ML interview question <span class="chip">Generalisation</span><span class="chip">Bias–variance</span></div>
+      <h1 class="qtitle">What is <span class="squiggle">underfitting</span>, and how do you detect and prevent it?</h1>
+      <div class="short">
+        <span class="label">Under 60-second answer</span>
+        <p>Underfitting is when a model <strong>can't capture the relationship between inputs and output</strong>, so it performs poorly on both training and new data: high bias, low variance. If <strong>both training and validation error are high</strong> compared with a <strong>benchmark</strong>, such as a simple baseline, it's underfitting. To fix it, work step by step. First, <strong>enrich the data</strong> with missing drivers from other sources. Second, make sure features are <strong>scaled and encoded</strong> properly. Third, <strong>engineer features</strong> like domain features, interactions and polynomial terms. Fourth, move to a <strong>more complex model</strong>, like deeper trees, gradient boosting or a neural network, and tune its hyperparameters. Fifth, <strong>reduce regularisation</strong> by lowering <code>alpha</code>, raising <code>C</code> or cutting dropout. Finally, <strong>train for longer</strong>. Change one thing at a time, and re-check with cross-validation so you don't tip over into overfitting.</p>
+      </div>
+    </div>
+  </header>
+
+  <ul class="toc toc-q" aria-label="Sections">
+    <li><a href="#big-picture">Big picture</a></li>
+    <li><a href="#what">What it is</a></li>
+    <li><a href="#detect">Detect</a></li>
+    <li><a href="#features">Data &amp; features</a></li>
+    <li><a href="#model">Model</a></li>
+    <li><a href="#training">Regularisation &amp; training</a></li>
+    <li><a href="#followups">Follow-ups</a></li>
+    <li><a href="#cheatsheet">Cheat sheet</a></li>
+  </ul>
+
+  <!-- ============ WHAT IT IS ============ -->
+  <section id="what">
+    <div class="kicker">Start here</div>
+    <h3 id="big-picture">The big picture</h3>
+    <figure class="diagram illus">
+      <div class="diagram-inner">
+<svg class="il" viewBox="0 0 740 424" role="img" aria-label="Flow chart. What it is: the model is unable to capture the input–output pattern, so it is bad on training data and on new data. Detect it: training and validation error are both high; learning curves flatten out at a high error. Prevent it in six steps, in order. Data: 1, enrich the data; 2, scale and encode features properly; 3, engineer features. Model: 4, a more complex model such as deeper trees or boosting. Penalty: 5, less regularisation, lower alpha, higher C, lower dropout. Training: 6, train longer, fix the learning rate, more patience.">
+<line x1="370" y1="108" x2="370" y2="140" stroke="#22252e" stroke-width="8" stroke-linecap="round"/><line x1="370" y1="108" x2="370" y2="140" stroke="#c9a063" stroke-width="4.5" stroke-linecap="round"/><line x1="370" y1="216" x2="370" y2="252" stroke="#22252e" stroke-width="8" stroke-linecap="round"/><line x1="370" y1="216" x2="370" y2="252" stroke="#c9a063" stroke-width="4.5" stroke-linecap="round"/><rect x="170" y="34" width="400" height="78" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="170" y="30" width="400" height="78" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><rect x="321.0" y="20" width="98.0" height="26" rx="6" fill="rgba(0,0,0,0.25)"/><rect x="321.0" y="17" width="98.0" height="26" rx="6" fill="#ff6b5e"/><text class="tag-t" x="370.0" y="34.5" text-anchor="middle" style="fill:#fff">WHAT IT IS</text><text x="370.0" y="64" text-anchor="middle" font-size="15">unable to capture the input–output pattern</text><text x="370.0" y="90" text-anchor="middle" font-size="15" font-weight="600">bad on training data AND new data</text><rect x="170" y="144" width="400" height="76" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="170" y="140" width="400" height="76" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><rect x="324.8" y="130" width="90.39999999999999" height="26" rx="6" fill="rgba(0,0,0,0.25)"/><rect x="324.8" y="127" width="90.39999999999999" height="26" rx="6" fill="#f0b43c"/><text class="tag-t" x="370.0" y="144.5" text-anchor="middle" style="fill:#22252e">DETECT IT</text><text x="370.0" y="174" text-anchor="middle" font-size="15">training AND validation error both high</text><text x="370.0" y="200" text-anchor="middle" font-size="15">learning curves flatten out high</text><rect x="10" y="252" width="720" height="160" rx="18" fill="rgba(255,255,255,0.05)" stroke="rgba(241,243,248,0.6)" stroke-width="2.5" stroke-dasharray="10 8"/><rect x="30.0" y="242" width="98.0" height="26" rx="6" fill="rgba(0,0,0,0.25)"/><rect x="30.0" y="239" width="98.0" height="26" rx="6" fill="#4fb3a5"/><text class="tag-t" x="79.0" y="256.5" text-anchor="middle" style="fill:#0f2b25">PREVENT IT</text><rect x="26" y="278" width="158" height="120" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="26" y="274" width="158" height="120" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="105" y="302" text-anchor="middle" font-size="16" font-weight="700">DATA</text><text x="105" y="330" text-anchor="middle" font-size="13.5">1 enrich the data</text><text x="105" y="354" text-anchor="middle" font-size="13.5">2 scale + encode</text><text x="105" y="378" text-anchor="middle" font-size="13.5">3 new features</text><rect x="200" y="278" width="158" height="120" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="200" y="274" width="158" height="120" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="279" y="302" text-anchor="middle" font-size="16" font-weight="700">MODEL</text><text x="279" y="330" text-anchor="middle" font-size="13.5">4 complex model</text><text x="279" y="354" text-anchor="middle" font-size="13.5">deeper trees</text><text x="279" y="378" text-anchor="middle" font-size="13.5">boosting</text><rect x="374" y="278" width="158" height="120" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="374" y="274" width="158" height="120" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="453" y="302" text-anchor="middle" font-size="16" font-weight="700">PENALTY</text><text x="453" y="330" text-anchor="middle" font-size="13.5">5 less penalty</text><text x="453" y="354" text-anchor="middle" font-size="13.5">alpha ↓, C ↑</text><text x="453" y="378" text-anchor="middle" font-size="13.5">dropout ↓</text><rect x="548" y="278" width="158" height="120" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="548" y="274" width="158" height="120" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="627" y="302" text-anchor="middle" font-size="16" font-weight="700">TRAINING</text><text x="627" y="330" text-anchor="middle" font-size="13.5">6 train longer</text><text x="627" y="354" text-anchor="middle" font-size="13.5">fix learning rate</text><text x="627" y="378" text-anchor="middle" font-size="13.5">patience ↑</text>
+</svg>
+      </div>
+      <figcaption>What it is, how to spot it, <em>then fix it in four places.</em></figcaption>
+    </figure>
+
+    <h2>Unable to capture the pattern</h2>
+    <p>A model underfits when it is unable to capture the relationship between the inputs and the output. A straight line drawn through data that curves is the classic picture: it misses at both ends and in the middle, on the training rows as much as on new ones. Unlike overfitting, the problem is visible on the training data itself, which makes underfitting the easier of the two to spot.</p>
+
+    <figure class="diagram illus doodle">
+      <div class="diagram-inner">
+<svg class="il" viewBox="0 0 600 232" role="img" aria-label="Two doodles. Left: dots that follow a U-shaped curve with a straight line through them; the line misses both ends and the middle, shown as dashed error sticks. Right: a dartboard where every dart lands tightly together but off to one side of the bullseye: high bias.">
+<g filter="url(#rough)"><rect x="15" y="18" width="280" height="150" rx="12" fill="none" stroke="#f3ecdc" stroke-width="2" stroke-dasharray="7 6" stroke-opacity="0.7"/><rect x="305" y="18" width="280" height="150" rx="12" fill="none" stroke="#f3ecdc" stroke-width="2" stroke-dasharray="7 6" stroke-opacity="0.7"/><path d="M40.0,54.0 L40.0,114.3" fill="none" stroke="#ff6b5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><path d="M68.8,87.8 L68.8,113.7" fill="none" stroke="#ff6b5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><path d="M97.5,130.0 L97.5,113.2" fill="none" stroke="#ff6b5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><path d="M126.2,140.8 L126.2,112.6" fill="none" stroke="#ff6b5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><path d="M155.0,156.0 L155.0,112.0" fill="none" stroke="#ff6b5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><path d="M183.8,138.8 L183.8,111.4" fill="none" stroke="#ff6b5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><path d="M212.5,128.0 L212.5,110.8" fill="none" stroke="#ff6b5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><path d="M241.2,89.8 L241.2,110.3" fill="none" stroke="#ff6b5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><path d="M270.0,55.0 L270.0,109.7" fill="none" stroke="#ff6b5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><path d="M30,114.5 L280,109.5" fill="none" stroke="#f0b43c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40.0" cy="54.0" r="4.5" fill="#f3ecdc"/><circle cx="68.8" cy="87.8" r="4.5" fill="#f3ecdc"/><circle cx="97.5" cy="130.0" r="4.5" fill="#f3ecdc"/><circle cx="126.2" cy="140.8" r="4.5" fill="#f3ecdc"/><circle cx="155.0" cy="156.0" r="4.5" fill="#f3ecdc"/><circle cx="183.8" cy="138.8" r="4.5" fill="#f3ecdc"/><circle cx="212.5" cy="128.0" r="4.5" fill="#f3ecdc"/><circle cx="241.2" cy="89.8" r="4.5" fill="#f3ecdc"/><circle cx="270.0" cy="55.0" r="4.5" fill="#f3ecdc"/><text x="155" y="196" text-anchor="middle" font-size="19" font-weight="700" style="fill:#f0b43c;font-family:Kalam, cursive">underfit line</text><text x="155" y="220" text-anchor="middle" font-size="15" font-weight="400" style="fill:#f3ecdc;font-family:Kalam, cursive">✗ can't bend with the data</text><circle cx="445" cy="93" r="64" fill="none" stroke="#f3ecdc" stroke-width="2.2"/><circle cx="445" cy="93" r="44" fill="none" stroke="#f3ecdc" stroke-width="2.2"/><circle cx="445" cy="93" r="24" fill="none" stroke="#f3ecdc" stroke-width="2.2"/><circle cx="445" cy="93" r="7" fill="#4fb3a5"/><path d="M482.5,48.5 L491.5,57.5 M491.5,48.5 L482.5,57.5" fill="none" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M491.5,53.5 L500.5,62.5 M500.5,53.5 L491.5,62.5" fill="none" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M476.5,55.5 L485.5,64.5 M485.5,55.5 L476.5,64.5" fill="none" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M487.5,40.5 L496.5,49.5 M496.5,40.5 L487.5,49.5" fill="none" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M474.5,45.5 L483.5,54.5 M483.5,45.5 L474.5,54.5" fill="none" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="548" y="132" text-anchor="middle" font-size="14" font-weight="400" style="fill:#f3ecdc;font-family:Kalam, cursive">all darts</text><text x="548" y="148" text-anchor="middle" font-size="14" font-weight="400" style="fill:#f3ecdc;font-family:Kalam, cursive">land here</text><text x="445" y="196" text-anchor="middle" font-size="19" font-weight="700" style="fill:#f0b43c;font-family:Kalam, cursive">high bias</text><text x="445" y="220" text-anchor="middle" font-size="15" font-weight="400" style="fill:#f3ecdc;font-family:Kalam, cursive">✗ misses the bullseye</text></g>
+</svg>
+      </div>
+      <figcaption>Too rigid for the data, <em>so it misses the bullseye.</em></figcaption>
+    </figure>
+
+    <h3>High bias, low variance</h3>
+    <p>The expected error of a model on new data splits into three parts: <strong>bias²</strong> (how far the average prediction is from the truth, because the model's assumptions are too rigid), <strong>variance</strong> (how much the predictions move when you train on a different sample) and the <strong>irreducible noise</strong> σ² that no model can remove. An underfitting model sits on the left of the curve below: its bias term dominates, its variance is small, so retraining it on fresh data gives almost the same wrong answer.</p>
+
+    <details class="fold fold-formula">
+      <summary><span class="fold-kind">Formula</span>Bias–variance decomposition (squared-error loss)</summary>
+    <figure class="formula">
+      <div class="eq">E[(<i>y</i> − <i>f̂</i>(<i>x</i>))²] = <span class="term t-bias">(E[<i>f̂</i>(<i>x</i>)] − <i>f</i>(<i>x</i>))²</span> + <span class="term t-var">E[(<i>f̂</i>(<i>x</i>) − E[<i>f̂</i>(<i>x</i>)])²]</span> + <span class="term t-noise"><i>σ</i>²</span><span class="eq-key"><span class="t-bias">bias²</span> · <span class="t-var">variance</span> · <span class="t-noise">irreducible noise</span></span></div>
+      <dl class="symbols"><div><dt><i>f</i>(<i>x</i>)</dt><dd>the true relationship</dd></div><div><dt><i>f̂</i>(<i>x</i>)</dt><dd>the model, trained on one random sample of data</dd></div><div><dt>E[·]</dt><dd>the average over many possible training samples</dd></div><div><dt><i>σ</i>²</dt><dd>the variance of the noise in <i>y</i>; no model can remove it</dd></div></dl>
+      <p class="formula-note">This split is exact for squared-error loss. Underfitting means the first term, bias², dominates.</p>
+    </figure>
+    </details>
+
+
+    <figure class="diagram graph">
+      <div class="diagram-inner">
+<svg class="g3" viewBox="0 -46 740 400" role="img" aria-label="Expected error plotted against model complexity. Bias squared, in blue, starts high and falls as the model gets more complex. Variance, in yellow, starts near zero and rises. Irreducible noise is a flat dashed line. Total error, in red, is their sum: a U shape with its minimum at the sweet spot. The shaded region to the left of the sweet spot is the underfitting zone, where bias dominates.">
+<defs><marker id="g3b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d6d6d6"/></marker></defs>
+<rect x="62" y="40" width="343" height="238" fill="#F7D96F" fill-opacity="0.07"/><line class="grid" x1="120" y1="30" x2="120" y2="280"/><line class="grid" x1="180" y1="30" x2="180" y2="280"/><line class="grid" x1="240" y1="30" x2="240" y2="280"/><line class="grid" x1="300" y1="30" x2="300" y2="280"/><line class="grid" x1="360" y1="30" x2="360" y2="280"/><line class="grid" x1="420" y1="30" x2="420" y2="280"/><line class="grid" x1="480" y1="30" x2="480" y2="280"/><line class="grid" x1="540" y1="30" x2="540" y2="280"/><line class="grid" x1="600" y1="30" x2="600" y2="280"/><line class="grid" x1="660" y1="30" x2="660" y2="280"/><line class="grid" x1="60" y1="230" x2="700" y2="230"/><line class="grid" x1="60" y1="180" x2="700" y2="180"/><line class="grid" x1="60" y1="130" x2="700" y2="130"/><line class="grid" x1="60" y1="80" x2="700" y2="80"/><line class="grid" x1="60" y1="30" x2="700" y2="30"/>
+<line class="ax" x1="60" y1="280" x2="712" y2="280" marker-end="url(#g3b1)"/><line class="ax" x1="60" y1="290" x2="60" y2="18" marker-end="url(#g3b1)"/><text class="m" x="718" y="297" font-size="20">c</text><text class="m" x="72" y="26" font-size="20">E</text><text x="20" y="-14" font-size="22" font-weight="600" fill="#f2f2f2">Where the error comes from</text><text x="386" y="316" font-size="18" text-anchor="middle" fill="#cfcfcf">model complexity <tspan class="m">c</tspan></text><text x="26" y="155" font-size="18" text-anchor="middle" fill="#cfcfcf" transform="rotate(-90 26 155)">expected error <tspan class="m">E</tspan></text><line x1="405" y1="272" x2="405" y2="40" stroke="#83C167" stroke-width="1.8" stroke-dasharray="6 6"/><text x="405" y="32" font-size="17" text-anchor="middle" fill="#83C167">sweet spot</text><text x="234" y="64" font-size="17" text-anchor="middle" fill="#F7D96F">underfitting zone</text><text x="234" y="86" font-size="15" text-anchor="middle" fill="#cfcfcf">bias dominates</text><line x1="62" y1="251.2" x2="700" y2="251.2" stroke="#9a9a9a" stroke-width="2" stroke-dasharray="8 6"/><path class="curve" d="M80.0,92.8 L90.2,100.8 L100.3,108.6 L110.5,116.2 L120.7,123.5 L130.8,130.7 L141.0,137.7 L151.2,144.4 L161.3,151.0 L171.5,157.3 L181.7,163.5 L191.8,169.4 L202.0,175.2 L212.2,180.8 L222.3,186.2 L232.5,191.4 L242.7,196.4 L252.8,201.3 L263.0,205.9 L273.2,210.4 L283.3,214.8 L293.5,218.9 L303.7,222.9 L313.8,226.7 L324.0,230.4 L334.2,233.9 L344.3,237.2 L354.5,240.4 L364.7,243.5 L374.8,246.4 L385.0,249.1 L395.2,251.7 L405.3,254.2 L415.5,256.5 L425.7,258.7 L435.8,260.8 L446.0,262.7 L456.2,264.5 L466.3,266.2 L476.5,267.8 L486.7,269.2 L496.8,270.6 L507.0,271.8 L517.2,272.9 L527.3,274.0 L537.5,274.9 L547.7,275.7 L557.8,276.5 L568.0,277.1 L578.2,277.7 L588.3,278.2 L598.5,278.7 L608.7,279.0 L618.8,279.3 L629.0,279.5 L639.2,279.7 L649.3,279.8 L659.5,279.9 L669.7,280.0 L679.8,280.0 L690.0,280.0" stroke="#58C4DD"/><path class="curve" d="M80.0,280.0 L90.2,280.0 L100.3,280.0 L110.5,280.0 L120.7,279.9 L130.8,279.9 L141.0,279.8 L151.2,279.7 L161.3,279.6 L171.5,279.4 L181.7,279.2 L191.8,278.9 L202.0,278.6 L212.2,278.2 L222.3,277.8 L232.5,277.3 L242.7,276.7 L252.8,276.1 L263.0,275.3 L273.2,274.5 L283.3,273.6 L293.5,272.6 L303.7,271.5 L313.8,270.3 L324.0,268.9 L334.2,267.5 L344.3,265.9 L354.5,264.3 L364.7,262.4 L374.8,260.5 L385.0,258.4 L395.2,256.2 L405.3,253.8 L415.5,251.3 L425.7,248.6 L435.8,245.7 L446.0,242.7 L456.2,239.5 L466.3,236.1 L476.5,232.5 L486.7,228.8 L496.8,224.9 L507.0,220.7 L517.2,216.4 L527.3,211.9 L537.5,207.1 L547.7,202.1 L557.8,196.9 L568.0,191.5 L578.2,185.9 L588.3,180.0 L598.5,173.9 L608.7,167.5 L618.8,160.9 L629.0,154.0 L639.2,146.9 L649.3,139.5 L659.5,131.8 L669.7,123.9 L679.8,115.7 L690.0,107.2" stroke="#F7D96F"/><path class="curve" d="M80.0,64.0 L90.2,72.0 L100.3,79.8 L110.5,87.4 L120.7,94.7 L130.8,101.8 L141.0,108.7 L151.2,115.3 L161.3,121.8 L171.5,127.9 L181.7,133.9 L191.8,139.6 L202.0,145.0 L212.2,150.2 L222.3,155.2 L232.5,159.9 L242.7,164.3 L252.8,168.5 L263.0,172.5 L273.2,176.2 L283.3,179.6 L293.5,182.7 L303.7,185.6 L313.8,188.2 L324.0,190.5 L334.2,192.6 L344.3,194.4 L354.5,195.9 L364.7,197.1 L374.8,198.1 L385.0,198.7 L395.2,199.1 L405.3,199.2 L415.5,199.0 L425.7,198.5 L435.8,197.7 L446.0,196.6 L456.2,195.2 L466.3,193.5 L476.5,191.5 L486.7,189.2 L496.8,186.6 L507.0,183.7 L517.2,180.5 L527.3,177.0 L537.5,173.2 L547.7,169.1 L557.8,164.6 L568.0,159.9 L578.2,154.8 L588.3,149.4 L598.5,143.7 L608.7,137.7 L618.8,131.4 L629.0,124.8 L639.2,117.8 L649.3,110.5 L659.5,103.0 L669.7,95.1 L679.8,86.9 L690.0,78.4" stroke="#FC6255"/><text x="690" y="243.2" font-size="16" text-anchor="end" fill="#cfcfcf">irreducible noise σ²</text><text x="153" y="172" font-size="19" fill="#58C4DD">bias²</text><text x="605" y="198" font-size="19" text-anchor="start" fill="#F7D96F">variance</text><text x="591" y="134" font-size="19" text-anchor="end" fill="#FC6255">total</text><line x1="150" y1="340" x2="180" y2="340" stroke="#58C4DD" stroke-width="4" stroke-linecap="round"/><text x="188" y="346" font-size="17" fill="#e8e8e8">bias²</text><line x1="270" y1="340" x2="300" y2="340" stroke="#F7D96F" stroke-width="4" stroke-linecap="round"/><text x="308" y="346" font-size="17" fill="#e8e8e8">variance</text><line x1="420" y1="340" x2="450" y2="340" stroke="#FC6255" stroke-width="4" stroke-linecap="round"/><text x="458" y="346" font-size="17" fill="#e8e8e8">total = bias² + variance + σ²</text>
+</svg>
+      </div>
+      <figcaption>Left of the sweet spot, bias does the damage. Adding complexity trades bias for variance.</figcaption>
+    </figure>
+
+    <h3>Why it happens</h3>
+    <p>Underfitting comes from anything that stops the model from using the signal in the data: too little capacity, too little information, or too much restraint. Look at the table for the usual causes, with an example of each.</p>
+    <details class="fold fold-table">
+      <summary><span class="fold-kind">Table</span>Causes of underfitting</summary>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Cause</th><th>What goes wrong</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td class="name">Model too simple</td><td>Its form can't express the relationship.</td><td>Linear regression on a target that rises as a square of the feature.</td></tr>
+          <tr><td class="name">Missing or weak features</td><td>The information needed isn't in the inputs at all.</td><td>Predicting house prices from square footage alone, without location.</td></tr>
+          <tr><td class="name">Too much regularisation</td><td>The penalty pins the weights near zero, so the model barely bends.</td><td>Ridge with <code>alpha=1000</code>, or dropout of 0.7 on a small network.</td></tr>
+          <tr><td class="name">Not trained enough</td><td>Training stops before the model has learned the pattern.</td><td>Five epochs, a tiny learning rate, or early stopping with a patience of 1.</td></tr>
+          <tr><td class="name">Features not prepared</td><td>Unscaled, unencoded or very skewed inputs make the pattern hard to reach.</td><td>A categorical city column passed as arbitrary integer codes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    </details>
+
+    <div class="callout"><span class="hand" aria-hidden="true">👉</span><p>Underfitting is often a side effect of fighting <strong>overfitting</strong> too hard: heavy regularisation, a very shallow tree, or early stopping that triggers on the first noisy bump. If you just added a fix for overfitting and training error jumped, you may have overshot.</p></div>
+  </section>
+
+  <!-- ============ DETECT ============ -->
+  <section id="detect">
+    <div class="kicker">Step 1 · detect it</div>
+    <h2>High error everywhere, and a small gap</h2>
+    <p>The signature of underfitting is that <strong>both training and validation error are high</strong>. "High" only means something against a benchmark, so always put the number next to three references: a trivial baseline (predict the mean or the majority class), human-level or best-known error for the task, and the noise floor if you can estimate it. A model that barely beats the baseline is underfitting.</p>
+
+    <details class="fold fold-formula">
+      <summary><span class="fold-kind">Formula</span>Mean squared error (MSE)</summary>
+    <figure class="formula">
+      <div class="eq">MSE = <span class="frac"><span>1</span><span><i>n</i></span></span> <span class="big">Σ</span><sub><i>i</i>=1</sub><sup><i>n</i></sup> (<i>y<sub>i</sub></i> − <i>ŷ<sub>i</sub></i>)²</div>
+      <dl class="symbols"><div><dt><i>n</i></dt><dd>number of rows</dd></div><div><dt><i>y<sub>i</sub></i></dt><dd>actual value of row <i>i</i></dd></div><div><dt><i>ŷ<sub>i</sub></i></dt><dd>the model's prediction for row <i>i</i></dd></div></dl>
+      <p class="formula-note">Lower is better. Even a perfect model can't go below the noise floor <i>σ</i>² (2.25 in the example below).</p>
+    </figure>
+    </details>
+
+
+    <p>Real numbers make the point. On a toy problem where the target is a square of the feature plus noise with variance 2.25, a straight line and a two-degree polynomial give very different results. Look at the table for the scores, from 5-fold cross-validation.</p>
+
+    <details class="fold fold-table">
+      <summary><span class="fold-kind">Table</span>Training vs validation mean squared error (MSE) against a baseline and the noise floor</summary>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Model</th><th>Training MSE</th><th>Validation MSE</th><th>Diagnosis</th></tr></thead>
+        <tbody>
+          <tr><td class="name">Predict the mean (baseline)</td><td>39.5</td><td>39.7</td><td>The number to beat.</td></tr>
+          <tr><td class="name">Linear regression</td><td>29.7</td><td>30.1</td><td><span class="pill unk">underfitting</span> Small gap, but far above the noise floor of 2.25.</td></tr>
+          <tr><td class="name">Degree-2 polynomial</td><td>2.24</td><td>2.26</td><td><span class="pill yes">good fit</span> Both at the noise floor.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note">A small gap on its own does not mean a good model. The linear model's gap is tiny, yet it is thirteen times worse than it could be.</p>
+    </details>
+
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Pattern</span>compare training and validation error with a baseline</summary>
+    <figure class="code"><div class="code-inner">
+      <div class="code-head"><span class="tag good">Pattern</span><span class="label">compare training and validation error with a baseline</span><button class="copy" type="button">copy</button></div>
+<pre><code class="py">from sklearn.dummy import DummyRegressor
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import cross_validate
+
+for name, model in [("baseline", DummyRegressor()), ("linear", LinearRegression())]:
+    res = cross_validate(model, X, y, cv=5, return_train_score=True,
+                         scoring="neg_mean_squared_error")
+    print(name, -res["train_score"].mean(), -res["test_score"].mean())
+
+# baseline  39.5  39.7
+# linear    29.7  30.1   -> both high, small gap = underfitting</code></pre>
+    </div></figure>
+    </details>
+
+    <h3>Learning curves</h3>
+    <p>A learning curve plots training and validation error as the training set grows. For an underfitting model, training error rises quickly and validation error falls quickly, then both <strong>flatten out early and meet at a high level</strong>, well above the target. Because the curves are already flat, more rows of the same data won't help: on the toy problem, the linear model's validation MSE is 30.8 with 32 rows and 30.1 with 320.</p>
+
+    <figure class="diagram graph">
+      <div class="diagram-inner">
+<svg class="g3" viewBox="0 -46 740 400" role="img" aria-label="Learning curves: error against training-set size. Training error, in blue, starts low and rises; validation error, in red, starts high and falls. Both flatten out early and meet at a high level with a small gap between them, far above the green dashed benchmark line. Far above the benchmark means high bias, and because both curves are already flat, adding more rows will not help.">
+<defs><marker id="g3b2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d6d6d6"/></marker></defs>
+<line class="grid" x1="120" y1="30" x2="120" y2="280"/><line class="grid" x1="180" y1="30" x2="180" y2="280"/><line class="grid" x1="240" y1="30" x2="240" y2="280"/><line class="grid" x1="300" y1="30" x2="300" y2="280"/><line class="grid" x1="360" y1="30" x2="360" y2="280"/><line class="grid" x1="420" y1="30" x2="420" y2="280"/><line class="grid" x1="480" y1="30" x2="480" y2="280"/><line class="grid" x1="540" y1="30" x2="540" y2="280"/><line class="grid" x1="600" y1="30" x2="600" y2="280"/><line class="grid" x1="660" y1="30" x2="660" y2="280"/><line class="grid" x1="60" y1="230" x2="700" y2="230"/><line class="grid" x1="60" y1="180" x2="700" y2="180"/><line class="grid" x1="60" y1="130" x2="700" y2="130"/><line class="grid" x1="60" y1="80" x2="700" y2="80"/><line class="grid" x1="60" y1="30" x2="700" y2="30"/>
+<line class="ax" x1="60" y1="280" x2="712" y2="280" marker-end="url(#g3b2)"/><line class="ax" x1="60" y1="290" x2="60" y2="18" marker-end="url(#g3b2)"/><text class="m" x="718" y="297" font-size="20">n</text><text class="m" x="72" y="26" font-size="20">E</text><text x="20" y="-14" font-size="22" font-weight="600" fill="#f2f2f2">Learning curves of an underfitting model</text><text x="386" y="316" font-size="18" text-anchor="middle" fill="#cfcfcf">training-set size <tspan class="m">n</tspan></text><text x="26" y="155" font-size="18" text-anchor="middle" fill="#cfcfcf" transform="rotate(-90 26 155)">error <tspan class="m">E</tspan></text><line x1="62" y1="232.0" x2="700" y2="232.0" stroke="#83C167" stroke-width="2.2" stroke-dasharray="8 6"/><text x="690" y="256.0" font-size="16" text-anchor="end" fill="#83C167">benchmark: baseline, human-level or noise floor</text><path class="curve" d="M80.0,222.4 L90.2,214.7 L100.3,207.7 L110.5,201.2 L120.7,195.2 L130.8,189.7 L141.0,184.6 L151.2,180.0 L161.3,175.7 L171.5,171.7 L181.7,168.1 L191.8,164.8 L202.0,161.7 L212.2,158.9 L222.3,156.3 L232.5,153.9 L242.7,151.7 L252.8,149.7 L263.0,147.8 L273.2,146.1 L283.3,144.5 L293.5,143.1 L303.7,141.7 L313.8,140.5 L324.0,139.4 L334.2,138.4 L344.3,137.4 L354.5,136.5 L364.7,135.7 L374.8,135.0 L385.0,134.3 L395.2,133.7 L405.3,133.1 L415.5,132.5 L425.7,132.0 L435.8,131.6 L446.0,131.2 L456.2,130.8 L466.3,130.4 L476.5,130.1 L486.7,129.8 L496.8,129.6 L507.0,129.3 L517.2,129.1 L527.3,128.9 L537.5,128.7 L547.7,128.5 L557.8,128.3 L568.0,128.2 L578.2,128.0 L588.3,127.9 L598.5,127.8 L608.7,127.7 L618.8,127.6 L629.0,127.5 L639.2,127.4 L649.3,127.3 L659.5,127.2 L669.7,127.2 L679.8,127.1 L690.0,127.0" stroke="#58C4DD"/><path class="curve" d="M80.0,40.0 L90.2,45.8 L100.3,51.1 L110.5,55.9 L120.7,60.4 L130.8,64.5 L141.0,68.3 L151.2,71.8 L161.3,75.0 L171.5,78.0 L181.7,80.7 L191.8,83.2 L202.0,85.5 L212.2,87.6 L222.3,89.6 L232.5,91.4 L242.7,93.0 L252.8,94.5 L263.0,95.9 L273.2,97.2 L283.3,98.4 L293.5,99.5 L303.7,100.5 L313.8,101.4 L324.0,102.3 L334.2,103.0 L344.3,103.8 L354.5,104.4 L364.7,105.0 L374.8,105.6 L385.0,106.1 L395.2,106.6 L405.3,107.0 L415.5,107.4 L425.7,107.8 L435.8,108.1 L446.0,108.4 L456.2,108.7 L466.3,109.0 L476.5,109.2 L486.7,109.4 L496.8,109.6 L507.0,109.8 L517.2,110.0 L527.3,110.2 L537.5,110.3 L547.7,110.4 L557.8,110.6 L568.0,110.7 L578.2,110.8 L588.3,110.9 L598.5,111.0 L608.7,111.1 L618.8,111.1 L629.0,111.2 L639.2,111.3 L649.3,111.3 L659.5,111.4 L669.7,111.4 L679.8,111.5 L690.0,111.5" stroke="#FC6255"/><line x1="629" y1="117" x2="629" y2="121" stroke="#9a9a9a" stroke-width="1.8"/><text x="619" y="124" font-size="16" text-anchor="end" fill="#cfcfcf">small gap</text><line x1="458" y1="139" x2="458" y2="226" stroke="#F7D96F" stroke-width="1.8" stroke-dasharray="5 5"/><text x="468" y="179" font-size="17" fill="#F7D96F">far above benchmark = high bias</text><text x="178" y="68" font-size="19" fill="#FC6255">validation</text><text x="178" y="198" font-size="19" fill="#58C4DD">training</text><text x="385" y="40" font-size="16" text-anchor="middle" fill="#cfcfcf">both flatten out early: more rows won't help</text><line x1="210" y1="340" x2="240" y2="340" stroke="#58C4DD" stroke-width="4" stroke-linecap="round"/><text x="248" y="346" font-size="17" fill="#e8e8e8">training error</text><line x1="420" y1="340" x2="450" y2="340" stroke="#FC6255" stroke-width="4" stroke-linecap="round"/><text x="458" y="346" font-size="17" fill="#e8e8e8">validation error</text>
+</svg>
+      </div>
+      <figcaption>Flat, close together and high: the model has learned all it can.</figcaption>
+    </figure>
+
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Pattern</span>learning curve with scikit-learn</summary>
+    <figure class="code"><div class="code-inner">
+      <div class="code-head"><span class="tag good">Pattern</span><span class="label">learning curve with scikit-learn</span><button class="copy" type="button">copy</button></div>
+<pre><code class="py">from sklearn.model_selection import learning_curve
+
+sizes, train_scores, val_scores = learning_curve(
+    LinearRegression(), X, y, cv=5,
+    train_sizes=[0.1, 0.3, 0.6, 1.0],
+    scoring="neg_mean_squared_error")
+
+print(sizes)                        # [ 32  96 192 320]
+print(-train_scores.mean(axis=1))   # [24.7 28.1 28.2 29.7]
+print(-val_scores.mean(axis=1))     # [30.8 30.1 30.2 30.1]  -> flat and high</code></pre>
+    </div></figure>
+    </details>
+
+    <h3>Residual plots</h3>
+    <p>Plot the errors (actual minus predicted) against a feature or against the prediction. If the model captured the pattern, what's left looks like random noise around zero. If it underfits, the errors keep a shape, such as a smile or a slope, and that shape tells you what the model missed: a curve, an interaction, a trend.</p>
+
+    <figure class="diagram illus doodle">
+      <div class="diagram-inner">
+<svg class="il" viewBox="0 0 600 226" role="img" aria-label="Two residual plots, prediction error against the feature. Left, underfit: the errors are positive at both ends and negative in the middle, forming a smile, so there is pattern left that the model missed. Right, good fit: the errors scatter randomly around zero.">
+<g filter="url(#rough)"><rect x="15" y="14" width="280" height="170" rx="12" fill="none" stroke="#f3ecdc" stroke-width="2" stroke-dasharray="7 6" stroke-opacity="0.7"/><rect x="305" y="14" width="280" height="170" rx="12" fill="none" stroke="#f3ecdc" stroke-width="2" stroke-dasharray="7 6" stroke-opacity="0.7"/><path d="M35,100 L277,100" fill="none" stroke="#f3ecdc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6" stroke-opacity="0.8"/><text x="263" y="92" text-anchor="middle" font-size="14" font-weight="400" style="fill:#f3ecdc;font-family:Kalam, cursive">0</text><path d="M325,100 L567,100" fill="none" stroke="#f3ecdc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6" stroke-opacity="0.8"/><text x="553" y="92" text-anchor="middle" font-size="14" font-weight="400" style="fill:#f3ecdc;font-family:Kalam, cursive">0</text><circle cx="45.0" cy="59.0" r="4.5" fill="#ff6b5e"/><circle cx="73.1" cy="81.8" r="4.5" fill="#ff6b5e"/><circle cx="101.2" cy="116.2" r="4.5" fill="#ff6b5e"/><circle cx="129.4" cy="122.3" r="4.5" fill="#ff6b5e"/><circle cx="157.5" cy="136.0" r="4.5" fill="#ff6b5e"/><circle cx="185.6" cy="120.3" r="4.5" fill="#ff6b5e"/><circle cx="213.8" cy="114.2" r="4.5" fill="#ff6b5e"/><circle cx="241.9" cy="83.8" r="4.5" fill="#ff6b5e"/><circle cx="270.0" cy="60.0" r="4.5" fill="#ff6b5e"/><path d="M45,55 Q157,205 270,55" fill="none" stroke="#ff6b5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.55" stroke-dasharray="3 6"/><circle cx="335.0" cy="88.0" r="4.5" fill="#4fb3a5"/><circle cx="360.0" cy="112.0" r="4.5" fill="#4fb3a5"/><circle cx="385.0" cy="96.0" r="4.5" fill="#4fb3a5"/><circle cx="410.0" cy="107.0" r="4.5" fill="#4fb3a5"/><circle cx="435.0" cy="85.0" r="4.5" fill="#4fb3a5"/><circle cx="460.0" cy="116.0" r="4.5" fill="#4fb3a5"/><circle cx="485.0" cy="99.0" r="4.5" fill="#4fb3a5"/><circle cx="510.0" cy="91.0" r="4.5" fill="#4fb3a5"/><circle cx="535.0" cy="110.0" r="4.5" fill="#4fb3a5"/><circle cx="560.0" cy="101.0" r="4.5" fill="#4fb3a5"/><text x="155" y="34" text-anchor="middle" font-size="14" font-weight="400" style="fill:#f3ecdc;font-family:Kalam, cursive">residual = y − ŷ</text><text x="155" y="212" text-anchor="middle" font-size="17" font-weight="700" style="fill:#ff6b5e;font-family:Kalam, cursive">underfit: errors make a smile</text><text x="445" y="212" text-anchor="middle" font-size="17" font-weight="700" style="fill:#4fb3a5;font-family:Kalam, cursive">good fit: errors look like noise</text></g>
+</svg>
+      </div>
+      <figcaption>Pattern left in the errors = <em>pattern the model missed.</em></figcaption>
+    </figure>
+
+    <div class="callout"><span class="hand" aria-hidden="true">👉</span><p>A quick cross-check: train a clearly more flexible model, such as gradient boosting, on the same features. If it beats your model on <strong>both</strong> training and validation error, your model was underfitting. If it only wins on training error, more capacity won't help.</p></div>
+
+    <h3>Is it underfitting?</h3>
+    <figure class="diagram illus">
+      <div class="diagram-inner">
+<svg class="il" viewBox="0 0 740 318" role="img" aria-label="Decision chart. Is training error far above the benchmark? If yes, the model is underfitting: add capacity or features. If no, is validation error much higher than training error? If yes, it is overfitting: regularise or simplify. If no, it is a good fit: keep the model. The benchmark is a baseline to beat, human-level error, or the noise floor.">
+<line x1="320" y1="66" x2="170" y2="116" stroke="#f3ecdc" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round"/><text x="236" y="92" text-anchor="end" font-size="12.5" style="fill:#f3ecdc">yes</text><line x1="420" y1="66" x2="540" y2="112" stroke="#f3ecdc" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round"/><text x="492" y="92" text-anchor="start" font-size="12.5" style="fill:#f3ecdc">no</text><line x1="500" y1="158" x2="440" y2="220" stroke="#f3ecdc" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round"/><text x="456" y="194" text-anchor="end" font-size="12.5" style="fill:#f3ecdc">yes</text><line x1="580" y1="158" x2="650" y2="220" stroke="#f3ecdc" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round"/><text x="628" y="194" text-anchor="start" font-size="12.5" style="fill:#f3ecdc">no</text><rect x="200.0" y="24" width="340" height="46" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="200.0" y="20" width="340" height="46" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="370" y="49" text-anchor="middle" font-size="13.5" font-weight="600">is training error far above the benchmark?</text><rect x="70.64999999999999" y="124" width="198.70000000000002" height="50" rx="9" fill="rgba(0,0,0,0.25)"/><rect x="70.64999999999999" y="120" width="198.70000000000002" height="50" rx="9" fill="#22252e"/><circle cx="86.64999999999999" cy="138" r="5.5" fill="#f0b43c"/><text class="chip-t" x="98.64999999999999" y="142" style="font-size:13px">underfitting</text><text x="98.64999999999999" y="160" style="font-size:11.5px;fill:#b9bfcc">add capacity / features</text><rect x="375.0" y="116" width="330" height="46" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="375.0" y="112" width="330" height="46" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="540" y="141" text-anchor="middle" font-size="13.5" font-weight="600">is validation error much higher?</text><rect x="341.0" y="228" width="178.0" height="50" rx="9" fill="rgba(0,0,0,0.25)"/><rect x="341.0" y="224" width="178.0" height="50" rx="9" fill="#22252e"/><circle cx="357.0" cy="242" r="5.5" fill="#ff6b5e"/><text class="chip-t" x="369.0" y="246" style="font-size:13px">overfitting</text><text x="369.0" y="264" style="font-size:11.5px;fill:#b9bfcc">regularise, simplify</text><rect x="578.25" y="228" width="143.5" height="50" rx="9" fill="rgba(0,0,0,0.25)"/><rect x="578.25" y="224" width="143.5" height="50" rx="9" fill="#22252e"/><circle cx="594.25" cy="242" r="5.5" fill="#4fb3a5"/><text class="chip-t" x="606.25" y="246" style="font-size:13px">good fit</text><text x="606.25" y="264" style="font-size:11.5px;fill:#b9bfcc">keep this model</text><text x="370" y="304" text-anchor="middle" font-size="12" style="fill:#c5cde0">benchmark = a baseline to beat, human-level error, or the noise floor</text>
+</svg>
+      </div>
+      <figcaption>A small gap is not enough. <em>Compare training error with a benchmark.</em></figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section id="features">
+    <div class="kicker">Step 2 · data and features</div>
+    <h2>Data enrichment, preprocessing, feature engineering</h2>
+    <p>No model can learn from information that isn't in its inputs. If a key driver is missing, or the pattern only appears once features are combined, a bigger model won't save you; better features will. A good feature can even let a simple model solve a problem that looked non-linear.</p>
+
+    <figure class="diagram illus doodle">
+      <div class="diagram-inner">
+<svg class="il" viewBox="0 0 600 250" role="img" aria-label="Doodle. Left: teal dots clustered in the centre, surrounded by a ring of coral crosses; no straight line can separate them. Arrow: add the feature r squared equals x squared plus y squared. Right: on a single r-squared axis the dots sit on the left and the crosses on the right, so one cut separates them.">
+<g filter="url(#rough)"><rect x="15" y="14" width="250" height="196" rx="12" fill="none" stroke="#f3ecdc" stroke-width="2" stroke-dasharray="7 6" stroke-opacity="0.7"/><rect x="345" y="14" width="240" height="196" rx="12" fill="none" stroke="#f3ecdc" stroke-width="2" stroke-dasharray="7 6" stroke-opacity="0.7"/><circle cx="151.8" cy="110.1" r="4.5" fill="#4fb3a5"/><circle cx="143.8" cy="129.7" r="4.5" fill="#4fb3a5"/><circle cx="126.1" cy="116.0" r="4.5" fill="#4fb3a5"/><circle cx="120.1" cy="91.3" r="4.5" fill="#4fb3a5"/><circle cx="143.4" cy="98.6" r="4.5" fill="#4fb3a5"/><circle cx="164.2" cy="94.0" r="4.5" fill="#4fb3a5"/><circle cx="134.1" cy="107.0" r="4.5" fill="#4fb3a5"/><path d="M200.49731169880573,114.9607797260174 L209.49731169880573,123.9607797260174 M209.49731169880573,114.9607797260174 L200.49731169880573,123.9607797260174" fill="none" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M183.43142756167083,153.13444622336692 L192.43142756167083,162.13444622336692 M192.43142756167083,153.13444622336692 L183.43142756167083,162.13444622336692" fill="none" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M144.68542466336433,168.85769253694366 L153.68542466336433,177.85769253694366 M153.68542466336433,168.85769253694366 L144.68542466336433,177.85769253694366" fill="none" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M103.10646216777353,164.42338390726596 L112.10646216777353,173.42338390726596 M112.10646216777353,164.42338390726596 L103.10646216777353,173.42338390726596" fill="none" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M76.17959294425498,132.4324956880791 L85.17959294425498,141.4324956880791 M85.17959294425498,132.4324956880791 L76.17959294425498,141.4324956880791" fill="none" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M67.54826504215765,91.51827574098179 L76.54826504215765,100.51827574098179 M76.54826504215765,91.51827574098179 L67.54826504215765,100.51827574098179" fill="none" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M89.65254754970618,56.02357317764902 L98.65254754970618,65.02357317764901 M98.65254754970618,56.02357317764902 L89.65254754970618,65.02357317764901" fill="none" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M125.89705603375546,35.171503256831656 L134.89705603375546,44.171503256831656 M134.89705603375546,35.171503256831656 L125.89705603375546,44.171503256831656" fill="none" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M166.48512314386878,45.22545887131081 L175.48512314386878,54.22545887131081 M175.48512314386878,45.22545887131081 L166.48512314386878,54.22545887131081" fill="none" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M197.5167891946425,73.25239087155363 L206.5167891946425,82.25239087155363 M206.5167891946425,73.25239087155363 L197.5167891946425,82.25239087155363" fill="none" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M48,192 L232,30" fill="none" stroke="#f0b43c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="140" y="236" text-anchor="middle" font-size="15" font-weight="700" style="fill:#f0b43c;font-family:Kalam, cursive">✗ no straight line splits them</text><path d="M272,108 L336,108" fill="none" stroke="#c9a063" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)" style="color:#c9a063"/><text x="304" y="84" text-anchor="middle" font-size="15" font-weight="400" style="fill:#f3ecdc;font-family:Kalam, cursive">add</text><text x="304" y="136" text-anchor="middle" font-size="15" font-weight="700" style="fill:#f0b43c;font-family:Kalam, cursive">r² = x² + y²</text><path d="M365,130 L570,130" fill="none" stroke="#f3ecdc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="375.0" cy="120.0" r="4.5" fill="#4fb3a5"/><circle cx="388.0" cy="120.0" r="4.5" fill="#4fb3a5"/><circle cx="398.0" cy="120.0" r="4.5" fill="#4fb3a5"/><circle cx="410.0" cy="120.0" r="4.5" fill="#4fb3a5"/><circle cx="421.0" cy="120.0" r="4.5" fill="#4fb3a5"/><circle cx="432.0" cy="120.0" r="4.5" fill="#4fb3a5"/><path d="M485.5,115.5 L494.5,124.5 M494.5,115.5 L485.5,124.5" fill="none" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M498.5,115.5 L507.5,124.5 M507.5,115.5 L498.5,124.5" fill="none" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M511.5,115.5 L520.5,124.5 M520.5,115.5 L511.5,124.5" fill="none" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M525.5,115.5 L534.5,124.5 M534.5,115.5 L525.5,124.5" fill="none" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M536.5,115.5 L545.5,124.5 M545.5,115.5 L536.5,124.5" fill="none" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M551.5,115.5 L560.5,124.5 M560.5,115.5 L551.5,124.5" fill="none" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M460,70 L460,160" fill="none" stroke="#4fb3a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/><text x="465" y="182" text-anchor="middle" font-size="15" font-weight="400" style="fill:#f3ecdc;font-family:Kalam, cursive">r²</text><text x="400" y="60" text-anchor="middle" font-size="15" font-weight="400" style="fill:#4fb3a5;font-family:Kalam, cursive">inside</text><text x="522" y="60" text-anchor="middle" font-size="15" font-weight="400" style="fill:#ff6b5e;font-family:Kalam, cursive">outside</text><text x="465" y="236" text-anchor="middle" font-size="15" font-weight="700" style="fill:#4fb3a5;font-family:Kalam, cursive">✓ one cut does it</text></g>
+</svg>
+      </div>
+      <figcaption>The right feature turns <em>a hard problem into an easy one.</em></figcaption>
+    </figure>
+
+    <p>Fix the inputs before touching the model, in this order. First enrich the data, because no amount of engineering recovers information that isn't there. Then make sure the features are scaled and encoded properly, since a broken pipeline looks just like a weak model. Only then engineer new features from what you have. Look at the table for each step, with an example.</p>
+
+    <details class="fold fold-table">
+      <summary><span class="fold-kind">Table</span>Data and feature steps that reduce underfitting, in order</summary>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Step</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td class="name">1. Data enrichment: add missing drivers</td><td>Join location, school rating or crime rate from other sources onto house sales.</td></tr>
+          <tr><td class="name">2. Preprocessing: scaling and encoding</td><td><code>StandardScaler</code> before a linear model, SVM, KNN or neural network; one-hot encode the city instead of integer codes; impute missing values.</td></tr>
+          <tr><td class="name">3a. Feature engineering: domain features</td><td><code>house_age = sale_year - year_built</code>, <code>total_rooms = bedrooms + bathrooms</code>.</td></tr>
+          <tr><td class="name">3b. Feature engineering: interactions and polynomial terms</td><td><code>price_per_sqft</code>, <code>income × debt</code>, <code>PolynomialFeatures(degree=2)</code>.</td></tr>
+          <tr><td class="name">3c. Feature engineering: non-linear transforms</td><td>Log of a skewed income column, splines or bins for age.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    </details>
+
+    <details class="fold fold-formula">
+      <summary><span class="fold-kind">Formula</span>Standardising a feature (step 2)</summary>
+    <figure class="formula">
+      <div class="eq"><i>z</i> = <span class="frac"><span><i>x</i> − <i>μ</i></span><span><i>s</i></span></span></div>
+      <dl class="symbols"><div><dt><i>x</i></dt><dd>the raw value, e.g. income</dd></div><div><dt><i>μ</i>, <i>s</i></dt><dd>that column's mean and standard deviation on the <em>training</em> set</dd></div></dl>
+      <p class="formula-note">Every feature ends up with mean 0 and standard deviation 1, so income (0–200,000) and age (0–90) count on the same scale.</p>
+    </figure>
+    </details>
+
+    <details class="fold fold-formula">
+      <summary><span class="fold-kind">Formula</span>Degree-2 feature expansion (step 3)</summary>
+    <figure class="formula">
+      <div class="eq">[<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>] → [1, <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>1</sub>², <i>x</i><sub>1</sub><i>x</i><sub>2</sub>, <i>x</i><sub>2</sub>²]</div>
+      <dl class="symbols"><div><dt><i>x</i><sub>1</sub><i>x</i><sub>2</sub></dt><dd>an interaction: the effect of one feature depends on the other</dd></div><div><dt><i>x</i><sub>1</sub>²</dt><dd>a curve term, so a linear model can bend</dd></div></dl>
+      <p class="formula-note">This is what <code>PolynomialFeatures(degree=2)</code> builds. The ring example above uses <i>r</i>² = <i>x</i><sub>1</sub>² + <i>x</i><sub>2</sub>².</p>
+    </figure>
+    </details>
+
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Trap</span>logistic regression starved of features</summary>
+    <figure class="code"><div class="code-inner">
+      <div class="code-head"><span class="tag bad">Trap</span><span class="label">logistic regression starved of features</span><button class="copy" type="button">copy</button></div>
+<pre><code class="py">from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import StandardScaler
+
+data = load_breast_cancer(as_frame=True)
+X2 = data.data[["mean texture", "mean symmetry"]]      # 2 weak features
+clf = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
+# 5-fold CV accuracy: train 0.740, validation 0.735  -> both low</code></pre>
+    </div></figure>
+    </details>
+
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Fix</span>same model, all 30 features</summary>
+    <figure class="code"><div class="code-inner">
+      <div class="code-head"><span class="tag good">Fix</span><span class="label">same model, all 30 features</span><button class="copy" type="button">copy</button></div>
+<pre><code class="py">X_all = data.data                                      # 30 features
+# 5-fold CV accuracy: train 0.989, validation 0.981</code></pre>
+    </div></figure>
+    </details>
+
+    <div class="callout"><span class="hand" aria-hidden="true">👉</span><p><strong>More rows</strong> rarely fix underfitting: the learning curves are already flat. More <strong>columns</strong> (information) do. Cleaner data helps too: heavy label noise or many missing values can hide a pattern the model would otherwise find.</p></div>
+
+    <h3>What's missing from the inputs?</h3>
+    <figure class="diagram illus">
+      <div class="diagram-inner">
+<svg class="il" viewBox="0 0 740 350" role="img" aria-label="Decision chart, in order. Step 1: is a known driver missing from the data? If yes, enrich the data, for example join location when predicting price. If no, step 2: are features unscaled or badly encoded? If yes, scale and encode them inside a Pipeline. If no, step 3: does the target bend or depend on combinations of features? If yes, engineer features: interactions, polynomial terms, log transforms. If no, the inputs look fine: go back to model capacity.">
+<line x1="440" y1="43" x2="486" y2="43" stroke="#f3ecdc" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round"/><text x="463" y="36" text-anchor="middle" font-size="12.5" style="fill:#f3ecdc">yes</text><line x1="250" y1="66" x2="250" y2="110" stroke="#f3ecdc" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round"/><text x="260" y="92" text-anchor="start" font-size="12.5" style="fill:#f3ecdc">no</text><line x1="440" y1="133" x2="486" y2="133" stroke="#f3ecdc" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round"/><text x="463" y="126" text-anchor="middle" font-size="12.5" style="fill:#f3ecdc">yes</text><line x1="250" y1="156" x2="250" y2="200" stroke="#f3ecdc" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round"/><text x="260" y="182" text-anchor="start" font-size="12.5" style="fill:#f3ecdc">no</text><line x1="440" y1="223" x2="486" y2="223" stroke="#f3ecdc" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round"/><text x="463" y="216" text-anchor="middle" font-size="12.5" style="fill:#f3ecdc">yes</text><line x1="250" y1="246" x2="250" y2="284" stroke="#f3ecdc" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round"/><text x="260" y="272" text-anchor="start" font-size="12.5" style="fill:#f3ecdc">no</text><rect x="60.0" y="24" width="380" height="46" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="60.0" y="20" width="380" height="46" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="250" y="49" text-anchor="middle" font-size="13.5" font-weight="600">1. is a known driver missing from the data?</text><rect x="479.4" y="22" width="233.20000000000002" height="50" rx="9" fill="rgba(0,0,0,0.25)"/><rect x="479.4" y="18" width="233.20000000000002" height="50" rx="9" fill="#22252e"/><circle cx="495.4" cy="36" r="5.5" fill="#4fb3a5"/><text class="chip-t" x="507.4" y="40" style="font-size:13px">enrich the data</text><text x="507.4" y="58" style="font-size:11.5px;fill:#b9bfcc">e.g. join location for price</text><rect x="60.0" y="114" width="380" height="46" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="60.0" y="110" width="380" height="46" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="250" y="139" text-anchor="middle" font-size="13.5" font-weight="600">2. features unscaled or badly encoded?</text><rect x="515.2" y="112" width="161.6" height="50" rx="9" fill="rgba(0,0,0,0.25)"/><rect x="515.2" y="108" width="161.6" height="50" rx="9" fill="#22252e"/><circle cx="531.2" cy="126" r="5.5" fill="#4fb3a5"/><text class="chip-t" x="543.2" y="130" style="font-size:13px">scale and encode</text><text x="543.2" y="148" style="font-size:11.5px;fill:#b9bfcc">inside a Pipeline</text><rect x="60.0" y="204" width="380" height="46" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="60.0" y="200" width="380" height="46" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="250" y="229" text-anchor="middle" font-size="13.5" font-weight="600">3. does the target bend or depend on combos?</text><rect x="475.95" y="202" width="240.10000000000002" height="50" rx="9" fill="rgba(0,0,0,0.25)"/><rect x="475.95" y="198" width="240.10000000000002" height="50" rx="9" fill="#22252e"/><circle cx="491.95" cy="216" r="5.5" fill="#4fb3a5"/><text class="chip-t" x="503.95" y="220" style="font-size:13px">engineer features</text><text x="503.95" y="238" style="font-size:11.5px;fill:#b9bfcc">interactions, polynomial, log</text><rect x="143.75" y="290" width="212.5" height="50" rx="9" fill="rgba(0,0,0,0.25)"/><rect x="143.75" y="286" width="212.5" height="50" rx="9" fill="#22252e"/><circle cx="159.75" cy="304" r="5.5" fill="#f0b43c"/><text class="chip-t" x="171.75" y="308" style="font-size:13px">inputs look fine</text><text x="171.75" y="326" style="font-size:11.5px;fill:#b9bfcc">go back to model capacity</text>
+</svg>
+      </div>
+      <figcaption>Enrich, then preprocess, then engineer. <em>Then the model.</em></figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ MODEL ============ -->
+  <section id="model">
+    <div class="kicker">Step 3 · the model</div>
+    <h2>Give the model more room</h2>
+    <p>If the model's form can't express the pattern, give it one that can. Move up one step at a time, from a linear model to polynomial terms, to deeper trees, to boosting or a neural network, and check validation error after each step. The aim is the sweet spot, not the most powerful model you can find.</p>
+
+    <figure class="diagram illus doodle">
+      <div class="diagram-inner">
+<svg class="il" viewBox="0 0 600 246" role="img" aria-label="Doodle of a staircase of models, rising left to right: a linear model draws a straight line, a polynomial draws a curve, a deeper tree draws steps, and boosting or a neural network draws a wiggly flexible curve. An arrow says each step up means more capacity and less bias. A note says stop when validation error turns up.">
+<g filter="url(#rough)"><path d="M20,210 L160,210 L160,170 L300,170 L300,130 L440,130 L440,90 L580,90 L580,210 L20,210" fill="none" stroke="#f3ecdc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M54,200 L126,168" fill="none" stroke="#f0b43c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="90" y="234" text-anchor="middle" font-size="16" font-weight="700" style="fill:#f3ecdc;font-family:Kalam, cursive">linear</text><path d="M194,128 Q230,180 266,128" fill="none" stroke="#4fb3a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="230" y="194" text-anchor="middle" font-size="16" font-weight="700" style="fill:#f3ecdc;font-family:Kalam, cursive">polynomial</text><path d="M334,116 L352,116 L352,102 L372,102 L372,110 L390,110 L390,88 L406,88" fill="none" stroke="#4fb3a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="370" y="154" text-anchor="middle" font-size="16" font-weight="700" style="fill:#f3ecdc;font-family:Kalam, cursive">deeper tree</text><path d="M474,74 C490,40 504,86 518,58 S538,36 546,46" fill="none" stroke="#4fb3a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="510" y="114" text-anchor="middle" font-size="16" font-weight="700" style="fill:#f3ecdc;font-family:Kalam, cursive">boosting / net</text><path d="M40,118 L320,30" fill="none" stroke="#c9a063" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)" style="color:#c9a063"/><text x="140" y="40" text-anchor="middle" font-size="17" font-weight="700" style="fill:#f0b43c;font-family:Kalam, cursive">more capacity, less bias</text><text x="510" y="160" text-anchor="middle" font-size="14" font-weight="400" style="fill:#f3ecdc;font-family:Kalam, cursive">stop when validation</text><text x="510" y="178" text-anchor="middle" font-size="14" font-weight="700" style="fill:#ff6b5e;font-family:Kalam, cursive">error turns up</text></g>
+</svg>
+      </div>
+      <figcaption>Climb one step at a time, <em>and stop before it overfits.</em></figcaption>
+    </figure>
+
+    <h3>Add polynomial terms</h3>
+    <p>A linear model can fit curves if you give it curved inputs. <code>PolynomialFeatures</code> adds squares and products of the features, so the model stays linear in its weights but can bend with the data.</p>
+
+    <details class="fold fold-formula">
+      <summary><span class="fold-kind">Formula</span>Polynomial regression, degree 2</summary>
+    <figure class="formula">
+      <div class="eq"><i>ŷ</i> = <i>w</i><sub>0</sub> + <i>w</i><sub>1</sub><i>x</i> + <i>w</i><sub>2</sub><i>x</i>²</div>
+      <dl class="symbols"><div><dt><i>w</i><sub>0</sub>, <i>w</i><sub>1</sub>, <i>w</i><sub>2</sub></dt><dd>weights the model learns</dd></div><div><dt><i>x</i>²</dt><dd>the extra input that lets the line bend</dd></div></dl>
+      <p class="formula-note">Still linear in the weights, so plain <code>LinearRegression</code> fits it.</p>
+    </figure>
+    </details>
+
+
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Trap</span>a straight line on curved data</summary>
+    <figure class="code"><div class="code-inner">
+      <div class="code-head"><span class="tag bad">Trap</span><span class="label">a straight line on curved data</span><button class="copy" type="button">copy</button></div>
+<pre><code class="py"># y = 0.5 * x**2 + x + 2 + noise   (noise variance 2.25)
+model = LinearRegression()
+# 5-fold CV: train MSE 29.7, validation MSE 30.1</code></pre>
+    </div></figure>
+    </details>
+
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Fix</span>add degree-2 terms inside a pipeline</summary>
+    <figure class="code"><div class="code-inner">
+      <div class="code-head"><span class="tag good">Fix</span><span class="label">add degree-2 terms inside a pipeline</span><button class="copy" type="button">copy</button></div>
+<pre><code class="py">from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import PolynomialFeatures
+
+model = make_pipeline(PolynomialFeatures(degree=2), LinearRegression())
+# 5-fold CV: train MSE 2.24, validation MSE 2.26  (the noise floor is 2.25)</code></pre>
+    </div></figure>
+    </details>
+
+    <h3>Raise the capacity parameters</h3>
+    <p>Most models have a few settings that control how complex they can get; they are the same knobs you turn down for overfitting, turned the other way. Look at the table for the main ones and which direction adds capacity.</p>
+
+    <details class="fold fold-table">
+      <summary><span class="fold-kind">Table</span>Parameters that add capacity, by model</summary>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Model</th><th>Parameter</th><th>Direction</th></tr></thead>
+        <tbody>
+          <tr><td class="name">Decision tree / random forest</td><td><code>max_depth</code>, <code>min_samples_leaf</code></td><td>Depth ↑, leaf size ↓</td></tr>
+          <tr><td class="name">Gradient boosting (LightGBM)</td><td><code>num_leaves</code>, <code>n_estimators</code>, <code>max_depth</code></td><td>All ↑ (more trees with early stopping)</td></tr>
+          <tr><td class="name">Support vector machine (SVM)</td><td><code>kernel</code>, <code>gamma</code></td><td><code>"linear"</code> → <code>"rbf"</code>; <code>gamma</code> ↑ for a wigglier boundary</td></tr>
+          <tr><td class="name">k-nearest neighbours (KNN)</td><td><code>n_neighbors</code></td><td>↓ (a large <i>k</i> averages the pattern away)</td></tr>
+          <tr><td class="name">Neural network</td><td>layers, units per layer</td><td>↑ (wider or deeper)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    </details>
+
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Pattern</span>sweep tree depth and watch both scores</summary>
+    <figure class="code"><div class="code-inner">
+      <div class="code-head"><span class="tag good">Pattern</span><span class="label">sweep tree depth and watch both scores</span><button class="copy" type="button">copy</button></div>
+<pre><code class="py">from sklearn.datasets import load_breast_cancer
+from sklearn.tree import DecisionTreeClassifier
+
+X, y = load_breast_cancer(return_X_y=True)
+for depth in [1, 2, 4]:
+    res = cross_validate(DecisionTreeClassifier(max_depth=depth, random_state=0),
+                         X, y, cv=5, return_train_score=True)
+    print(depth, res["train_score"].mean(), res["test_score"].mean())
+
+# 1  0.924  0.900   -> underfitting: a single split
+# 2  0.952  0.928   -> best validation accuracy
+# 4  0.985  0.916   -> gap opens: starting to overfit</code></pre>
+    </div></figure>
+    </details>
+
+    <h3>Boosting</h3>
+    <p>Ensembles help in different ways. <strong>Bagging</strong> (random forests) averages many deep trees and mainly lowers variance, so it is a fix for overfitting. <strong>Boosting</strong> adds small trees one after another, each fitted to the errors the previous trees left behind, so the ensemble keeps chipping away at bias. That makes boosting the natural ensemble to reach for when a model underfits.</p>
+
+    <details class="fold fold-formula">
+      <summary><span class="fold-kind">Formula</span>Gradient boosting, one round at a time</summary>
+    <figure class="formula">
+      <div class="eq"><i>F<sub>m</sub></i>(<i>x</i>) = <i>F</i><sub><i>m</i>−1</sub>(<i>x</i>) + <i>η</i> · <i>h<sub>m</sub></i>(<i>x</i>)</div>
+      <dl class="symbols"><div><dt><i>F<sub>m</sub></i></dt><dd>the ensemble after <i>m</i> trees</dd></div><div><dt><i>h<sub>m</sub></i></dt><dd>a small new tree fitted to the residuals <i>r<sub>i</sub></i> = <i>y<sub>i</sub></i> − <i>F</i><sub><i>m</i>−1</sub>(<i>x<sub>i</sub></i>)</dd></div><div><dt><i>η</i></dt><dd>the learning rate (<code>learning_rate</code>), e.g. 0.05</dd></div></dl>
+      <p class="formula-note">Each round fits what is still wrong, which is why boosting lowers bias.</p>
+    </figure>
+    </details>
+
+
+    <figure class="diagram illus doodle">
+      <div class="diagram-inner">
+<svg class="il" viewBox="0 0 620 230" role="img" aria-label="Doodle bar chart of the error left over after each boosting round. After tree 1 the bar is tall; after tree 2 it is shorter; after tree 3 shorter again, and it keeps shrinking. Each new tree fits the leftover errors of the trees before it, which lowers bias.">
+<g filter="url(#rough)"><rect x="70" y="40" width="56" height="150" rx="6" fill="none" stroke="#ff6b5e" stroke-width="2.8"/><path d="M76,50 L120,50" fill="none" stroke="#ff6b5e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6"/><text x="98" y="214" text-anchor="middle" font-size="17" font-weight="700" style="fill:#f3ecdc;font-family:Kalam, cursive">tree 1</text><rect x="230" y="98" width="56" height="92" rx="6" fill="none" stroke="#ff6b5e" stroke-width="2.8"/><path d="M236,108 L280,108" fill="none" stroke="#ff6b5e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6"/><text x="258" y="214" text-anchor="middle" font-size="17" font-weight="700" style="fill:#f3ecdc;font-family:Kalam, cursive">+ tree 2</text><rect x="390" y="138" width="56" height="52" rx="6" fill="none" stroke="#ff6b5e" stroke-width="2.8"/><path d="M396,148 L440,148" fill="none" stroke="#ff6b5e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6"/><text x="418" y="214" text-anchor="middle" font-size="17" font-weight="700" style="fill:#f3ecdc;font-family:Kalam, cursive">+ tree 3</text><rect x="530" y="160" width="56" height="30" rx="6" fill="none" stroke="#ff6b5e" stroke-width="2.8"/><path d="M536,170 L580,170" fill="none" stroke="#ff6b5e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6"/><text x="558" y="214" text-anchor="middle" font-size="17" font-weight="700" style="fill:#f3ecdc;font-family:Kalam, cursive">+ …</text><path d="M136,30 Q178.0,10 222,86" fill="none" stroke="#c9a063" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)" style="color:#c9a063"/><path d="M296,88 Q338.0,68 382,126" fill="none" stroke="#c9a063" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)" style="color:#c9a063"/><path d="M456,128 Q488.0,108 522,148" fill="none" stroke="#c9a063" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)" style="color:#c9a063"/><path d="M40,190 L600,190" fill="none" stroke="#f3ecdc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="430" y="36" text-anchor="middle" font-size="18" font-weight="700" style="fill:#ff6b5e;font-family:Kalam, cursive">error left over after each round</text><text x="520" y="92" text-anchor="middle" font-size="15" font-weight="400" style="fill:#f3ecdc;font-family:Kalam, cursive">each new tree</text><text x="520" y="110" text-anchor="middle" font-size="15" font-weight="700" style="fill:#4fb3a5;font-family:Kalam, cursive">fits the leftovers</text></g>
+</svg>
+      </div>
+      <figcaption>Each round fits the leftovers, <em>so bias shrinks round by round.</em></figcaption>
+    </figure>
+
+    <h3>Which capacity knob?</h3>
+    <figure class="diagram illus">
+      <div class="diagram-inner">
+<svg class="il" viewBox="0 0 740 236" role="img" aria-label="Decision chart. Which model is underfitting? A linear model: add polynomial terms or switch to a non-linear model. A tree or random forest: raise max_depth. Boosting: raise num_leaves and the number of trees. A neural network: add layers or units. Go one step at a time, re-check with cross-validation and stop when validation error turns up.">
+<line x1="370" y1="66" x2="95" y2="132" stroke="#f3ecdc" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round"/><line x1="370" y1="66" x2="275" y2="132" stroke="#f3ecdc" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round"/><line x1="370" y1="66" x2="455" y2="132" stroke="#f3ecdc" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round"/><line x1="370" y1="66" x2="642" y2="132" stroke="#f3ecdc" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round"/><rect x="220.0" y="24" width="300" height="46" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="220.0" y="20" width="300" height="46" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="370" y="49" text-anchor="middle" font-size="13.5" font-weight="600">which model is underfitting?</text><rect x="26.69999999999999" y="138" width="136.60000000000002" height="50" rx="9" fill="rgba(0,0,0,0.25)"/><rect x="26.69999999999999" y="134" width="136.60000000000002" height="50" rx="9" fill="#22252e"/><circle cx="42.69999999999999" cy="152" r="5.5" fill="#f0b43c"/><text class="chip-t" x="54.69999999999999" y="156" style="font-size:13px">linear model</text><text x="54.69999999999999" y="174" style="font-size:11.5px;fill:#b9bfcc">add poly terms</text><rect x="205.6" y="138" width="138.8" height="50" rx="9" fill="rgba(0,0,0,0.25)"/><rect x="205.6" y="134" width="138.8" height="50" rx="9" fill="#22252e"/><circle cx="221.6" cy="152" r="5.5" fill="#4fb3a5"/><text class="chip-t" x="233.6" y="156" style="font-size:13px">tree / forest</text><text x="233.6" y="174" style="font-size:11.5px;fill:#b9bfcc">max_depth ↑</text><rect x="362.55" y="138" width="184.9" height="50" rx="9" fill="rgba(0,0,0,0.25)"/><rect x="362.55" y="134" width="184.9" height="50" rx="9" fill="#22252e"/><circle cx="378.55" cy="152" r="5.5" fill="#4fb3a5"/><text class="chip-t" x="390.55" y="156" style="font-size:13px">boosting</text><text x="390.55" y="174" style="font-size:11.5px;fill:#b9bfcc">num_leaves ↑, trees ↑</text><rect x="556.45" y="138" width="171.1" height="50" rx="9" fill="rgba(0,0,0,0.25)"/><rect x="556.45" y="134" width="171.1" height="50" rx="9" fill="#22252e"/><circle cx="572.45" cy="152" r="5.5" fill="#4fb3a5"/><text class="chip-t" x="584.45" y="156" style="font-size:13px">neural net</text><text x="584.45" y="174" style="font-size:11.5px;fill:#b9bfcc">more layers / units</text><text x="370" y="222" text-anchor="middle" font-size="12" style="fill:#c5cde0">one step at a time; re-check with cross-validation and stop when validation error turns up</text>
+</svg>
+      </div>
+      <figcaption>Turn one knob, <em>re-check, then turn the next.</em></figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ TRAINING ============ -->
+  <section id="training">
+    <div class="kicker">Step 4 · regularisation and training</div>
+    <h2>Loosen the brakes and train longer</h2>
+
+    <h3>Reduce regularisation</h3>
+    <p>Regularisation adds a penalty for large weights. A little of it stops overfitting; too much pins the weights near zero, and the model drifts towards predicting the average. On the toy problem, ridge regression on degree-2 features has a validation MSE of 24.5 with <code>alpha=1000</code> and 2.3 with <code>alpha=1</code>.</p>
+
+    <details class="fold fold-formula">
+      <summary><span class="fold-kind">Formula</span>Regularised loss: where <code>alpha</code> and <code>C</code> sit</summary>
+    <figure class="formula">
+      <div class="eq"><span class="eq-line"><span class="eq-lbl">Ridge:</span> <i>L</i>(<i>w</i>) = <span class="frac"><span>1</span><span><i>n</i></span></span> <span class="big">Σ</span><sub><i>i</i></sub> (<i>y<sub>i</sub></i> − <i>ŷ<sub>i</sub></i>)² + <i>α</i> <span class="big">Σ</span><sub><i>j</i></sub> <i>w<sub>j</sub></i>²</span><span class="eq-line"><span class="eq-lbl">Lasso:</span> <i>L</i>(<i>w</i>) = <span class="frac"><span>1</span><span>2<i>n</i></span></span> <span class="big">Σ</span><sub><i>i</i></sub> (<i>y<sub>i</sub></i> − <i>ŷ<sub>i</sub></i>)² + <i>α</i> <span class="big">Σ</span><sub><i>j</i></sub> |<i>w<sub>j</sub></i>|</span><span class="eq-line"><span class="eq-lbl">Logistic regression / SVM:</span> <i>L</i>(<i>w</i>) = <i>C</i> <span class="big">Σ</span><sub><i>i</i></sub> loss(<i>y<sub>i</sub></i>, <i>ŷ<sub>i</sub></i>) + ½ ‖<i>w</i>‖²</span></div>
+      <dl class="symbols"><div><dt><i>w<sub>j</sub></i></dt><dd>the model's weights</dd></div><div><dt><i>α</i></dt><dd><code>alpha</code>: multiplies the penalty, so higher = stronger. Lower it to fix underfitting.</dd></div><div><dt><i>C</i></dt><dd><code>C</code>: multiplies the data term instead, so higher = <em>weaker</em> penalty (roughly <i>C</i> ≈ 1/<i>α</i>). Raise it to fix underfitting.</dd></div></dl>
+      <p class="formula-note">With <i>α</i> = 1000 the penalty swamps the error term and the weights shrink towards zero: validation MSE 24.5 in the example. With <i>α</i> = 1 it is 2.3.</p>
+    </figure>
+    </details>
+
+
+    <figure class="diagram illus doodle">
+      <div class="diagram-inner">
+<svg class="il" viewBox="0 0 600 232" role="img" aria-label="Two doodles of the same U-shaped dots fitted by ridge regression on polynomial features. With alpha equal to 1000 the penalty flattens the curve so it barely bends: validation mean squared error 24.5. With alpha equal to 1 the curve follows the dots: validation mean squared error 2.3.">
+<g filter="url(#rough)"><rect x="15" y="18" width="280" height="150" rx="12" fill="none" stroke="#f3ecdc" stroke-width="2" stroke-dasharray="7 6" stroke-opacity="0.7"/><rect x="305" y="18" width="280" height="150" rx="12" fill="none" stroke="#f3ecdc" stroke-width="2" stroke-dasharray="7 6" stroke-opacity="0.7"/><path d="M30,104 Q155,128 280,104" fill="none" stroke="#f0b43c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40.0" cy="54.0" r="4.5" fill="#f3ecdc"/><circle cx="68.8" cy="87.8" r="4.5" fill="#f3ecdc"/><circle cx="97.5" cy="130.0" r="4.5" fill="#f3ecdc"/><circle cx="126.2" cy="140.8" r="4.5" fill="#f3ecdc"/><circle cx="155.0" cy="156.0" r="4.5" fill="#f3ecdc"/><circle cx="183.8" cy="138.8" r="4.5" fill="#f3ecdc"/><circle cx="212.5" cy="128.0" r="4.5" fill="#f3ecdc"/><circle cx="241.2" cy="89.8" r="4.5" fill="#f3ecdc"/><circle cx="270.0" cy="55.0" r="4.5" fill="#f3ecdc"/><text x="155" y="196" text-anchor="middle" font-size="19" font-weight="700" style="fill:#f0b43c;font-family:Kalam, cursive">alpha = 1000</text><text x="155" y="220" text-anchor="middle" font-size="15" font-weight="400" style="fill:#ff6b5e;font-family:Kalam, cursive">validation MSE 24.5</text><path d="M320,44 Q445,250 570,44" fill="none" stroke="#4fb3a5" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="330.0" cy="54.0" r="4.5" fill="#f3ecdc"/><circle cx="358.8" cy="87.8" r="4.5" fill="#f3ecdc"/><circle cx="387.5" cy="130.0" r="4.5" fill="#f3ecdc"/><circle cx="416.2" cy="140.8" r="4.5" fill="#f3ecdc"/><circle cx="445.0" cy="156.0" r="4.5" fill="#f3ecdc"/><circle cx="473.8" cy="138.8" r="4.5" fill="#f3ecdc"/><circle cx="502.5" cy="128.0" r="4.5" fill="#f3ecdc"/><circle cx="531.2" cy="89.8" r="4.5" fill="#f3ecdc"/><circle cx="560.0" cy="55.0" r="4.5" fill="#f3ecdc"/><text x="445" y="196" text-anchor="middle" font-size="19" font-weight="700" style="fill:#4fb3a5;font-family:Kalam, cursive">alpha = 1</text><text x="445" y="220" text-anchor="middle" font-size="15" font-weight="400" style="fill:#4fb3a5;font-family:Kalam, cursive">validation MSE 2.3</text></g>
+</svg>
+      </div>
+      <figcaption>Same model, same features. <em>The penalty was the problem.</em></figcaption>
+    </figure>
+
+    <p>Every library names the strength of the penalty differently, and in some the number goes the other way. Look at the table for which direction loosens it.</p>
+
+    <details class="fold fold-table">
+      <summary><span class="fold-kind">Table</span>Regularisation settings and the direction that loosens them</summary>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Model</th><th>Parameter</th><th>To loosen</th></tr></thead>
+        <tbody>
+          <tr><td class="name">Ridge, Lasso, ElasticNet</td><td><code>alpha</code></td><td>↓</td></tr>
+          <tr><td class="name">LogisticRegression, SVM</td><td><code>C</code> (inverse strength)</td><td>↑ (higher <code>C</code> = weaker penalty)</td></tr>
+          <tr><td class="name">LightGBM</td><td><code>reg_lambda</code>, <code>reg_alpha</code>, <code>min_child_samples</code></td><td>↓</td></tr>
+          <tr><td class="name">PyTorch</td><td><code>weight_decay</code>, dropout <code>p</code></td><td>↓</td></tr>
+        </tbody>
+      </table>
+    </div>
+    </details>
+
+    <details class="fold fold-formula">
+      <summary><span class="fold-kind">Formula</span>Dropout and weight decay in neural networks</summary>
+    <figure class="formula">
+      <div class="eq"><span class="eq-line"><i>h̃</i> = <span class="frac"><span><i>m</i> ⊙ <i>h</i></span><span>1 − <i>p</i></span></span>, &nbsp; <i>m<sub>j</sub></i> ~ Bernoulli(1 − <i>p</i>)</span><span class="eq-line"><i>w</i> ← <i>w</i> − <i>η</i> (∇<i>L</i>(<i>w</i>) + <i>λ w</i>)</span></div>
+      <dl class="symbols"><div><dt><i>p</i></dt><dd>dropout probability (<code>p</code>): share of units switched off each step</dd></div><div><dt><i>m</i></dt><dd>random mask of 0s and 1s</dd></div><div><dt><i>λ</i></dt><dd>weight decay (<code>weight_decay</code>)</dd></div><div><dt><i>η</i></dt><dd>learning rate</dd></div></dl>
+      <p class="formula-note">Lower <i>p</i> and <i>λ</i> to loosen the brakes on an underfitting network.</p>
+    </figure>
+    </details>
+
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Pattern</span>sweep the penalty with a validation curve</summary>
+    <figure class="code"><div class="code-inner">
+      <div class="code-head"><span class="tag good">Pattern</span><span class="label">sweep the penalty with a validation curve</span><button class="copy" type="button">copy</button></div>
+<pre><code class="py">from sklearn.linear_model import Ridge
+from sklearn.model_selection import validation_curve
+
+model = make_pipeline(PolynomialFeatures(2), StandardScaler(), Ridge())
+alphas = [1000, 100, 10, 1, 0.1]
+train, val = validation_curve(model, X, y, cv=5,
+                              param_name="ridge__alpha", param_range=alphas,
+                              scoring="neg_mean_squared_error")
+print(-val.mean(axis=1))   # [24.49  4.64  2.30  2.26  2.26]
+# alpha=1000 underfits; below 10 it stops mattering</code></pre>
+    </div></figure>
+    </details>
+
+    <h3>Train long enough</h3>
+    <p>Iterative models (neural networks, boosting) need enough steps to learn. Training stopped too soon leaves the training loss still falling. The usual culprits are too few epochs or boosting rounds, a learning rate that is too small (slow progress) or too large (the loss bounces and never settles), and early stopping with so little patience that one noisy epoch ends the run.</p>
+
+    <details class="fold fold-formula">
+      <summary><span class="fold-kind">Formula</span>Gradient descent: one training step</summary>
+    <figure class="formula">
+      <div class="eq"><i>w</i><sub><i>t</i>+1</sub> = <i>w<sub>t</sub></i> − <i>η</i> ∇<i>L</i>(<i>w<sub>t</sub></i>)</div>
+      <dl class="symbols"><div><dt><i>w<sub>t</sub></i></dt><dd>weights after step <i>t</i></dd></div><div><dt><i>η</i></dt><dd>learning rate: too small and progress is slow, too large and the loss bounces</dd></div><div><dt>∇<i>L</i></dt><dd>the gradient: which way the loss goes up fastest</dd></div></dl>
+      <p class="formula-note">Training longer means more steps <i>t</i>; stopping while ∇<i>L</i> is still large leaves the model underfit.</p>
+    </figure>
+    </details>
+
+
+    <figure class="diagram illus doodle">
+      <div class="diagram-inner">
+<svg class="il" viewBox="0 0 600 230" role="img" aria-label="Doodle of training loss over epochs. The loss falls steeply and training is stopped while it is still dropping. A dotted continuation shows how much lower it could have gone with more epochs.">
+<g filter="url(#rough)"><path d="M50,190 L580,190" fill="none" stroke="#f3ecdc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M572,194.3 L580,190 L572,185.7" fill="none" stroke="#f3ecdc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M50,190 L50,18" fill="none" stroke="#f3ecdc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M54.3,26 L50,18 L45.7,26" fill="none" stroke="#f3ecdc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="315" y="218" text-anchor="middle" font-size="15" font-weight="400" style="fill:#f3ecdc;font-family:Kalam, cursive">epochs</text><text x="22" y="104" text-anchor="middle" font-size="15" transform="rotate(-90 22 104)" style="fill:#f3ecdc;font-family:Kalam, cursive">loss</text><path d="M60,36 C120,70 170,100 230,118" fill="none" stroke="#6ea8e6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M230,118 C320,150 420,168 560,174" fill="none" stroke="#4fb3a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 7"/><path d="M232,40 L232,186" fill="none" stroke="#ff6b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/><text x="238" y="40" text-anchor="start" font-size="17" font-weight="700" style="fill:#ff6b5e;font-family:Kalam, cursive">stopped here</text><text x="238" y="60" text-anchor="start" font-size="15" font-weight="400" style="fill:#ff6b5e;font-family:Kalam, cursive">still dropping!</text><text x="450" y="140" text-anchor="middle" font-size="15" font-weight="400" style="fill:#4fb3a5;font-family:Kalam, cursive">where it could have got</text><text x="120" y="110" text-anchor="middle" font-size="15" font-weight="700" style="fill:#6ea8e6;font-family:Kalam, cursive">training loss</text></g>
+</svg>
+      </div>
+      <figcaption>If the training loss is still dropping, <em>it isn't finished.</em></figcaption>
+    </figure>
+
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Trap</span>too few boosting rounds at a tiny learning rate</summary>
+    <figure class="code"><div class="code-inner">
+      <div class="code-head"><span class="tag bad">Trap</span><span class="label">too few boosting rounds at a tiny learning rate</span><button class="copy" type="button">copy</button></div>
+<pre><code class="py">import lightgbm as lgb
+
+model = lgb.LGBMRegressor(n_estimators=50, learning_rate=0.01)
+model.fit(X_train, y_train)   # stops long before the loss levels off</code></pre>
+    </div></figure>
+    </details>
+
+    <details class="fold fold-code">
+      <summary><span class="fold-kind">Code · Fix</span>many rounds, early stopping with real patience</summary>
+    <figure class="code"><div class="code-inner">
+      <div class="code-head"><span class="tag good">Fix</span><span class="label">many rounds, early stopping with real patience</span><button class="copy" type="button">copy</button></div>
+<pre><code class="py">model = lgb.LGBMRegressor(n_estimators=5000, learning_rate=0.05)
+model.fit(X_train, y_train,
+          eval_set=[(X_val, y_val)],
+          callbacks=[lgb.early_stopping(stopping_rounds=100)])
+print(model.best_iteration_)   # let validation loss decide when to stop</code></pre>
+    </div></figure>
+    </details>
+
+    <div class="callout"><span class="hand" aria-hidden="true">👉</span><p>If the training loss is flat from the first epoch, the model isn't short of time; something is broken. Check the learning rate, feature scaling, the loss function and whether labels line up with their rows before adding capacity.</p></div>
+
+    <h3>Train longer or regularise less?</h3>
+    <figure class="diagram illus">
+      <div class="diagram-inner">
+<svg class="il" viewBox="0 0 740 350" role="img" aria-label="Decision chart. Is training loss still falling at the end of training? If yes, train longer with more epochs or boosting rounds. If no: is regularisation strong, such as a high alpha or high dropout? If yes, loosen it: lower alpha, raise C, lower dropout. If no: is the loss flat from the very first epoch? If yes, check the setup: learning rate, feature scaling and bugs. If no, add capacity or features.">
+<line x1="440" y1="43" x2="486" y2="43" stroke="#f3ecdc" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round"/><text x="463" y="36" text-anchor="middle" font-size="12.5" style="fill:#f3ecdc">yes</text><line x1="250" y1="66" x2="250" y2="110" stroke="#f3ecdc" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round"/><text x="260" y="92" text-anchor="start" font-size="12.5" style="fill:#f3ecdc">no</text><line x1="440" y1="133" x2="486" y2="133" stroke="#f3ecdc" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round"/><text x="463" y="126" text-anchor="middle" font-size="12.5" style="fill:#f3ecdc">yes</text><line x1="250" y1="156" x2="250" y2="200" stroke="#f3ecdc" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round"/><text x="260" y="182" text-anchor="start" font-size="12.5" style="fill:#f3ecdc">no</text><line x1="440" y1="223" x2="486" y2="223" stroke="#f3ecdc" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round"/><text x="463" y="216" text-anchor="middle" font-size="12.5" style="fill:#f3ecdc">yes</text><line x1="250" y1="246" x2="250" y2="284" stroke="#f3ecdc" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round"/><text x="260" y="272" text-anchor="start" font-size="12.5" style="fill:#f3ecdc">no</text><rect x="60.0" y="24" width="380" height="46" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="60.0" y="20" width="380" height="46" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="250" y="49" text-anchor="middle" font-size="13.5" font-weight="600">is training loss still falling at the end?</text><rect x="507.0" y="22" width="178.0" height="50" rx="9" fill="rgba(0,0,0,0.25)"/><rect x="507.0" y="18" width="178.0" height="50" rx="9" fill="#22252e"/><circle cx="523.0" cy="36" r="5.5" fill="#4fb3a5"/><text class="chip-t" x="535.0" y="40" style="font-size:13px">train longer</text><text x="535.0" y="58" style="font-size:11.5px;fill:#b9bfcc">more epochs / rounds</text><rect x="60.0" y="114" width="380" height="46" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="60.0" y="110" width="380" height="46" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="250" y="139" text-anchor="middle" font-size="13.5" font-weight="600">is regularisation strong (alpha, dropout)?</text><rect x="496.65" y="112" width="198.70000000000002" height="50" rx="9" fill="rgba(0,0,0,0.25)"/><rect x="496.65" y="108" width="198.70000000000002" height="50" rx="9" fill="#22252e"/><circle cx="512.65" cy="126" r="5.5" fill="#4fb3a5"/><text class="chip-t" x="524.65" y="130" style="font-size:13px">loosen it</text><text x="524.65" y="148" style="font-size:11.5px;fill:#b9bfcc">alpha ↓, C ↑, dropout ↓</text><rect x="60.0" y="204" width="380" height="46" rx="12" fill="rgba(0,0,0,0.25)"/><rect x="60.0" y="200" width="380" height="46" rx="12" fill="#f3ecdc" stroke="#22252e" stroke-width="3"/><text x="250" y="229" text-anchor="middle" font-size="13.5" font-weight="600">is the loss flat from the very first epoch?</text><rect x="479.4" y="202" width="233.20000000000002" height="50" rx="9" fill="rgba(0,0,0,0.25)"/><rect x="479.4" y="198" width="233.20000000000002" height="50" rx="9" fill="#22252e"/><circle cx="495.4" cy="216" r="5.5" fill="#ff6b5e"/><text class="chip-t" x="507.4" y="220" style="font-size:13px">check the setup</text><text x="507.4" y="238" style="font-size:11.5px;fill:#b9bfcc">learning rate, scaling, bugs</text><rect x="136.85" y="290" width="226.3" height="50" rx="9" fill="rgba(0,0,0,0.25)"/><rect x="136.85" y="286" width="226.3" height="50" rx="9" fill="#22252e"/><circle cx="152.85" cy="304" r="5.5" fill="#f0b43c"/><text class="chip-t" x="164.85" y="308" style="font-size:13px">add capacity or features</text><text x="164.85" y="326" style="font-size:11.5px;fill:#b9bfcc">the model and feature steps</text>
+</svg>
+      </div>
+      <figcaption>Rule out the cheap fixes <em>before reaching for a bigger model.</em></figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ FOLLOW-UPS ============ -->
+  <section id="followups">
+    <div class="kicker">Be ready for these</div>
+    <h2>Follow-ups interviewers ask</h2>
+    <p class="hint">Try answering out loud, then tap a card to check.</p>
+    <div class="flashes flashes-wide">
+
+      <button class="flash flash-wide" type="button" aria-pressed="false"><span class="face front"><span class="txt"><span class="fn">1.</span>Your model underfits. Will collecting more data help?</span></span><span class="face back"><span class="txt"><span class="bq">1. Your model underfits. Will collecting more data help?</span>Usually not more <em>rows</em>: the learning curves are already flat, so the model has learned all it can from this kind of data. More <em>features</em> can help, because they add information. More rows help overfitting, which is a variance problem; underfitting is a bias problem.</span></span></button>
+      <button class="flash flash-wide" type="button" aria-pressed="false"><span class="face front"><span class="txt"><span class="fn">2.</span>Training and validation error are both 15%, with almost no gap. Is the model fine?</span></span><span class="face back"><span class="txt"><span class="bq">2. Training and validation error are both 15%, with almost no gap. Is the model fine?</span>It depends on the target. If humans or a strong benchmark get 2%, a 15% training error means high bias: it is underfitting even though it generalises "well". If the task is noisy and 15% is close to the best possible, it is a good fit. A small gap says nothing about bias.</span></span></button>
+      <button class="flash flash-wide" type="button" aria-pressed="false"><span class="face front"><span class="txt"><span class="fn">3.</span>Why does boosting reduce bias while bagging reduces variance?</span></span><span class="face back"><span class="txt"><span class="bq">3. Why does boosting reduce bias while bagging reduces variance?</span>Bagging trains deep, low-bias trees on bootstrap samples and averages them; averaging cancels their individual noise but can't fix an error they all share. Boosting builds small, high-bias trees in sequence, each fitted to the remaining errors, so together they model what one small tree can't: bias goes down.</span></span></button>
+      <button class="flash flash-wide" type="button" aria-pressed="false"><span class="face front"><span class="txt"><span class="fn">4.</span>Can a large neural network underfit?</span></span><span class="face back"><span class="txt"><span class="bq">4. Can a large neural network underfit?</span>Yes, if it can't be trained well: a bad learning rate, vanishing gradients in a deep plain network, unscaled inputs, heavy dropout or weight decay, or too few epochs. Capacity on paper isn't capacity in practice. Batch normalisation, residual connections (ResNets), a learning-rate finder and longer training fix most of these.</span></span></button>
+      <button class="flash flash-wide" type="button" aria-pressed="false"><span class="face front"><span class="txt"><span class="fn">5.</span>Can early stopping cause underfitting?</span></span><span class="face back"><span class="txt"><span class="bq">5. Can early stopping cause underfitting?</span>Yes. With a patience of one or two epochs, a single noisy bump in validation loss stops training while the model is still learning. Use a larger patience, restore the best weights, and check that training loss had levelled off when it stopped.</span></span></button>
+      <button class="flash flash-wide" type="button" aria-pressed="false"><span class="face front"><span class="txt"><span class="fn">6.</span>Can a model underfit and overfit at the same time?</span></span><span class="face back"><span class="txt"><span class="bq">6. Can a model underfit and overfit at the same time?</span>Yes: high training error <em>and</em> a big gap to validation error, so both bias and variance are high. Typical causes are a model with the wrong form for the data (for example a deep tree on features that don't carry the signal) or very noisy labels. Fix the bias first with better features or a better-suited model, then regularise.</span></span></button>
+    </div>
+  </section>
+
+  <!-- ============ CHEAT SHEET ============ -->
+  <section id="cheatsheet">
+    <div class="kicker">Before the interview</div>
+    <h2>Cheat sheet</h2>
+
+    <h3>Say this</h3>
+    <ul class="plain">
+      <li><strong>Definition:</strong> unable to capture the relationship between inputs and output; bad on training <em>and</em> new data. High bias, low variance.</li>
+      <li><strong>Bias–variance:</strong> expected error = bias² + variance + σ². Underfitting is the left side, where bias² dominates.</li>
+      <li><strong>Detect:</strong> both training and validation error are high against a benchmark (baseline, human-level, noise floor). Learning curves flat and high; residuals with a shape.</li>
+    </ul>
+
+    <h3>Fix it, in this order</h3>
+    <ol class="steps steps-v">
+      <li><span class="sn">1</span><b>Enrich the data</b><span>Bring in missing drivers from other sources. More columns help; more rows usually don't.</span></li>
+      <li><span class="sn">2</span><b>Check preprocessing</b><span>Scaling (<code>StandardScaler</code> for linear models, SVM, KNN, neural networks), encoding (one-hot, not integer codes), missing values.</span></li>
+      <li><span class="sn">3</span><b>Engineer features</b><span>Domain features, interactions, <code>PolynomialFeatures</code>, log transforms.</span></li>
+      <li><span class="sn">4</span><b>More complex model</b><span>Deeper trees (<code>max_depth</code> ↑), gradient boosting (<code>num_leaves</code> ↑), <code>kernel="rbf"</code>, wider or deeper networks; tune hyperparameters. Boosting lowers bias; bagging lowers variance.</span></li>
+      <li><span class="sn">5</span><b>Reduce regularisation</b><span>Ridge loss = MSE + <i>α</i> Σ <i>w</i>². <code>alpha</code> ↓, <code>C</code> ↑ (it's the inverse), <code>weight_decay</code> ↓, dropout ↓.</span></li>
+      <li><span class="sn">6</span><b>Train longer</b><span>More epochs or rounds, a sensible learning rate, early stopping with real patience. Loss flat from epoch 1 means a bug, not a small model.</span></li>
+      <li><span class="sn">7</span><b>Re-check every step</b><span>Change one thing at a time and re-check validation error with cross-validation, so you don't tip over into overfitting.</span></li>
+    </ol>
+
+    <h3>Avoid saying this</h3>
+    <ul class="plain">
+      <li>"The gap is small, so the model is good." A small gap only rules out overfitting.</li>
+      <li>"Just get more data." That is the fix for variance, not bias.</li>
+    </ul>
+  </section>
+
+  <footer>Code examples use Python with scikit-learn, PyTorch and LightGBM.</footer>
+  <p class="signature">Sagarika</p>
+</main>
+
+<script src="../../assets/site.js?v=20261202c"></script>
+
+</body>
+</html>

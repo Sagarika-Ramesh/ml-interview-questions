@@ -6,28 +6,49 @@ Repo: https://github.com/Sagarika-Ramesh/ml-interview-questions (GitHub Pages, `
 When Sagarika gives a new ML interview question, **append** it to this site in exactly the
 style below. Don't redesign anything; she iterated a long time to land on this look.
 
+## Privacy model (read first)
+
+Each question is shared ONE AT A TIME with people who comment "ML" on a reel. The full list must stay
+private; single question pages are public to anyone with their link.
+- Every question lives at an **unguessable code URL**: `q/<code>/index.html`, where `<code>` is 10 random
+  lowercase letters/digits (`python3 -c "import secrets,string;print(''.join(secrets.choice(string.ascii_lowercase+string.digits) for _ in range(10)))"`).
+  Never use a readable slug like `questions/underfitting/` for a new question.
+- The **public home page** `index.html` is a landing page with NO list and NO links to questions.
+- The **full list** is `l/<code>/index.html` (the only folder under `l/`): Sagarika's private link. It is
+  the only page that links to the questions. Never link to it from anywhere, and never write its URL in
+  this file, a commit message or a page.
+- No question page links anywhere else (no top breadcrumb, no bottom "back" link) or shows a question number.
+- Every page has `<meta name="robots" content="noindex, nofollow">`.
+- `questions/<old-slug>/` folders are redirect stubs for the first three questions, whose old links were
+  already shared. Don't add new ones.
+- While the repo itself is public, anyone can still browse its folders. Real privacy for the list needs a
+  private repo (GitHub Pro keeps Pages on the same URL). Don't change repo visibility yourself.
+
 ## File layout
 
 ```
-index.html                         home page: hero + list of question cards
+index.html                         public landing page (no list, no links)
+l/<code>/index.html                PRIVATE full list of question cards (Sagarika's link only)
+q/<code>/index.html                one page per question, at an unguessable code URL
+q/fzab5f0rb5/                      robust to outliers: THE REFERENCE PAGE; copy its structure
+questions/<old-slug>/index.html    redirect stubs for already-shared links (first three questions only)
 assets/style.css                   ALL shared styles (append new rules at the end)
-assets/site.js                     code highlighting, copy buttons, flip cards
-questions/<slug>/index.html        one page per question
-questions/robust-to-outliers/      Question 1 — THE REFERENCE PAGE; copy its structure
+assets/site.js                     code highlighting, copy buttons, flip cards, parameter tooltips
 tools/figure_helpers.py            SVG helper functions for both figure styles (illustrations + 3b1b graphs)
 ```
 
-## Steps to add question N
+## Steps to add a question
 
 1. `git clone https://github.com/Sagarika-Ramesh/ml-interview-questions.git` (or `git pull`).
-2. Copy `questions/robust-to-outliers/index.html` to `questions/<new-slug>/index.html` and
+2. Generate a new 10-character code and copy `q/fzab5f0rb5/index.html` to `q/<code>/index.html`;
    replace the content, keeping every structural piece listed under "Page structure".
-3. On `index.html`, add an `<li>` with an `a.qitem` card to the `ol.qlist`
-   (number `0N`, title, one-line teaser, meta tags such as topic, "N diagrams", "N follow-ups"),
-   and update the "N so far, more coming" count.
+3. On the private list `l/<code>/index.html`, add an `<li>` with an `a.qitem` card (href `../../q/<code>/`)
+   to the `ol.qlist` (number `0N`, title, one-line teaser, meta tags such as topic, "N illustrations",
+   "N follow-ups"), and update the "N so far, more coming" count. Do NOT touch the public `index.html` list.
 4. Check it locally (`python3 -m http.server`) in light and dark mode, and at phone width
    (375px, no page-level horizontal scroll).
-5. Commit and push to `main`; Pages rebuilds in about a minute. Check the live URL.
+5. Commit and push to `main`; Pages rebuilds in about a minute. Check the live URL, then give Sagarika
+   the new question's full link (that is the link she shares).
 
 ## Page structure (question page)
 
@@ -41,13 +62,13 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
 - The first content section starts with the "Start here" kicker, then `h3#big-picture` "The big picture"
   and the overview diagram (`figure.diagram.illus`), before anything else. Sagarika found a busy
   mind map hard to read: prefer a simple top-down flow with large text (15–16px), few words per box and
-  a clear order (see Question 2: what it is → detect it → prevent it, split into four boxes).
+  a clear order (see the overfitting page: what it is → detect it → prevent it, split into four boxes).
   Since it comes first, avoid acronyms in it that haven't been spelled out yet.
 - **Add illustrations generously; Sagarika loves them.** Wherever a concept, workflow or comparison is
   easier to see than to read (fits, k-fold rotation, a tuning workflow flowchart, keep/drop features,
   shrinking weights, deep vs shallow trees, dropout, bagging vs boosting, early stopping), add a **small
   doodle**: `figure.diagram.illus.doodle`, hand-drawn cream line art on the slate panel with the `#rough`
-  filter, Kalam handwriting labels, coral/teal/amber accents and a short caption (see Question 2;
+  filter, Kalam handwriting labels, coral/teal/amber accents and a short caption (see the overfitting page;
   the page needs the hidden `<svg>` defs block with `#rough`). Draw your own version of any reference
   chart in this style; never paste someone else's image.
 - Content `section`s, each with a `.kicker` (handwritten label), an `h2`, then prose, tables,
@@ -75,7 +96,7 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
   "say this / avoid this", …). Use the vertical numbered list (`ol.steps.steps-v`) only when the answer
   really is a sequence of steps, and don't add a "Key steps" heading by default. No mind map
   and no decision charts here. NO flash cards in the cheat sheet.
-- `nav.pager` "← Back to all questions", a `footer`, then `<p class="signature">Sagarika</p>`.
+- A `footer`, then `<p class="signature">Sagarika</p>`. No `nav.pager` / back link.
 
 ## Visual rules
 
@@ -132,7 +153,7 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
   "Local Outlier Factor (LOF)", "mean squared error (MSE)".
 - Plain, clear sentences. Code examples in Python (scikit-learn, PyTorch, LightGBM).
 - **The "Under 60-second answer" gives advice, not a story.** Under a minute spoken; it doubles as
-  Sagarika's reel voiceover. Question 3's answer is the model to follow. No "I": say "To fix it, enrich the data…", "Check that…", "Move to…", as direct
+  Sagarika's reel voiceover. The underfitting page's answer is the model to follow. No "I": say "To fix it, enrich the data…", "Check that…", "Move to…", as direct
   recommendations. Definition → how to detect → fixes as "First, … Second, … Finally, …" imperatives, each with a concrete example → "re-check with
   cross-validation". Cut filler such as "In bias–variance terms" or "Picture…" (the illustrations do the picturing).
 - **Fixes go in a sensible order** (for underfitting: enrich the data → check scaling/encoding → engineer
@@ -151,7 +172,7 @@ tools/figure_helpers.py            SVG helper functions for both figure styles (
   the page (e.g. "lower alpha to fix underfitting", with the example's numbers). Every formula starts collapsed
   like tables and code: wrap it in `<details class="fold fold-formula"><summary><span class="fold-kind">Formula</span>what the
   formula is</summary> … </details>`. Never put one
-  between a table's lead-in and its table. Question 3 is the reference.
+  between a table's lead-in and its table. The underfitting page `q/z52pk5lnif/` is the reference.
 - **Every number names its metric** ("validation MSE 2.3", "validation accuracy 0.981"), in prose,
   figures and tooltips. Never a bare "(2.3)".
 - Each question page: an under 60-second answer, sections that go deeper, about 3 figures, tables
